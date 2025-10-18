@@ -31,17 +31,17 @@
  > * What are the features that the project provides?
  > This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
  > Here is a list of the features of the game:
- - Game is a rougelike
- - Play the game through text prompts (explore, fight enemies, interact with objects etc.)
- - Randomness in encounters, enemies, stats, rooms, damage, events etc.
- - AI system for the enemies the player fights to make the game have some challenge
- - Player inventory system
- - Saving of permanent progress per computer (optional)
- - Game world will consist of the "World" which will consist of 5 "levels" which will each have many "rooms". These will all be hand made and the player will move throughout it by responding to prompts
- - The game elements witin each room will be random while the layout itself is static
- - 15+ different enemies
- - 10+ different items
- - 3+ different player classes (different abilities and stats)
+ > - Game is a rougelike
+ > - Play the game through text prompts (explore, fight enemies, interact with objects etc.)
+ > - Randomness in encounters, enemies, stats, rooms, damage, events etc.
+ > - AI system for the enemies the player fights to make the game have some challenge
+ > - Player inventory system
+ > - Saving of permanent progress per computer (optional)
+ > - Game world will consist of the "World" which will consist of 5 "levels" which will each have many "rooms". These will all be hand made and the player will move throughout it by responding to prompts
+ > - The game elements witin each room will be random while the layout itself is static
+ > - 15+ different enemies
+ > - 10+ different items
+ > - 3+ different player classes (different abilities and stats)
 
  > You also need to set up an empty project board using GitHub projects (board view with columns for a scrum board). Make sure you add the board under your project repository. You should also add a `Product Backlog` and an `In testing` column. Please also rename the `TODO` column to `Sprint Backlog` and the `In Progress` column to `In Development`. All columns should be in the right order.
 > 
