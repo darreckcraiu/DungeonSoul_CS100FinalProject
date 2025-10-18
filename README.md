@@ -3,10 +3,10 @@
  > As you complete each section you **must** remove the prompt text. Every *turnin* of this project includes points for formatting of this README so keep it clean and keep it up to date. 
  > Prompt text is any lines beginning with "\>"
  > Replace anything between \<...\> with your project specifics and remove angle brackets. For example, you need to name your project and replace the header right below this line with that title (no angle brackets). 
-# \<Project title\>
+# Dungeon Soul
  > Your author list below should include links to all members GitHub (remove existing author).
  
- > Authors: \<[Joshua Schumperli](https://github.com/jschu051)\>\<[Imran Chaudhery](https://github.com/chaudheryai)\>\<[Adam Schumperli](https://github.com/aschu042)\>
+ > Authors: \<[Joshua Schumperli](https://github.com/jschu051)\>\<[Imran Chaudhery](https://github.com/chaudheryai)\>\<[Adam Schumperli](https://github.com/aschu042)\>\<[Darreck Craiu](https://github.com/dcrai011)\>
 
  > You will be forming a group of **FOUR** students and working on an interesting project. The project has 4 phases, each one with specific requirements. A list of proposed project ideas that have been successful in previous quarters is listed in the project specifications document on Canvas. You can select an idea from the list and start thinking about the features you will implement. If you want to propose your own original idea, you will have to contact your instructor to discuss the project and obtain written permission before you submit your project proposal (Phase 1). The project work should be divided almost equally among team members. You can of course help each other, but it needs to be clear who will be responsible for which features. Additionally, you are expected to follow Scrum patterns, specifically the use of a Scrum (Project) board, Sprints, and Scrum meetings.
 
@@ -30,7 +30,19 @@
 >  * The players choices/actions are the input while the game’s response to those choices/actions (including NPCs) are the output.
  > * What are the features that the project provides?
  > This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
- > 
+ > Here is a list of the features of the game:
+ - Game is a rougelike
+ - Play the game through text prompts (explore, fight enemies, interact with objects etc.)
+ - Randomness in encounters, enemies, stats, rooms, damage, events etc.
+ - AI system for the enemies the player fights to make the game have some challenge
+ - Player inventory system
+ - Saving of permanent progress per computer (optional)
+ - Game world will consist of the "World" which will consist of 5 "levels" which will each have many "rooms". These will all be hand made and the player will move throughout it by responding to prompts
+ - The game elements witin each room will be random while the layout itself is static
+ - 15+ different enemies
+ - 10+ different items
+ - 3+ different player classes (different abilities and stats)
+
  > You also need to set up an empty project board using GitHub projects (board view with columns for a scrum board). Make sure you add the board under your project repository. You should also add a `Product Backlog` and an `In testing` column. Please also rename the `TODO` column to `Sprint Backlog` and the `In Progress` column to `In Development`. All columns should be in the right order.
 > 
 > Finally, one member from your team needs to submit the Project Group Signups form (link available on Canvas) to provide a link to your team's project repository before the deadline for this porposal phase.
