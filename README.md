@@ -22,7 +22,7 @@
  > * Why is it important or interesting to you?
 >    *  Imran C: I love playing RPG’s I have been playing them my whole life. So I find it really enticing to be able to code with a team an RPG project.
 >    *  Adam S:
->    *  Joshua S:
+>    *  Joshua S: I am very interested in game design and have a little experience with it so to me making a text-based one would be an interesting challenge.
 >    *  Darreck C: I like playing and developing video games and have made a couple very small-scoped games of my own. When it comes to software development, game development is the most interesting to me.
  > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project)
 >  * C++, GDB, Valgrind, Visual Studio Code.
