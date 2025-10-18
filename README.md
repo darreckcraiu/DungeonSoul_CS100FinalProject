@@ -23,9 +23,11 @@
 >    *  Imran C: I love playing RPG’s I have been playing them my whole life. So I find it really enticing to be able to code with a team an RPG project.
 >    *  Adam S:
 >    *  Joshua S:
->    *  Darreck C:
+>    *  Darreck C: I like playing and developing video games and have made a couple very small-scoped games of my own. When it comes to software development, game development is the most interesting to me.
  > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project)
+>  * C++, GDB, Valgrind, Visual Studio Code.
  > * What will be the input/output of your project?
+>  * The players choices/actions are the input while the game’s response to those choices/actions (including NPCs) are the output.
  > * What are the features that the project provides?
  > This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
  > 
