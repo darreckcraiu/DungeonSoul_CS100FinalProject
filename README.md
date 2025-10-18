@@ -20,6 +20,10 @@
 ## Project Description
  > Your project description should summarize the project you are proposing. Be sure to include:
  > * Why is it important or interesting to you?
+>    *  Imran C:
+>    *  Adam S:
+>    *  Joshua S:
+>    *  Darreck C:
  > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project)
  > * What will be the input/output of your project?
  > * What are the features that the project provides?
