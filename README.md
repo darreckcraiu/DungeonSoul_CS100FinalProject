@@ -20,7 +20,7 @@
 ## Project Description
  > Your project description should summarize the project you are proposing. Be sure to include:
  > * Why is it important or interesting to you?
->    *  Imran C:
+>    *  Imran C: I love playing RPG’s I have been playing them my whole life. So I find it really enticing to be able to code with a team an RPG project.
 >    *  Adam S:
 >    *  Joshua S:
 >    *  Darreck C:
