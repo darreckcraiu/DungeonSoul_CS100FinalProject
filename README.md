@@ -20,32 +20,28 @@
 ## Project Description
   Your project description should summarize the project you are proposing. Be sure to include:
  > * Why is it important or interesting to you?
->    *  Imran C: I love playing RPG’s I have been playing them my whole life. So I find it really enticing to be able to code with a team an RPG project.
->    *  Adam S: I have always loved video games and in particular I have always been a fan of fantasy RPGs. I thought it would be a lot of fun to make my own fantasy RPG.
->    *  Joshua S: I am very interested in game design and have a little experience with it so to me making a text-based one would be an interesting challenge.
->    *  Darreck C: I like playing and developing video games and have made a couple very small-scoped games of my own. When it comes to software development, game development is the most interesting to me.
+    *  Imran C: I love playing RPG’s I have been playing them my whole life. So I find it really enticing to be able to code with a team an RPG project.
+    *  Adam S: I have always loved video games and in particular I have always been a fan of fantasy RPGs. I thought it would be a lot of fun to make my own fantasy RPG.
+    *  Joshua S: I am very interested in game design and have a little experience with it so to me making a text-based one would be an interesting challenge.
+    *  Darreck C: I like playing and developing video games and have made a couple very small-scoped games of my own. When it comes to software development, game development is the most interesting to me.
  > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project)
->  * C++, GDB, Valgrind, Visual Studio Code.
+  * C++, GDB, Valgrind, Visual Studio Code.
  > * What will be the input/output of your project?
->  * The Inputs will be taken in via the terminal with certain in game text commands. Which will then output the next step in the game. The players choices/actions are the input while the game’s response to those choices/actions (including NPCs) are the output.
+  * The Inputs will be taken in via the terminal with certain in game text commands. Which will then output the next step in the game. The players choices/actions are the input while the game’s response to those choices/actions (including NPCs) are the output.
  > * What are the features that the project provides?
- > This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
- > Here is a list of the features of the game:
- > - Game is a rougelike
- > - Play the game through text prompts (explore, fight enemies, interact with objects etc.)
- > - Randomness in encounters, enemies, stats, rooms, damage, events etc.
- > - AI system for the enemies the player fights to make the game have some challenge
- > - Player inventory system
- > - Saving of permanent progress per computer (optional)
- > - Game world will consist of the "World" which will consist of 5 "levels" which will each have many "rooms". These will all be hand made and the player will move throughout it by responding to prompts
- > - The game elements witin each room will be random while the layout itself is static
- > - 15+ different enemies
- > - 10+ different items
- > - 3+ different player classes (different abilities and stats)
-
- > You also need to set up an empty project board using GitHub projects (board view with columns for a scrum board). Make sure you add the board under your project repository. You should also add a `Product Backlog` and an `In testing` column. Please also rename the `TODO` column to `Sprint Backlog` and the `In Progress` column to `In Development`. All columns should be in the right order.
-> 
-> Finally, one member from your team needs to submit the Project Group Signups form (link available on Canvas) to provide a link to your team's project repository before the deadline for this porposal phase.
+  This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
+  Here is a list of the features of the game:
+  - Game is a rougelike
+  - Play the game through text prompts (explore, fight enemies, interact with objects etc.)
+  - Randomness in encounters, enemies, stats, rooms, damage, events etc.
+  - AI system for the enemies the player fights to make the game have some challenge
+  - Player inventory system
+  - Saving of permanent progress per computer (optional)
+  - Game world will consist of the "World" which will consist of 5 "levels" which will each have many "rooms". These will all be hand made and the player will move throughout it by responding to prompts
+  - The game elements witin each room will be random while the layout itself is static
+  - 15+ different enemies
+  - 10+ different items
+  - 3+ different player classes (different abilities and stats)
  > ## Phase II
  > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
  > * Create an "Epic" (note) for each feature. Place these epics in the `Product Backlog` column
