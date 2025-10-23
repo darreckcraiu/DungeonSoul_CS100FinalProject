@@ -27,7 +27,7 @@
  > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project)
 >  * C++, GDB, Valgrind, Visual Studio Code.
  > * What will be the input/output of your project?
->  * The players choices/actions are the input while the game’s response to those choices/actions (including NPCs) are the output.
+>  * The Inputs will be taken in via the terminal with certain in game text commands. Which will then output the next step in the game. The players choices/actions are the input while the game’s response to those choices/actions (including NPCs) are the output.
  > * What are the features that the project provides?
  > This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
  > Here is a list of the features of the game:
