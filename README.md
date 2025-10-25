@@ -6,19 +6,16 @@
  Authors: \<[Joshua Schumperli](https://github.com/jschu051)\>\<[Imran Chaudhery](https://github.com/chaudheryai)\>\<[Adam Schumperli](https://github.com/aschu042)\>\<[Darreck Craiu](https://github.com/darreckcraiu)\>
 
 ## Project Description
-  Your project description should summarize the project you are proposing. Be sure to include:
- > * Why is it important or interesting to you?
   *  Imran C: I love playing RPG’s I have been playing them my whole life. So I find it really enticing to be able to code with a team an RPG project.
   *  Adam S: I have always loved video games and in particular I have always been a fan of fantasy RPGs. I thought it would be a lot of fun to make my own fantasy RPG.
   *  Joshua S: I am very interested in game design and have a little experience with it so to me making a text-based one would be an interesting challenge.
-  *   Darreck C: I like playing and developing video games and have made a couple very small-scoped games of my own. When it comes to software development, game development is the most interesting to me.
- > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project)
-  * C++, GDB, Valgrind, Visual Studio Code.
- > * What will be the input/output of your project?
-  * The Inputs will be taken in via the terminal with certain in game text commands. Which will then output the next step in the game. The players choices/actions are the input while the game’s response to those choices/actions (including NPCs) are the output.
- > * What are the features that the project provides?
-  This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
-  Here is a list of the features of the game:
+  *  Darreck C: I like playing and developing video games and have made a couple very small-scoped games of my own. When it comes to software development, game development is the most interesting to me.
+  
+  *  Tools used: C++, GDB, Valgrind, Visual Studio Code.
+
+  *  Input from the user will be taken in via entry of strings into the terminal by keyboard. The game will respond in the terminal to the user's inputs. The user will respond to prompts (i.e. "Go left (1)", "Go right (2)", "Enter name: ") by inputting the required character or string. Anything and everything that the user will draw information from and give information to will take place via text on the terminal.
+ 
+  - Game features:
   - Game is a rougelike
   - Play the game through text prompts (explore, fight enemies, interact with objects etc.)
   - Randomness in encounters, enemies, stats, rooms, damage, events etc.
