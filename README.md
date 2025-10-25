@@ -15,7 +15,7 @@
 
   *  Input from the user will be taken in via entry of strings into the terminal by keyboard. The game will respond in the terminal to the user's inputs. The user will respond to prompts (i.e. "Go left (1)", "Go right (2)", "Enter name: ") by inputting the required character or string. Anything and everything that the user will draw information from and give information to will take place via text on the terminal.
  
-  - Game features:
+Game features:
   - Game is a rougelike
   - Play the game through text prompts (explore, fight enemies, interact with objects etc.)
   - Randomness in encounters, enemies, stats, rooms, damage, events etc.
