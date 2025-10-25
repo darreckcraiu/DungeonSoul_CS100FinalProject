@@ -16,17 +16,28 @@
   *  Input from the user will be taken in via entry of strings into the terminal by keyboard. The game will respond in the terminal to the user's inputs. The user will respond to prompts (i.e. "Go left (1)", "Go right (2)", "Enter name: ") by inputting the required character or string. Anything and everything that the user will draw information from and give information to will take place via text on the terminal.
  
 Game features:
-  - Game is a rougelike
+  - Game is a rougelike, meaning player death is permanent and losing requires starting from the beginning
   - Play the game through text prompts (explore, fight enemies, interact with objects etc.)
   - Randomness in encounters, enemies, stats, rooms, damage, events etc.
   - AI system for the enemies the player fights to make the game have some challenge
   - Player inventory system
   - Saving of permanent progress per computer (optional)
-  - Game world will consist of the "World" which will consist of 5 "levels" which will each have many "rooms". These will all be hand made and the player will move throughout it by responding to prompts
+  - Game world will consist of the "World" which will consist of 5 "floor" which will each have many "rooms". These will all be hand made and the player will move throughout it by responding to prompts
   - The game elements witin each room will be random while the layout itself is static
-  - 15+ different enemies
+  - The first floor is called the cave and has 6 different paths to follow, made up of 10 different random encounters and 6 set encounters
+  - The second floor is called the forest and has 4 different paths to follow, made up of 8 different random encounters and 4 set encounters
+  - The third floor is called the mountain and has 2 different paths to follow, made up of 7 different random encounters and 3 set encounters
+  - The fourth floor is called the ruined battlefield and has 4 different paths to follow, made up of 8 different random encounters and 4 set encounters
+  - The fifth and final floor is called the castle and only has 1 main path to follow, however it is split into 5 different distinct sections with the final section containing the final boss, among the sections there are 3 different random encounters and 1 set encounter each to a total of 15 different random encounters and 5 set encounters total
+  - 21 different enemies which are split into 4 different "families" and the final boss enemies can attack other enemies that are not from the same family
+  - Humaniod enemies: goblin, orc, ogre, troll, giant
+  - Beast enemies: dire wolf, flame bear, venomous tiger, scapegoat, divine sheep
+  - Undead enemies: zombie, spewer, exploder, lich, banshee
+  - Golem enemies: earth golem, mini golem, lava golem, water golem, spirit golem
+  - Final boss: THE KING
   - 10+ different items
-  - 3+ different player classes (different abilities and stats)
+  - The player starts with a small inventory but it can be upgraded to hold more items. The player is always able to wear four pieces of armor (a helmet, chestplate, leggings, and boot) weild one or two weapons (depending on if they are one or two handed weapons) and one accessory that gives a special boost. With upgrades a player can hold up to 3 accessories. Without upgrades the player can hold up to 5 non-equipped unique items, which can be upgraded to 7, 10, and eventually 15 non-equipped unique items. These items can be backup weapons/armor/accessories, materials to make/upgrade weapons/armor/accessories, or consumables like health potions or status ailment cures. The inventory is shown as a list with item name followed by quantity. EX: Health Potion x4
+  - 4+ different player classes (different abilities and stats)
  > ## Phase II
  > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
  > * Create an "Epic" (note) for each feature. Place these epics in the `Product Backlog` column
