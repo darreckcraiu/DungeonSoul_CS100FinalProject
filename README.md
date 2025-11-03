@@ -60,6 +60,375 @@ Game features:
 ### Screen Layouts
 > Include the layout of each of your screens. The layout should describe the screen’s major components such as menus and prompts for user inputs and expected output, or any graphical user interface components if applicable (e.g. buttons, text boxes, etc). Explain what is on the layout, and the purpose of each menu item, button, etc. If many screens share the same layout, start by describing the general layout and then list the screens that will be using that layout and the differences between each of them.
 
+# Dungeon Soul — UI & Flow (Prototype)
+
+A terminal-style, turn-based dungeon crawler. This section documents the player-facing screens and the intended flow, plus brief notes on the purpose of each element.
+
+## Table of Contents
+- [Start / Overview](#start--overview)
+- [How to Play (Detailed)](#how-to-play-detailed)
+- [Choose Class](#choose-class)
+- [Choose School](#choose-school)
+- [Lore (Prologue)](#lore-prologue)
+- [Confirm Entry](#confirm-entry)
+- [Floor Navigation (Floor 1)](#floor-navigation-floor-1)
+- [Encounter / Battle Prompt](#encounter--battle-prompt)
+- [Battle](#battle)
+- [Inventory](#inventory)
+- [Character Sheet](#character-sheet)
+- [Portal Guard (Boss Gate)](#portal-guard-boss-gate)
+- [Game Over / Victory](#game-over--victory)
+
+---
+
+## Start / Overview
+
+    ───────────────────────────────────────────────────────
+     │Welcome to Dungeon Soul.
+     │
+     │Enter 0 to begin your journey.
+     │
+     │How to play (summary):
+     │ • Turn-based battles; explore floors to reach the throne room.
+     │ • Classes + Schools define your style (physical, magic, stealth…).
+     │ • Manage stats, resistances, and items; prepare for bosses.
+     │
+     │Press [1] for full “How to Play” or choose another option below.
+     ───────────────────────────────────────────────────────
+     │ 0) Begin
+     │ 1) How to Play (detailed)
+     │ 2) Lore (prologue)
+     │ 3) Quit
+    ───────────────────────────────────────────────────────
+     │ Input › _
+    ───────────────────────────────────────────────────────
+
+**Purpose of elements**
+- **Begin (0):** Proceeds to Character Creation.  
+- **How to Play (1):** Opens the detailed tutorial screen.  
+- **Lore (2):** Opens the story prologue (can be skipped).  
+- **Quit (3):** Exits the game.
+
+---
+
+## How to Play (Detailed)
+
+    ──────────────────────────────────────────────────────
+    │ How to Play (Detailed)
+    │ • Stats: Health, Physical Def, Vigor, Magical Def, Magic Power,
+    │   Immunity, Agility.
+    │ • Specific stats feed main stats (e.g., Strength+Stamina = Vigor).
+    │ • Damage = Base + Modifiers − Resistances.
+    │ • Crits: chance from Dexterity; crit doubles post-calc damage.
+    │ • Dodge: Full (Dex+Speed) small cap; Partial reduces damage by 20%.
+    │ • Status (Poison/Paralysis/Sleep/Stat↓) and healing are fixed power.
+    │ • Movement: choose directions; reach portals; fight bosses.
+    │ • Inventory: limited slots; equip armor/weapons/accessory(ies).
+    │
+    │ Tip: Schools specialize your tools (e.g., fire/lightning vs water…).
+    │ ───────────────────────────────────────────────────────
+    │ 0) Back to Start
+    │
+    ───────────────────────────────────────────────────────
+    │ Input › _
+    └──────────────────────────────────────────────────────
+
+**Purpose:** Gives players actionable rules tied to your stat system.
+
+---
+
+## Choose Class
+
+    ───────────────────────────────────────────────────────
+    | Choose Your Character
+    |
+    │ Select your Class:
+    │ 1) Swordsman – Strong single hits; balanced gear.
+    │ 2) Mage       – Elemental casting; varied resistances.
+    │ 3) Assassin   – Speed, crits, and status focus.
+    │ 4) Tank       – High defenses, frontline control.
+    │
+    │ (You will pick a School next.)
+    │ ───────────────────────────────────────────────────────
+    │ 0) Back
+    │
+    ├──────────────────────────────────────────────────────
+    │ Input › _
+    └──────────────────────────────────────────────────────
+
+**Purpose of elements**
+- **List of Classes:** Explains role identity before narrowing to School.  
+- **Back (0):** Returns to Start.
+
+---
+
+## Choose School
+
+    If Swordsman
+    1) School of Strength – Big single-hit damage (high Vigor).
+    2) School of Agility  – Multi-hit strings (high Agility).
+    3) School of Balance  – Mix of power and speed.
+    0) Back
+
+    If Mage
+    1) Red & Purple  – Fire + Lightning.
+    2) Blue & Brown  – Water + Earth.
+    3) Change        – Wind + status/healing.
+    0) Back
+
+    If Assassin
+    1) Unseen   – Extreme speed, early turn order.
+    2) Unwanted – Status application specialist.
+    3) Hatred   – High Dex: crit and dodge focus.
+    0) Back
+
+    If Tank
+    1) Wall       – Physical defense specialist.
+    2) Mysteries  – Elemental defense specialist.
+    3) Protector  – Balanced defenses.
+    0) Back
+
+**Purpose of elements**
+- **School List:** Locks in playstyle modifiers and starting kit.  
+- **Back (0):** Returns to Class selection without penalty.
+
+---
+
+## Lore (Prologue)
+
+    ───────────────────────────────────────────────────────
+    |Lore (Prologue)
+    │ [Story text… paginated if long.]
+    │
+    │ “Five floors divide the path to the throne. Families rival, yet all
+    │ will heed the King’s call…”
+    │
+    │ Press [Enter] to continue pages.
+    │ ───────────────────────────────────────────────────────
+    │ 0) Back
+    │
+    ├──────────────────────────────────────────────────────
+    │ Input › _
+    └──────────────────────────────────────────────────────
+
+**Purpose:** Delivers narrative context; no choices besides Back.
+
+---
+
+## Confirm Entry
+
+    ┌──────────────────────────────────────────────────────
+    | Confirm Entry to the Dungeon
+    | ─────────────────────────────────────────────────────
+    │ You have chosen:
+    │   Class: Assassin
+    │   School: Hatred
+    │
+    │ Enter the dungeon?
+    │ ───────────────────────────────────────────────────────
+    │ Y) Yes, begin Floor 1
+    │ N) No, change my choices
+    ├──────────────────────────────────────────────────────
+    │ Input ›
+    └──────────────────────────────────────────────────────
+
+**Purpose**
+- **Summary:** Shows final selections before committing.  
+- **Y/N:** Prevents accidental entry; enables revising choices.
+
+---
+
+## Floor Navigation (Floor 1)
+
+    ┌──────────────────────────────────────────────────────
+    ├ Floor 1: Cave
+    │ Seen Exits: N (Main Path), E (Side Path A), W (Side Path B)
+    │
+    │ Mini-Map (9×13) — @=You, .=Battle, M=Mini-boss, B=Boss
+    │ _=Empty, N=NPC, T=Trap, #=Wall
+    │
+    │   x→   0 1 2 3 4 5 6 7 8 9 10 11 12
+    │ y=0   # # # # # # B # # # #  #  #
+    │ y=1   # # # # # # # # # # #  #  #
+    │ y=2   # # # # # # . . . . M  #  #
+    │ y=3   # # # T # # . . _ N #  #  #
+    │ y=4   # # # T T # . . . . .  #  #
+    │ y=5   # # M . . . . # # # #  #  #
+    │ y=6   # # # # # # . . . M #  #  #
+    │ y=7   # # # # # # @ . . . #  #  #      (Start at S → render as @)
+    │ y=8   # # # # # # # # # # #  #  #
+    │
+    │ Status: HP 100 | Vigor 12 | PhysDef 8 | MagDef 6 | Agility 9
+    │         Immunity 7 | Magic 5 | Inventory: 3/5
+    │ ───────────────────────────────────────────────────────
+    │ Movement:
+    │  w) Go North (Main Path)   d) Go East (Side Path A)   a) Go West
+    │  s) Go South
+    │  0) Open Inventory         2) View Character (Stats)  3) Pause/Save
+    ├──────────────────────────────────────────────────────
+    │ Input › _
+    └──────────────────────────────────────────────────────
+
+**Purpose of elements**
+- **Location/Exits:** Communicates navigable options.  
+- **Mini-Map:** Textual map cues for terminal play.  
+- **Status Line:** Quick HUD using aggregated stats.  
+- **Movement Options:** Numbered/lettered to avoid conflicts.  
+- **Inventory/Character:** Fast access to loadout and detailed stats.  
+- **Pause:** Access to save/quit without losing progress.
+
+---
+
+## Encounter / Battle Prompt
+
+    ┌────────────────────────────────────────────────────── Encounter!
+    │ A Goblin ambushes you! (Humanoid family)
+    │ Traits: High Agility; average defenses.
+    │
+    │ What will you do?
+    │ ───────────────────────────────────────────────────────
+    │ 1) Fight
+    │ 2) Attempt to Flee (Agility check)
+    │ 3) Use Item
+    ├──────────────────────────────────────────────────────
+    │ Input › _
+    └─────────────────────────────────────────────────────
+
+**Purpose:** Bridges exploration → combat; exposes family traits relevance.
+
+---
+
+## Battle
+
+    ┌────────────────────────────────────────────────────── Battle
+    │ Enemy: Goblin (Lv 3)  HP: 42/42  Family: Humanoid
+    │ You : Assassin/Hatred (Lv 3)  HP: 76/90  MP: 20/20
+    │ Combat Log:
+    │ • Goblin darts forward! (Speed check)
+    │ • You partially dodge. Damage reduced by 20%.
+    │ Actions:
+    │ 1) Attack (Slash)     2) Skill (Backstab)     3) Items
+    │ 4) Defend (+PhysDef)  5) Special (Crit Focus) 6) Flee
+    │ Notes: Crit chance from Dex; damage = base + mods − resistances.
+    ├──────────────────────────────────────────────────────
+    │ Input › _
+    └──────────────────────────────────────────────────────
+
+**Purpose of elements**
+- **Enemy/Player lines:** Snapshot of key stats and resources.  
+- **Combat Log:** Turn resolution order (important for Speed).  
+- **Actions:** Core commands; names vary by class/school/gear.  
+- **Notes:** Short reminders that reinforce mechanics.
+
+---
+
+## Inventory
+
+    ┌────────────────────────────────────────────────────── Inventory (3/5)
+    │ Armor: Helm [Iron] | Chest [Leather] | Legs [None] | Shoes [Cloth]
+    │ Weapon(s): Dagger [Slash 10]
+    │ Accessory(ies): 1/1 (Agility Charm +1)
+    │ Items:
+    │  1) Healing Potion (x2)
+    │  2) Antidote (x1)
+    │  3) Fire Shard (mat)
+    │
+    │ Rules: Full inventory blocks pickups; accessory swaps not allowed.
+    │ ───────────────────────────────────────────────────────
+    │ A) Use item   B) Equip/Unequip armor/weapon   0) Back
+    ├──────────────────────────────────────────────────────
+    │ Input › _
+    └──────────────────────────────────────────────────────
+
+**Purpose:** Enforces capacity rules; exposes equip slots and items.
+
+---
+
+## Character Sheet
+
+    ┌────────────────────────────────────────────────────── Character Sheet
+    │ Class/School: Assassin / Hatred     Level: 3
+    │ Main Stats:
+    │  • Health 90
+    │  • Physical Def 8  (Pierce 5 | Blunt 6 | Slash 8)
+    │  • Vigor 12        (Strength 7 | Stamina 17)
+    │  • Magical Def 6   (Fire 4 | Water 5 | Earth 6 | Wind 5 | Lightning 4)
+    │  • Magic Power 5   (FireAff 1 | WaterAff 1 | EarthAff 1 | WindAff 2 | LightningAff 0)
+    │  • Immunity 7      (Poison 5 | Paralysis 4 | Sleep 5 | StatRes 4)
+    │  • Agility 9       (Dex 8 | Speed 10)
+    │
+    │ Crit chance = ceil(Dex/10)%;
+    │ Full Dodge = ceil((Dex+Speed)/100)%
+    │ Partial Dodge = ceil((Dex + Speed/2)/10)%
+    ───────────────────────────────────────────────────────
+    │ 0) Back
+    ├──────────────────────────────────────────────────────
+    │ Input › _
+    └──────────────────────────────────────────────────────
+
+**Purpose:** Displays aggregated + specific stats exactly as per your system.
+
+---
+
+## Portal Guard (Boss Gate)
+
+    ┌────────────────────────────────────────────────────── Portal to Floor 2
+    │ A Boss blocks the portal.
+    │
+    │ Prepare?
+    │ ───────────────────────────────────────────────────────
+    │ 1) Fight Boss
+    │ 2) Review Inventory
+    │ 3) Review Character
+    │ 0) Retreat
+    ├──────────────────────────────────────────────────────
+    │ Input › _
+    └──────────────────────────────────────────────────────
+
+**Purpose:** Gives a last prep checkpoint before boss fights.
+
+---
+
+## Game Over / Victory
+
+    ┌────────────────────────────────────────────────────── Game Over
+    │ You fall in the depths of the Dungeon.
+    │ ───────────────────────────────────────────────────────
+    │ 0) Return to Main Menu
+    │ 1) Load Last Save
+    ├──────────────────────────────────────────────────────
+    │ Input › _
+    └──────────────────────────────────────────────────────
+
+    ┌────────────────────────────────────────────────────── Victory!
+    │ THE KING is defeated. Peace returns—for now.
+    │ ───────────────────────────────────────────────────────
+    │ 0) Return to Main Menu
+    │ 1) New Game+
+    ├──────────────────────────────────────────────────────
+    │ Input › _
+    └──────────────────────────────────────────────────────
+
+**Purpose:** Clear endpoints with sensible next steps.
+
+---
+
+> **Tip:** If your README is getting long, wrap each major section in a collapsible block:
+>
+> ```html
+> <details>
+>   <summary>Start / Overview (click to expand)</summary>
+> 
+> <pre>
+> ───────────────────────────────────────────────────────
+>  │Welcome to Dungeon Soul.
+>  ...
+> </pre>
+> 
+> </details>
+> ```
+
+
 ## Class Diagram
  > Include a **class diagram(s)** for your project and a **description** of the diagram(s). Your class diagram(s) should include all the main classes you plan for the project. This should be in sufficient detail that another group could pick up the project this point and successfully complete it. Use proper UML notation (as discussed in the course slides).
  
