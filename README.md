@@ -58,9 +58,8 @@ Game features:
 <img width="769" height="871" alt="UserInterfaceSpecifacation drawio" src="https://github.com/user-attachments/assets/fbecdb2d-8453-4ea8-ad3d-fc8360a95b47" />
 
 ### Screen Layouts
-> Include the layout of each of your screens. The layout should describe the screen’s major components such as menus and prompts for user inputs and expected output, or any graphical user interface components if applicable (e.g. buttons, text boxes, etc). Explain what is on the layout, and the purpose of each menu item, button, etc. If many screens share the same layout, start by describing the general layout and then list the screens that will be using that layout and the differences between each of them.
 
-# Dungeon Soul — UI & Flow (Prototype)
+Dungeon Soul — Each Screen (Prototype)
 
 A terminal-style, turn-based dungeon crawler. This section documents the player-facing screens and the intended flow, plus brief notes on the purpose of each element.
 
@@ -281,7 +280,8 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
 
 ## Encounter / Battle Prompt
 
-    ┌────────────────────────────────────────────────────── Encounter!
+    ┌────────────────────────────────────────────────────── 
+    │ Encounter!
     │ A Goblin ambushes you! (Humanoid family)
     │ Traits: High Agility; average defenses.
     │
@@ -300,7 +300,8 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
 
 ## Battle
 
-    ┌────────────────────────────────────────────────────── Battle
+    ┌────────────────────────────────────────────────────── 
+    │ Battle
     │ Enemy: Goblin (Lv 3)  HP: 42/42  Family: Humanoid
     │ You : Assassin/Hatred (Lv 3)  HP: 76/90  MP: 20/20
     │ Combat Log:
@@ -324,7 +325,8 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
 
 ## Inventory
 
-    ┌────────────────────────────────────────────────────── Inventory (3/5)
+    ┌────────────────────────────────────────────────────── 
+    │ Inventory (3/5)
     │ Armor: Helm [Iron] | Chest [Leather] | Legs [None] | Shoes [Cloth]
     │ Weapon(s): Dagger [Slash 10]
     │ Accessory(ies): 1/1 (Agility Charm +1)
@@ -346,7 +348,8 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
 
 ## Character Sheet
 
-    ┌────────────────────────────────────────────────────── Character Sheet
+    ┌────────────────────────────────────────────────────── 
+    │ Character Sheet
     │ Class/School: Assassin / Hatred     Level: 3
     │ Main Stats:
     │  • Health 90
@@ -372,7 +375,8 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
 
 ## Portal Guard (Boss Gate)
 
-    ┌────────────────────────────────────────────────────── Portal to Floor 2
+    ┌────────────────────────────────────────────────────── 
+    | Portal to Floor 2
     │ A Boss blocks the portal.
     │
     │ Prepare?
@@ -391,7 +395,8 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
 
 ## Game Over / Victory
 
-    ┌────────────────────────────────────────────────────── Game Over
+    ┌────────────────────────────────────────────────────── 
+    │Game Over
     │ You fall in the depths of the Dungeon.
     │ ───────────────────────────────────────────────────────
     │ 0) Return to Main Menu
@@ -400,7 +405,8 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
     │ Input › _
     └──────────────────────────────────────────────────────
 
-    ┌────────────────────────────────────────────────────── Victory!
+    ┌────────────────────────────────────────────────────── 
+    | Victory!
     │ THE KING is defeated. Peace returns—for now.
     │ ───────────────────────────────────────────────────────
     │ 0) Return to Main Menu
@@ -412,22 +418,6 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
 **Purpose:** Clear endpoints with sensible next steps.
 
 ---
-
-> **Tip:** If your README is getting long, wrap each major section in a collapsible block:
->
-> ```html
-> <details>
->   <summary>Start / Overview (click to expand)</summary>
-> 
-> <pre>
-> ───────────────────────────────────────────────────────
->  │Welcome to Dungeon Soul.
->  ...
-> </pre>
-> 
-> </details>
-> ```
-
 
 ## Class Diagram
  > Include a **class diagram(s)** for your project and a **description** of the diagram(s). Your class diagram(s) should include all the main classes you plan for the project. This should be in sufficient detail that another group could pick up the project this point and successfully complete it. Use proper UML notation (as discussed in the course slides).
