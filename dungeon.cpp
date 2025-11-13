@@ -1,0 +1,56 @@
+#include <string>
+#include <vector>
+#include <iostream>
+#include "floorTile.h"
+#include "floor.h"
+#include "dungeon.h"
+#include "player.h"
+using namespace std;
+
+Dungeon::Dungeon(int totalFloors){
+    this->totalFloors = totalFloors;
+    this->currFloorIndex = 0;
+}
+
+void Dungeon::generateDungeon(int width, int height, Player player){
+    for(int i = 0; i < totalFloors; i++){
+        floors.push_back(Floor(height, width, player));
+    }
+}
+
+Floor& Dungeon::getCurrentFloor(){
+    return floors.at(currFloorIndex);
+}
+
+void Dungeon::goToNextFloor(){
+    if(isLastFloor()) return;
+    currFloorIndex++;
+}
+
+bool Dungeon::isLastFloor(){
+    if(currFloorIndex == totalFloors) return true;
+    return false;
+}
+
+void Dungeon::printFloor(Player player){ // update when CharacterStats are made
+    cout << "┌──────────────────────────────────────────────────────" << endl;
+    cout << "├ Floor 1: Cave" << endl;
+    cout << "│ Seen Exits: N (Main Path), E (Side Path A), W (Side Path B)" << endl;
+    cout << "│" << endl;
+    cout << "│ Mini-Map (9×13) — @=You, .=Battle, M=Mini-boss, B=Boss" << endl;
+    cout << "│ _=Empty, N=NPC, T=Trap, #=Wall" << endl;
+    cout << "│" << endl;
+    floors.at(currFloorIndex).printGrid(player);
+    cout << endl;
+    cout << "│" << endl;
+    cout << "│ Status: HP 100 | Vigor 12 | PhysDef 8 | MagDef 6 | Agility 9" << endl;
+    cout << "│         Immunity 7 | Magic 5 | Inventory: 3/5" << endl;
+    cout << "│ ───────────────────────────────────────────────────────" << endl;
+    cout << "│ Movement:" << endl;
+    cout << "│  w) Go North (Main Path)   d) Go East (Side Path A)   a) Go West" << endl;
+    cout << "│  s) Go South" << endl;
+    cout << "│  0) Open Inventory         2) View Character (Stats)  3) Pause/Save" << endl;
+    cout << "├──────────────────────────────────────────────────────" << endl;
+    cout << "│ Input › _" << endl;
+    cout << "└──────────────────────────────────────────────────────" << endl;
+}
