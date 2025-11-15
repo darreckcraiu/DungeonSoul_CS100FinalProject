@@ -3,6 +3,13 @@
 // bring std names (cout, endl) into the global namespace
 using namespace std;
 
+
+
+
+
+
+
+
 int main() {
 
 //Welcome Screen Text
@@ -84,7 +91,8 @@ int main() {
         begin = 0;
     }
     } while(begin != 0);
-
+    cout << endl;
+    
     //NOW WE WILL DO THE BEGIN GAME PART
 
 
