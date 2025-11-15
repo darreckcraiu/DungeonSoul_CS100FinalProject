@@ -3,3 +3,6 @@ CMakeFiles/
 Makefile
 cmake_install.cmake
 game_exec
+a.out
+enemyTester
+libenemyTest.a
