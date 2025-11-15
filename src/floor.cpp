@@ -4,9 +4,9 @@
 #include <ctime>
 #include <stdexcept>
 #include <iostream>
-#include "floorTile.h"
-#include "floor.h"
-#include "player.h"
+#include "../header/floorTile.h"
+#include "../header/floor.h"
+#include "../header/player.h"
 using namespace std;
 
 Floor::Floor(int row, int column, Player player){

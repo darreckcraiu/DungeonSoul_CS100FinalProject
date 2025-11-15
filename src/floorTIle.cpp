@@ -1,7 +1,7 @@
 #include <string>
 #include <vector>
 #include <iostream>
-#include "floorTile.h"
+#include "../header/floorTile.h"
 using namespace std;
 
 FloorTile::FloorTile(){
@@ -77,4 +77,11 @@ void FloorTile::printTile(){
     }else if(tileType == "unwalkable"){
         cout << "# ";
     }
+}
+
+void FloorTile::setTileEnemies(const vector<Enemy*>& tileEnemies) {
+    this->tileEnemies = tileEnemies;
+}
+vector<Enemy*> FloorTile::getTileEnemies() {
+    return tileEnemies;
 }
