@@ -1,4 +1,3 @@
-
 #include <iostream>
 
 // bring std names (cout, endl) into the global namespace
