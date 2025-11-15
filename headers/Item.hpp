@@ -10,7 +10,9 @@ private:
     string description = "{description}";
     int count = 0;
 public:
-    virtual void use() = 0;
+    virtual void use() = 0; //pure virtual function
+
+    bool operator==(const Item& right) const;
 
     Item(string name, string description, int count);    
     string getName() const;

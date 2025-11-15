@@ -1,33 +1,29 @@
-#ifndef INVENTORY_HPP
-#define INVENTORY_HPP
+    #ifndef INVENTORY_HPP
+    #define INVENTORY_HPP
 
-#include <string>
-#include <vector>
-using namespace std;
+    #include <string>
+    #include <vector>
+    using namespace std;
 
-class Item; //forward declaration
+    class Item; //forward declaration
 
-class Inventory {
-private:
-    vector<Item> items;
-    int size; //how many items are currently in the inventory
-    int capacity; //how many items the inventory could hold
+    class Inventory {
+    private:
+        vector<Item> items;
+        int size; //number of items the inventory can hold
 
-public:
-    Inventory(int size, int capacity);
+    public:
+        Inventory(int size);
 
-    bool isFull() const;
-    bool addItem(const Item& item);
-    bool removeItem(const Item& item);
+        bool isFull() const;
+        bool addItem(const Item& item);
+        bool removeItem(const Item& item);
 
-    Item* getItem(const string& name);
-    bool hasItem(const string& name) const;
+        Item* getItem(const string& name);
+        bool hasItem(const string& name) const;
 
-    int getSize() const;
-    int getCapacity() const;
+        int getSize() const;
+        void setSize(int size);
+    };
 
-    void setSize(int size);
-    void setCapacity(int size);
-};
-
-#endif // INVENTORY_HPP
+    #endif // INVENTORY_HPP

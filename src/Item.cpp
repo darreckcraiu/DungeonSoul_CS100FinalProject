@@ -6,6 +6,13 @@ Item::Item(string name, string description, int count) {
     this->count = count;
 }
 
+bool Item::operator==(const Item& other) const { 
+    if (this->name == other.name && this->count == other.count)
+        return true;
+    return false;
+}
+
+
 string Item::getName() const { return this->name; }
 string Item::getDescription() const { return this->description; }
 int Item::getCount() const { return this->count; }

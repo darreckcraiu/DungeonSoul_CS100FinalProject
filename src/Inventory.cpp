@@ -1,13 +1,12 @@
 #include "../headers/Inventory.hpp"
 #include "../headers/Item.hpp"
 
-Inventory::Inventory(int size, int capacity) {
+Inventory::Inventory(int size) {
     this->size = size;
-    this->capacity = capacity;
 }
 
 bool Inventory::isFull() const {
-    return size >= capacity;
+    return size >= items.size();
 }
 
 bool Inventory::addItem(const Item& item) {
@@ -20,30 +19,38 @@ bool Inventory::addItem(const Item& item) {
 bool Inventory::removeItem(const Item& item) {
     auto it = items.begin(); //iterator for the items vector
     for (it; it != items.end(); it++) {
-        if (item.getName() == it->getName()) {
-            int count = item.getCount();
+        if (item == *it) {
+            int count = it->getCount();
             if (count > 1) {
-                item.setCount(--count);
-                break;
+                it->setCount(count - 1);
             }
             else {
                 items.erase(it);
-                break;
             }
+            return true;
         }
     }
+    return false;
 }
 
 Item* Inventory::getItem(const std::string& name) {
-
+    auto it = items.begin(); //iterator for the items vector
+    for (it; it != items.end(); it++) {
+        if (name == it->getName()) {
+            return &(*it);
+        }
+    }
+    return nullptr;
 }
 
 bool Inventory::hasItem(const std::string& name) const {
-
+    auto it = items.begin(); //iterator for the items vector
+    for (it; it != items.end(); it++) {
+        if (name == it->getName())
+            return true;
+    }
+    return false;
 }
 
 int Inventory::getSize() const { return this->size; }
-int Inventory::getCapacity() const { return this->capacity; }
-
 void Inventory::setSize(int size) { this->size = size; }
-void Inventory::setCapacity(int capacity) { this->capacity = capacity; }
