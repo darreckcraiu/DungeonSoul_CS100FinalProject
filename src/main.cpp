@@ -1,9 +1,15 @@
-
 #include <iostream>
 #include "dungeon.h"
 
 // bring std names (cout, endl) into the global namespace
 using namespace std;
+
+
+
+
+
+
+
 
 int main() {
 
@@ -86,7 +92,8 @@ int main() {
         begin = 0;
     }
     } while(begin != 0);
-
+    cout << endl;
+    
     //NOW WE WILL DO THE BEGIN GAME PART
     Player player = Player();
     Dungeon dungeon = Dungeon(1); // 1 floor for now

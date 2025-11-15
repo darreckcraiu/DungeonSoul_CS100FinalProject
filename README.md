@@ -43,7 +43,7 @@ Game features:
 ## User Interface Specification
 
 ### Navigation Diagram
-<img width="769" height="871" alt="UserInterfaceSpecifacation drawio" src="https://github.com/user-attachments/assets/fbecdb2d-8453-4ea8-ad3d-fc8360a95b47" />
+<img width="709" height="1061" alt="UserInterfaceSpecifacation drawio (1)" src="https://github.com/user-attachments/assets/c729cddc-e895-4e12-b89b-c16720c413fc" />
 
 ### Screen Layouts
 
