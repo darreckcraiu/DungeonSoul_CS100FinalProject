@@ -1,10 +1,10 @@
 #include <string>
 #include <vector>
 #include <iostream>
-#include "floorTile.h"
-#include "floor.h"
-#include "dungeon.h"
-#include "player.h"
+#include "../header/floorTile.h"
+#include "../header/floor.h"
+#include "../header/dungeon.h"
+#include "../header/player.h"
 using namespace std;
 
 Dungeon::Dungeon(int totalFloors){

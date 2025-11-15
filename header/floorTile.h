@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include "../header/Enemy.h"
 using namespace std;
 
 class FloorTile{
@@ -13,9 +14,9 @@ private:
     bool hasTreasure;
     bool hasPortal;
     bool isWalkable;
+    vector<Enemy*> tileEnemies;
 
-    //commented out due to enemies,NPCs, and Items not being implemented yet
-    //vector<Enemy*> tileEnemies;
+    //commented out due to NPCs, and Items not being implemented yet
     //NPC* tileNPC;
     //vector<Item> treasure;
 
@@ -35,9 +36,10 @@ public:
     bool getIsWalkable();
     void printTile();
 
+    void setTileEnemies(const vector<Enemy*>&);
+    vector<Enemy*> getTileEnemies();
+
     //commented out due to enemies,NPCs, and Items not being implemented yet
-    //setTileEnemies(vector<Enemy>)
-    //getTileEnemies(): vector<Enemy>
     //setTileNPC(NPC) 
     //getTileNPC(): NPC
     //setTreasure(vector<Items>)
