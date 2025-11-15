@@ -1,5 +1,5 @@
-
 #include <iostream>
+#include "dungeon.h"
 
 // bring std names (cout, endl) into the global namespace
 using namespace std;
@@ -95,8 +95,12 @@ int main() {
     cout << endl;
     
     //NOW WE WILL DO THE BEGIN GAME PART
-
-
+    Player player = Player();
+    Dungeon dungeon = Dungeon(1); // 1 floor for now
+    dungeon.generateDungeon(3,3,player); // 3x3 for now
+    //Assuming that minibosses are on treasure tiles and bosses are on portal tiles
+    dungeon.printFloor(player);
+    
 
     return 0; 
 }
