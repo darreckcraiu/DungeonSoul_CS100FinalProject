@@ -412,6 +412,29 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
 
 **Description:** Dungeon Soul is a game that can be split into many different parts which are made up of classes. These classes can be split into different catagories: Game Systems, Game Items, Non-player Characters, Game Board Set-up, and Player Characrters. The game itself is made using the Dungeon class which is made up of Floor classes, which is made up of FloorTie classes. The FloorTile class hold information about what is on every tile, the Floor class holds information about the location of every tile as well as ensureing that placement of certain key things like the portal to the next floor and the player spawn location, and the Dungeon class holds all of the floors and works to move players between said floors. The Item class is split into four subclasses Weapon, Armor, Accessory, and HealthPotion which are all self-describing (the weapon class deals with ingame weapons, armor class with ingame armor, etc.) with the Item class itself holding information that is universal between all the items in the game. The CombatSystem class works to detmerine what happens during combat working together with player input and the AIController class to do so. The AIController class works to determine what enemies do during battle. The Inventory Class works as the Inventory system for both players and NPCs. The Actor Class works to hold informaiton about where and what non-player entitites are doing. The Character subclass works to determine information baout all non-player characters and has 2 subclasses of its own. The Enemy subclass determines what Enemies the player will fight as well as what they will give the player. The NPC subclass determines what friendly NPCs the player will interact with in the dungeon as well as what items they can trade with the player. Finally the Player class holds all the information important for the player character allowing for a smooth playing experience. The Player class is dependent on both the Inventory and Weapon/Armor/Accessory classes to hold information on teh player's equiped and stored items. The CombatSystem Class is dependent on the Player, Character, and AIController classes to determine what happens during combat. The AIController class is dependent on the Enemy class to determine what the enemy will do. The Inventory class is dependent on the Item class to store in-game items. Finally, the FloorTile class is dependent on the Item, Enemy, and NPC classes in order to place all the enemies, NPCs, and treasure in each floor. NOTE: Beyond just the aforementioned classes, there is also a struct called CharacterStats which as the name implies holds all of the stat information for all player and non-player characters in the game. it was made because there are many stats in Dungeon Soul and many of these stats are shared entirely between player and non-player characters (EX: both the player and enemies have a maximum HP stat) 
 
+**SOLID UPDATES:**
+floorTile:
+S: floorTile prints itself so a renderer was added to main so floorTIle doesn’t have to print
+O: adding new types of tiles requires changing preexisting code, so the class was split up so if a new tile type has to be made, you can just make a new subclass
+L: children works as functioning tiles
+I: Already accomplished, the class uses everything in its dependencies whether directly or indirectly
+D: Abstracted with the creation of multiple subclasses
+
+floor:
+S: floor prints itself so a renderer was added to main  so floor doesn’t have to print Also moved checking for a valid tile to the player
+O: Already accomplished, is made so adding floors doesn’t require changing code for any floors already present
+L: Already accomplished, no children
+I: Already accomplished, everything in floorTile is used in floor, both directly and indirectly, no other dependencies
+D: Already accomplished, everything is abstract
+
+dungeon:
+S: dungeon prints itself so a renderer was added to main  so dungeon doesn’t have to print
+O: Already accomplished, can be extended in anyway without changing the code already present in dungeon
+L: Already accomplished, no children
+I: Already accomplished, everything in floor is used in dungeon, both directly and indirectly, no other dependencies
+D: Already accomplished, everything is abstract
+
+
  
  > ## Phase III
  > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
