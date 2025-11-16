@@ -53,7 +53,11 @@ int Inventory::getSize() const { return this->size; }
 void Inventory::setSize(int size) { this->size = size; }
 
 void Inventory::printInventory() const {
+    if (items.size() <= 0) {
+        cout << "Inventory is empty\n";
+        return;
+    }
     for (const auto& item : items) {
-        cout << item->getName() << "\tx" << item->getCount();
+        cout << item->getName() << "\tx" << item->getCount() << '\n';
     }
 };
