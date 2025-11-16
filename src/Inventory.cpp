@@ -1,32 +1,29 @@
 #include "../header/Inventory.hpp"
 #include "../header/Item.hpp"
+#include <iostream>
+#include <iomanip>
+using namespace std;
 
 Inventory::Inventory(int size) {
     this->size = size;
 }
 
 bool Inventory::isFull() const {
-    return size >= items.size();
+    return items.size() >= size;
 }
 
-bool Inventory::addItem(const Item& item) {
+bool Inventory::addItem(Item* item) {
     if (isFull())
         return false;
     items.push_back(item);
     return true;
 }
 
-bool Inventory::removeItem(const Item& item) {
+bool Inventory::removeItem(Item* item) {
     auto it = items.begin(); //iterator for the items vector
-    for (it; it != items.end(); it++) {
+    for (; it != items.end(); it++) {
         if (item == *it) {
-            int count = it->getCount();
-            if (count > 1) {
-                it->setCount(count - 1);
-            }
-            else {
-                items.erase(it);
-            }
+            items.erase(it);
             return true;
         }
     }
@@ -35,9 +32,9 @@ bool Inventory::removeItem(const Item& item) {
 
 Item* Inventory::getItem(const std::string& name) {
     auto it = items.begin(); //iterator for the items vector
-    for (it; it != items.end(); it++) {
-        if (name == it->getName()) {
-            return &(*it);
+    for (; it != items.end(); it++) {
+        if (name == (*it)->getName()) {
+            return *it;
         }
     }
     return nullptr;
@@ -45,8 +42,8 @@ Item* Inventory::getItem(const std::string& name) {
 
 bool Inventory::hasItem(const std::string& name) const {
     auto it = items.begin(); //iterator for the items vector
-    for (it; it != items.end(); it++) {
-        if (name == it->getName())
+    for (; it != items.end(); it++) {
+        if (name == (*it)->getName())
             return true;
     }
     return false;
@@ -54,3 +51,9 @@ bool Inventory::hasItem(const std::string& name) const {
 
 int Inventory::getSize() const { return this->size; }
 void Inventory::setSize(int size) { this->size = size; }
+
+void Inventory::printInventory() const {
+    for (const auto& item : items) {
+        cout << item->getName() << "\tx" << item->getCount();
+    }
+};

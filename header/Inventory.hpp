@@ -9,16 +9,16 @@
 
     class Inventory {
     private:
-        vector<Item> items;
+        vector<Item*> items;
         int size; //number of items the inventory can hold
 
     public:
         Inventory(int size);
 
         bool isFull() const;
-        bool addItem(const Item& item);
-        bool removeItem(const Item& item);
-
+        bool addItem(Item* item);
+        bool removeItem(Item* item);
+        void printInventory() const;
         Item* getItem(const string& name);
         bool hasItem(const string& name) const;
 
