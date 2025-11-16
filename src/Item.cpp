@@ -1,4 +1,4 @@
-#include "../headers/Item.hpp"
+#include "../header/Item.hpp"
 
 Item::Item(string name, string description, int count) {
     this->name = name;

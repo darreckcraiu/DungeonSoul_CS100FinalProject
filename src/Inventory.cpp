@@ -1,5 +1,5 @@
-#include "../headers/Inventory.hpp"
-#include "../headers/Item.hpp"
+#include "../header/Inventory.hpp"
+#include "../header/Item.hpp"
 
 Inventory::Inventory(int size) {
     this->size = size;
