@@ -1,6 +1,8 @@
 CMAKE_MINIMUM_REQUIRED(VERSION 3.0)
 project(dungeon_soul)
 
+ADD_SUBDIRECTORY(external/googletest)
+
 ADD_EXECUTABLE(game_exec
     src/main.cpp
     src/Actor.cpp
@@ -30,3 +32,11 @@ ADD_EXECUTABLE(enemyTileTester
     src/Enemy.cpp
     src/floorTIle.cpp
 )
+
+ADD_EXECUTABLE(gtesting
+    tests/gtesting.cpp
+)
+
+
+TARGET_LINK_LIBRARIES(gtesting gtest)
+TARGET_COMPILE_DEFINITIONS(gtesting PRIVATE gtest_disable_pthreads=ON)
