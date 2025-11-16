@@ -2,6 +2,7 @@
 #define PLAYER_H
 #include <string>
 #include <vector>
+#include "../header/Inventory.hpp"
 using namespace std;
 
 class Player{
@@ -17,10 +18,10 @@ private:
     string name;
     string playerClass;
     string classSchool;
+    Inventory playerInventory;
 
-    // implement Inventory, CharacterStats, Accessory, and Armor
+    // implement CharacterStats, Accessory, and Armor
     //stats: CharacterStats
-    //playerInventory: Inventory
     //equippedWeapon: Armor
     //headArmor: Armor
     //chestArmor: Armor
