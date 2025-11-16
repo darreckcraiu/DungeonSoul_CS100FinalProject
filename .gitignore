@@ -3,9 +3,10 @@ CMakeFiles/
 Makefile
 cmake_install.cmake
 game_exec
-a.out
+*.out
 enemyTester
 libenemyTest.a
 enemyTileTester
 libenemyTileTest.a
 lib/
+gtesting

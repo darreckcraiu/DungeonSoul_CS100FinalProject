@@ -35,6 +35,8 @@ ADD_EXECUTABLE(enemyTileTester
 
 ADD_EXECUTABLE(gtesting
     tests/gtesting.cpp
+    src/Inventory.cpp
+    src/Item.cpp
 )
 
 
