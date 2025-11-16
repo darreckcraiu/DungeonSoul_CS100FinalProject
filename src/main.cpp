@@ -15,7 +15,13 @@ int main() {
 
 //Welcome Screen Text
     int begin = 1;
+    int classSchoolDone = 1;
     int userInput;
+    int classChoice;
+    int schoolChoice;
+    //Player player = Player();
+    //Player.setClass("Null");
+    //Player.setSchool("Null");
     do{
     cout << "------------------------------------------------------" << endl;
     cout << "Welcome to Dungeon Soul." << endl << endl;
@@ -37,7 +43,160 @@ int main() {
     cout << " Input: ";
     cin >> userInput;
     if(userInput == 0){
-        begin = 0;
+        do{
+            classSchoolDone = 1;
+            cout << "------------------------------------------------------" << endl;
+            cout << " Choose Your Character" << endl;
+            cout << endl;
+            cout << " Select your Class:" << endl;
+            cout << " 1) Swordsman - Strong single hits; balanced gear." << endl;
+            cout << " 2) Mage      - Elemental casting; varied resistances." << endl;
+            cout << " 3) Assassin  - Speed, crits, and status focus." << endl;
+            cout << " 4) Tank      - High defenses, frontline control." << endl;
+            cout << endl;
+            cout << " (You will pick a School next.)" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << " 0) Back" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << " Input: ";
+            cin >> classChoice;
+            if(classChoice == 0){
+                classSchoolDone = 0;
+            }
+            else if(classChoice == 1){
+                //Player.setClass("Swordsman");
+                cout << "------------------------------------------------------" << endl;
+                cout << " 1) School of Strength - Big single-hit damage (high Vigor)." << endl;
+                cout << " 2) School of Agility  - Multi-hit strings (high Agility)." << endl;
+                cout << " 3) School of Balance  - Mix of power and speed." << endl;
+                cout << "------------------------------------------------------" << endl;
+                cout << " 0) Back" << endl;
+                cout << "------------------------------------------------------" << endl;
+                cout << " Input: ";
+                cin >> schoolChoice;
+                if(schoolChoice == 0){
+
+                }
+                else if(schoolChoice == 1){
+                    //Player.setSchool("Strength");
+                    classSchoolDone = 0;
+                    
+                }
+                else if(schoolChoice == 2){
+                    //Player.setSchool("Agility");
+                    classSchoolDone = 0;
+                }
+                else if(schoolChoice == 3){
+                    //Player.setSchool("Balance");
+                    classSchoolDone = 0;
+                }
+            }
+            else if(classChoice == 2){
+                //Player.setClass("Mage");
+                cout << "------------------------------------------------------" << endl;
+                cout << " 1) Red & Purple  - Fire + Lightning." << endl;
+                cout << " 2) Blue & Brown  - Water + Earth." << endl;
+                cout << " 3) Change        - Wind + status/healing." << endl;
+                cout << "------------------------------------------------------" << endl;
+                cout << " 0) Back" << endl;
+                cout << "------------------------------------------------------" << endl;
+                cout << " Input: ";
+                cin >> schoolChoice;
+                if(schoolChoice == 0){
+
+                }
+                else if(schoolChoice == 1){
+                    //Player.setSchool("redAndPurple");
+                    classSchoolDone = 0;
+                    
+                }
+                else if(schoolChoice == 2){
+                    //Player.setSchool("blueAndBrown");
+                    classSchoolDone = 0;
+                }
+                else if(schoolChoice == 3){
+                    //Player.setSchool("change");
+                    classSchoolDone = 0;
+                }
+            }
+            else if(classChoice == 3){
+                //Player.setClass("Assassin");
+                cout << "------------------------------------------------------" << endl;
+                cout << " 1) Unseen   - Extreme speed, early turn order." << endl;
+                cout << " 2) Unwanted - Status application specialist." << endl;
+                cout << " 3) Hatred   - High Dex: crit and dodge focus." << endl;
+                cout << "------------------------------------------------------" << endl;
+                cout << " 0) Back" << endl;
+                cout << "------------------------------------------------------" << endl;
+                cout << " Input: ";
+                cin >> schoolChoice;
+                if(schoolChoice == 0){
+
+                }
+                else if(schoolChoice == 1){
+                    //Player.setSchool("Unseen");
+                    classSchoolDone = 0;
+                    
+                }
+                else if(schoolChoice == 2){
+                    //Player.setSchool("Unwanted");
+                    classSchoolDone = 0;
+                }
+                else if(schoolChoice == 3){
+                    //Player.setSchool("Hatred");
+                    classSchoolDone = 0;
+                }
+            }
+            else if(classChoice == 4){
+                //Player.setClass("Tank");
+                cout << "------------------------------------------------------" << endl;
+                cout << " 1) Wall      - Physical defense specialist." << endl;
+                cout << " 2) Mysteries - Elemental defense specialist." << endl;
+                cout << " 3) Protector - Balanced defenses." << endl;
+                cout << "------------------------------------------------------" << endl;
+                cout << " 0) Back" << endl;
+                cout << "------------------------------------------------------" << endl;
+                cout << " Input: ";
+                cin >> schoolChoice;
+                if(schoolChoice == 0){
+                    
+                }
+                else if(schoolChoice == 1){
+                    //Player.setSchool("Wall");
+                    classSchoolDone = 0;
+                    
+                }
+                else if(schoolChoice == 2){
+                    //Player.setSchool("Mysteries");
+                    classSchoolDone = 0;
+                }
+                else if(schoolChoice == 3){
+                    //Player.setSchool("Protector");
+                    classSchoolDone = 0;
+                }
+            }else{
+                cout << "invalid input" << endl;
+            }
+
+
+        }while(classSchoolDone != 0);
+        //Have the confirm screen here / or go back
+        //cout << "test / complete" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Confirm Entry to the Dungeon" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " You have chosen:" << endl;
+        //cout << "   Class : " << Player.getClass() << endl;
+        //cout << "   School: " << Player.getSchool() << endl;
+        cout << endl;
+        cout << " Enter the dungeon?" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Yes, begin Floor 1" << endl;
+        cout << " 1) No, change my choices" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cin >> begin;
+    
     }
     else if(userInput == 1){
         cout << "------------------------------------------------------" << endl;
@@ -87,20 +246,29 @@ int main() {
     }
     else if(userInput == 3){
         return 0;
-    }else{
-        cout << "WELL WELL WELL WRONG INPUT WILL MEAN WE JUMPING STRAIGHT INTO THE GAME" << endl;
         begin = 0;
+    }else{
+        cout << "invalid input" << endl;
+        
     }
     } while(begin != 0);
     cout << endl;
-    
+    cout << "------------------------Game Beigns place holder" << endl;
+
+    //Next steps set everyones stats depending on their class and school
+   
+
+
+     //Player.setClass(string);
+    //Player.setClassSchool(string);
+    /*
     //NOW WE WILL DO THE BEGIN GAME PART
     Player player = Player();
     Dungeon dungeon = Dungeon(1); // 1 floor for now
     dungeon.generateDungeon(3,3,player); // 3x3 for now
     //Assuming that minibosses are on treasure tiles and bosses are on portal tiles
     dungeon.printFloor(player);
-    
+    */
 
     return 0; 
 }
