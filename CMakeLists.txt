@@ -1,5 +1,32 @@
 CMAKE_MINIMUM_REQUIRED(VERSION 3.0)
+project(dungeon_soul)
 
 ADD_EXECUTABLE(game_exec
     src/main.cpp
+    src/Actor.cpp
+    src/Character.cpp
+    src/Enemy.cpp
+    src/floorTIle.cpp
+    src/floor.cpp
+    src/dungeon.cpp
+    src/player.cpp
+)
+
+add_library(enemyTest STATIC tests/enemyTest.cpp)
+
+ADD_EXECUTABLE(enemyTester
+    tests/enemyTest.cpp
+    src/Actor.cpp
+    src/Character.cpp
+    src/Enemy.cpp
+)
+
+add_library(enemyTileTest STATIC tests/enemyTileTest.cpp)
+
+ADD_EXECUTABLE(enemyTileTester
+    tests/enemyTileTest.cpp
+    src/Actor.cpp
+    src/Character.cpp
+    src/Enemy.cpp
+    src/floorTIle.cpp
 )
