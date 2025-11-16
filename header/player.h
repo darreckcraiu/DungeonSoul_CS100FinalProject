@@ -52,10 +52,10 @@ public:
     void setName(string name);
     string getName();
     void printStats();
-    void setMaxInventorySlots(int);
     void setMaxAccessorySlots(int);
-    int getMaxInventorySlots();
     int getMaxAccessorySlots();
+    void openInventory();
+    
 
     // implement Inventory, CharacterStats, Accessory, Item, Weapon, and Armor
     //setStats(CharacterStats)

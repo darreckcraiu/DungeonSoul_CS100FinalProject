@@ -28,11 +28,3 @@ int Player::getX(){
 int Player::getY(){
     return Y;
 }
-
-void Player::setMaxInventorySlots(int maxInventorySlots) {
-    playerInventory.setSize(maxInventorySlots);
-}
-
-int Player::getMaxInventorySlots() {
-    return playerInventory.getSize();
-}
