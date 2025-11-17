@@ -418,7 +418,7 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
  
  ## Phase III
 
-**SOLID UPDATES:**
+**SOLID UML UPDATES:**
  * floorTile:
 S: floorTile prints itself so a renderer was added to main so floorTIle doesn’t have to print
 O: adding new types of tiles requires changing preexisting code, so the class was split up so if a new tile type has to be made, you can just make a new subclass
@@ -439,6 +439,9 @@ O: Already accomplished, can be extended in anyway without changing the code alr
 L: Already accomplished, no children
 I: Already accomplished, everything in floor is used in dungeon, both directly and indirectly, no other dependencies
 D: Already accomplished, everything is abstract
+
+ * Item:
+For the Item class, the increaseQuantity method was removed to better follow the SRP; the count member already has a getter and setter. The useItem method was modified to be a pure virtual function to allow child classes of Item to ovverride it which follows the OCP. This also follows the LSP because Item will act as parent class for all derived kinds of items. This also follows the DIP as the Inventory class doesn't depend on concrete types but rather the "Item" abstraction.
 
  
  > ## Final deliverable
