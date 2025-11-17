@@ -38,7 +38,7 @@ Game features:
   - 10+ different items
   - The player starts with a small inventory but it can be upgraded to hold more items. The player is always able to wear four pieces of armor (a helmet, chestplate, leggings, and boot) weild one or two weapons (depending on if they are one or two handed weapons) and one accessory that gives a special boost. With upgrades a player can hold up to 3 accessories. Without upgrades the player can hold up to 5 non-equipped unique items, which can be upgraded to 7, 10, and eventually 15 non-equipped unique items. These items can be backup weapons/armor/accessories, materials to make/upgrade weapons/armor/accessories, or consumables like health potions or status ailment cures. The inventory is shown as a list with item name followed by quantity. EX: Health Potion x4
   - 4+ different player classes (different abilities and stats)
- > ## Phase II
+ ## Phase II
 
 ## User Interface Specification
 
