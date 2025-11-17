@@ -416,7 +416,7 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
 
 
  
- > ## Phase III
+ ## Phase III
 
 **SOLID UPDATES:**
 floorTile:
