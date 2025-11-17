@@ -441,7 +441,10 @@ I: Already accomplished, everything in floor is used in dungeon, both directly a
 D: Already accomplished, everything is abstract
 
  * Item:
-For the Item class, the increaseQuantity method was removed to better follow the SRP; the count member already has a getter and setter. The useItem method was modified to be a pure virtual function to allow child classes of Item to ovverride it which follows the OCP. This also follows the LSP because Item will act as parent class for all derived kinds of items. This also follows the DIP as the Inventory class doesn't depend on concrete types but rather the "Item" abstraction.
+For the Item class, the increaseQuantity method was removed to better follow the SRP; the count member already has a getter and setter. The useItem method was modified to be a pure virtual function to allow child classes of Item to ovverride it which follows the OCP. This also follows the LSP because Item will act as parent class for all derived kinds of items. This also follows the DIP as the Inventory class doesn't depend on concrete types but rather the "Item" abstraction. This helps us write better code because we can modify how all items work by modifying just the Item class.
+
+ * Inventory:
+For the Inventory class, the vector of Item is now a vector of Item* which allows the Inventory class to hold any Item types and not worry about how they are implmented or created or destroyed, and this follows the SRP, the OCP, the LSP, and the DIP. The Inventory class can now work with any class that inherits from Item. It also no longer is responsible for knowing details about the Item objects it holds because it only has their pointers. This helps us write better code because we can modify Item-derived classes without having to modify Inventory.
 
  
  > ## Final deliverable
