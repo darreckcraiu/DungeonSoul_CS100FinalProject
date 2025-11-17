@@ -419,21 +419,21 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
  ## Phase III
 
 **SOLID UPDATES:**
-floorTile:
+-floorTile:
 S: floorTile prints itself so a renderer was added to main so floorTIle doesn’t have to print
 O: adding new types of tiles requires changing preexisting code, so the class was split up so if a new tile type has to be made, you can just make a new subclass
 L: children works as functioning tiles
 I: Already accomplished, the class uses everything in its dependencies whether directly or indirectly
 D: Abstracted with the creation of multiple subclasses
 
-floor:
+-floor:
 S: floor prints itself so a renderer was added to main  so floor doesn’t have to print Also moved checking for a valid tile to the player
 O: Already accomplished, is made so adding floors doesn’t require changing code for any floors already present
 L: Already accomplished, no children
 I: Already accomplished, everything in floorTile is used in floor, both directly and indirectly, no other dependencies
 D: Already accomplished, everything is abstract
 
-dungeon:
+-dungeon:
 S: dungeon prints itself so a renderer was added to main  so dungeon doesn’t have to print
 O: Already accomplished, can be extended in anyway without changing the code already present in dungeon
 L: Already accomplished, no children
