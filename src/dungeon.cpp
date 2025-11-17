@@ -33,24 +33,24 @@ bool Dungeon::isLastFloor(){
 }
 
 void Dungeon::printFloor(Player player){ // update when CharacterStats are made
-    cout << "┌──────────────────────────────────────────────────────" << endl;
-    cout << "├ Floor 1: Cave" << endl;
-    cout << "│ Seen Exits: N (Main Path), E (Side Path A), W (Side Path B)" << endl;
-    cout << "│" << endl;
-    cout << "│ Mini-Map (9×13) — @=You, .=Battle, M=Mini-boss, B=Boss" << endl;
-    cout << "│ _=Empty, N=NPC, T=Trap, #=Wall" << endl;
-    cout << "│" << endl;
+    cout << "------------------------------------------------------" << endl;
+    cout << " Floor 1: Cave" << endl;
+    //cout << " Seen Exits: N (Main Path), E (Side Path A), W (Side Path B)" << endl;
+    cout << "" << endl;
+    cout << " Mini-Map (9×13) — @=You, X=Battle, M=Mini-boss, B=Boss" << endl;
+    cout << " O=Empty, N=NPC, T=Trap, #=Wall" << endl;
+    cout << "" << endl;
     floors.at(currFloorIndex).printGrid(player);
     cout << endl;
-    cout << "│" << endl;
-    cout << "│ Status: HP 100 | Vigor 12 | PhysDef 8 | MagDef 6 | Agility 9" << endl;
-    cout << "│         Immunity 7 | Magic 5 | Inventory: 3/5" << endl;
-    cout << "│ ───────────────────────────────────────────────────────" << endl;
-    cout << "│ Movement:" << endl;
-    cout << "│  w) Go North (Main Path)   d) Go East (Side Path A)   a) Go West" << endl;
-    cout << "│  s) Go South" << endl;
-    cout << "│  0) Open Inventory         2) View Character (Stats)  3) Pause/Save" << endl;
-    cout << "├──────────────────────────────────────────────────────" << endl;
-    cout << "│ Input › _" << endl;
-    cout << "└──────────────────────────────────────────────────────" << endl;
+    cout << "" << endl;
+    cout << " Status: HP 100 | Vigor 12 | PhysDef 8 | MagDef 6 | Agility 9" << endl;
+    cout << "         Immunity 7 | Magic 5 | Inventory: 3/5" << endl;
+    cout << " ------------------------------------------------------" << endl;
+    cout << " Movement:" << endl;
+    cout << "  w) Up   s) Down   a) Left   d) Right" << endl;
+    cout << "" << endl;
+    cout << "  E) Open Inventory         Q) View Character         P) Pause/Save" << endl;
+    cout << "------------------------------------------------------" << endl;
+    cout << " Input: ";
+    cout << "------------------------------------------------------" << endl;
 }

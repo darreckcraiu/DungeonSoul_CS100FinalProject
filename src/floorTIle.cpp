@@ -63,9 +63,9 @@ bool FloorTile::getIsWalkable(){
 
 void FloorTile::printTile(){
     if(tileType == "empty"){
-        cout << "_ "; 
+        cout << "O "; 
     }else if(tileType == "enemy"){
-        cout << ". ";
+        cout << "X ";
     }else if(tileType == "trap"){
         cout << "T ";
     }else if(tileType == "treasure"){
