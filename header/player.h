@@ -55,15 +55,15 @@ public:
     void setMaxAccessorySlots(int);
     int getMaxAccessorySlots();
     void openInventory();
+    void useItem(Item* item);
     
 
-    // implement Inventory, CharacterStats, Accessory, Item, Weapon, and Armor
+    // implement Inventory, CharacterStats, Accessory, Weapon, and Armor
     //setStats(CharacterStats)
     //getStats(): CharacterStats
     //equipArmor(Armor)
     //equipWeapon(Weapon)
     //equipAccessory(Accessory)
-    //useItem(Item)
 };
 
 #endif
