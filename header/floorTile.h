@@ -15,11 +15,11 @@ private:
     bool hasPortal;
     bool isWalkable;
     vector<Enemy*> tileEnemies;
+    vector<Item*> treasureItems;
 
-    //commented out due to NPCs, and Items not being implemented yet
+
+    //commented out due to NPCs not being implemented yet
     //NPC* tileNPC;
-    //vector<Item> treasure;
-
 public:
     FloorTile();
     void setTileType(string); //enemy, trap, treasure, empty, npc
@@ -38,12 +38,12 @@ public:
 
     void setTileEnemies(const vector<Enemy*>&);
     vector<Enemy*> getTileEnemies();
+    void setTreasureItems(const vector<Item*>& treasureItems);
+    vector<Item*>& getTreasureItems() const;
 
-    //commented out due to enemies,NPCs, and Items not being implemented yet
+    //commented out due to enemies,NPCs not being implemented yet
     //setTileNPC(NPC) 
     //getTileNPC(): NPC
-    //setTreasure(vector<Items>)
-    //getTreasure(): vector<Item>
 };
 
 #endif

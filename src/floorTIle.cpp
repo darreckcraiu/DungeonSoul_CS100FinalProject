@@ -2,6 +2,7 @@
 #include <vector>
 #include <iostream>
 #include "../header/floorTile.h"
+#include "../header/Item.h"
 using namespace std;
 
 FloorTile::FloorTile(){
@@ -84,4 +85,12 @@ void FloorTile::setTileEnemies(const vector<Enemy*>& tileEnemies) {
 }
 vector<Enemy*> FloorTile::getTileEnemies() {
     return tileEnemies;
+}
+
+void FloorTile::setTreasureItems(const vector<Item*>& treasureItems) {
+    this->treasureItems = treasureItems;
+}
+
+vector<Item*>& FloorTile::getTreasureItems() const {
+    return this->treasureItems;
 }
