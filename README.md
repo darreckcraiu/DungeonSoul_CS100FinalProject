@@ -418,7 +418,8 @@ A terminal-style, turn-based dungeon crawler. This section documents the player-
  
  ## Phase III
 
-**SOLID UML UPDATES:**
+**SOLID UML UPDATES:** (SRP – Single Responsibility Principle, OCP – Open/Closed Principle, LSP – Liskov Substitution Principle, ISP – Interface Segregation Principle, DIP – Dependency Inversion Principle)
+
  * floorTile:
 S: floorTile prints itself so a renderer was added to main so floorTIle doesn’t have to print
 O: adding new types of tiles requires changing preexisting code, so the class was split up so if a new tile type has to be made, you can just make a new subclass
@@ -446,6 +447,8 @@ For the Item class, the increaseQuantity method was removed to better follow the
  * Inventory:
 For the Inventory class, the vector of Item is now a vector of Item* which allows the Inventory class to hold any Item types and not worry about how they are implmented or created or destroyed, and this follows the SRP, the OCP, the LSP, and the DIP. The Inventory class can now work with any class that inherits from Item. It also no longer is responsible for knowing details about the Item objects it holds because it only has their pointers. This helps us write better code because we can modify Item-derived classes without having to modify Inventory.
 
+ * Weapon, healthPotion:
+For Weapon and healthPotion which both derive from Item, they both now also implement the IUsable interface which follows the ISP and the OCP. Also, for the healthPotion the getter and setter were both removed to remove the ability for other classes which interact with healthPotion objects to modify the heal amount of it after construction. A constructor was also added so now a health potion's heal amount can only be set at construction which is following the SRP and the OCP. These changes make coding for us easier because they allow weapons and health potions to still be considered items (even though they also use an interface that some other items don't) and treated as such in other parts of the program and because they will prevent certain bugs that might have arised with health potion heal amounts being modified by outside classes in the future.
  
  > ## Final deliverable
  > All group members will give a demo to the reader during lab time. ou should schedule your demo on Calendly with the same reader who took your second scrum meeting. The reader will check the demo and the project GitHub repository and ask a few questions to all the team members. 
