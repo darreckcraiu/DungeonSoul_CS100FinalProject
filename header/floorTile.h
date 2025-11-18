@@ -3,7 +3,7 @@
 
 #include <string>
 #include <vector>
-#include "../header/Enemy.h"
+#include "Enemy.h"
 using namespace std;
 
 class FloorTile{
@@ -39,7 +39,7 @@ public:
     void setTileEnemies(const vector<Enemy*>&);
     vector<Enemy*> getTileEnemies();
     void setTreasureItems(const vector<Item*>& treasureItems);
-    vector<Item*>& getTreasureItems() const;
+    vector<Item*>& getTreasureItems();
 
     //commented out due to enemies,NPCs not being implemented yet
     //setTileNPC(NPC) 
