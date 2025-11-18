@@ -444,6 +444,27 @@ L: Already accomplished, no children
 I: Already accomplished, everything in floor is used in dungeon, both directly and indirectly, no other dependencies
 D: Already accomplished, everything is abstract
 
+ * Actor:
+ S: Already accomplised, Actor only deals with holding location information and whether the character is alive
+ O: Already accomplised, you can add more Actors without having to edit existing code
+ L: Already accomplised, main super class LSP doesn't need to be worried about
+ I: Already accomplised, Actor has no functions that it can't make use of
+ D: Already accomplised, Actor is not dependent on concretions
+
+ * Character:
+ S: Already accomplised, Actor only deals with holding stat information like level, actual stats, and growth rate
+ O: Already accomplised, you can add more Characters without having to edit existing code
+ L: Already accomplised, Character is able to do everything that Actor can if it is needed
+ I: Already accomplised, Character has no functions that it can't make use of
+ D: Already accomplised, Character is not dependent on concretions
+
+ * Enemy:
+ S: Already accomplised, Actor only deals with holding enemy specific informaiton like name, family, and loot
+ O: Already accomplised, you can add more Enemies without having to edit existing code
+ L: Already accomplised, Enemy is able to do everything that Actor and/or Character can if it is needed
+ I: Already accomplised, Enemy has no functions that it can't make use of
+ D: Already accomplised, Enemy is not dependent on concretions
+
  * Item:
 For the Item class, the increaseQuantity method was removed to better follow the SRP; the count member already has a getter and setter. The useItem method removed and put into an interface called IUsable which usables items will inherit from; this follows ISP. This also follows the LSP because IUsable will act as a parent class for all derived kinds of items. This helps us write better code because we can have active-use items and inactive-use items both derive from the same item class still.
 
