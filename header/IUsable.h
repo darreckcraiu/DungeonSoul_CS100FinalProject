@@ -5,6 +5,6 @@
 class IUsable {
 public:
     virtual void use() = 0;
-}
+};
 
 #endif
