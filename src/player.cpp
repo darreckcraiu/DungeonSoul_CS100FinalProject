@@ -16,15 +16,80 @@ Player::Player() : playerInventory(0) {
     string classSchool = "";
 }
 
-void Player::setPosition(int x, int y){
+void Player::setPosition(int x, int y) {
     this->X = x;
     this->Y = y;
 }
-
-int Player::getX(){
-    return X;
+void Player::setLevel(int level) {
+    this->level = level;
+}
+void Player::setEXP(int XP) {
+    EXP = XP;
+}
+void Player::setEXPToNextLevel(int XP) {
+    EXPToNextLevel = XP;
+}
+void Player::setClass(string playerClass) {
+    this->playerClass = playerClass;
+}
+void Player::setClassSchool(string school) {
+    classSchool = school;
+}
+void Player::setGrowthRate(vector<int> growthRate) {
+    this->growthRate = growthRate;
+}
+void Player::setName(string name) {
+    this->name = name;
+}
+void Player::setMaxAccessorySlots(int MaxAccSlots) {
+    maxAccesorySlots = MaxAccSlots;
+}
+void Player::setInventory(Inventory playerInventory) {
+    playerInventory = playerInventory;
+}
+void Player::setMaxInventorySlots(int MaxInvSlots) {
+    maxInventorySlots = MaxInvSlots;
+}
+void Player::setStats(CharacterStats stats) {
+    this->stats = stats;
 }
 
-int Player::getY(){
+int Player::getX() {
+    return X;
+}
+int Player::getY() {
     return Y;
+}
+int Player::getLevel() {
+    return level;
+}
+int Player::getEXP() {
+    return EXP;
+}
+int Player::getEXPToNextLevel() {
+    return EXPToNextLevel;
+}
+string Player::getClass() {
+    return playerClass;
+}
+string Player::getClassSchool() {
+    return classSchool;
+}
+vector<int> Player::getGrowthRate() {
+    return growthRate;
+}
+string Player::getName() {
+    return name;
+}
+int Player::getMaxAccessorySlots() {
+    return maxAccesorySlots;
+}
+Inventory Player::getInventory() {
+    return playerInventory;
+}
+int Player::getMaxInventorySlots() {
+    return maxInventorySlots;
+}
+CharacterStats Player::getPlayerStats() {
+    return stats;
 }
