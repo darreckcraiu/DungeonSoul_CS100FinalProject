@@ -1,6 +1,8 @@
 #ifndef PLAYER_H
 #define PLAYER_H
+#include <iostream>
 #include <string>
+#include <stdexcept>
 #include <vector>
 #include "Inventory.hpp"
 #include "CharacterStats.h"
@@ -11,6 +13,7 @@ private:
     int X;
     int Y;
     int level;
+    int previousLevel;
     int EXP;
     int EXPToNextLevel;
     string playerClass;
@@ -31,6 +34,7 @@ private:
     //equippedAccessories: vector<Accessory>
 public:
     Player();
+    Player(int, int, int, int, string, string, vector<int>, string, int, Inventory, int, CharacterStats);
 
     void processInput (const string&);
     void levelUp(int);
@@ -38,6 +42,7 @@ public:
     void adjustStatsForLevel();
     void printStats();
     void openInventory();
+    void printEquipment();  // TO BE DEVELOPED
 
     int getX();
     int getY();

@@ -4,17 +4,25 @@
 using namespace std;
 
 Player::Player() : playerInventory(0) {
-    int level = 0;
-    int EXP = 0;
-    int EXPToNextLevel = 0;
-    // vector<int> growthRate;
-    int X = 0;
-    int Y = 0;
-    int maxAccesorySlots = 0;
-    string name = "";
-    string playerClass = "";
-    string classSchool = "";
+    X = 0;
+    Y = 0;
+    level = 0;
+    previousLevel = 0;
+    EXP = 0;
+    EXPToNextLevel = 0;
+    playerClass = "";
+    classSchool = "";
+    name = "";
+    maxAccesorySlots = 0;
+    maxInventorySlots = 0;
 }
+Player::Player(int X, int Y, int level, int EXP, string playerClass, string classSchool, vector<int> growthRate,
+    string name, int maxAccesorySlots, Inventory playerInventory, int maxInventorySlots, CharacterStats stats):
+    X(X), Y(Y), level(level), EXP(EXP), playerClass(playerClass), classSchool(classSchool), growthRate(growthRate),
+    name(name), maxAccesorySlots(maxAccesorySlots), playerInventory(playerInventory), maxInventorySlots(maxInventorySlots), stats(stats) {
+        previousLevel = 0;
+        EXPToNextLevel = 0;
+    }
 
 void Player::setPosition(int x, int y) {
     this->X = x;
@@ -92,4 +100,92 @@ int Player::getMaxInventorySlots() {
 }
 CharacterStats Player::getPlayerStats() {
     return stats;
+}
+
+void Player::processInput (const string& input) {
+    if (input == "1") {
+        cout << "Opening Inventory: " << endl;
+        openInventory();
+    } else if (input == "2") {
+        cout << "Printing Stats: " << endl;
+        printStats();
+    } else if (input == "3") {
+        cout << "Equiped Items: NOTE: printEquipment() is to be developed" << endl;
+    }
+}
+void Player::levelUp(int levels) {
+    level += levels;
+    adjustStatsForLevel();
+}
+void Player::gainEXP(int XP) {
+    EXP += XP;
+    if(XP < EXPToNextLevel) {
+        EXPToNextLevel -= XP;
+    } else if(XP == EXPToNextLevel) {
+        levelUp(1);
+        EXPToNextLevel = level*100;  // this EXPToNextLevel is just temporary and up to change
+    } else {
+        while(XP > EXPToNextLevel) {
+            levelUp(1);
+            XP -= EXPToNextLevel;
+            EXPToNextLevel = level*100;
+        }
+    }
+}
+void Player::adjustStatsForLevel() {
+    int diff = level - previousLevel;
+    if (diff == 0) return;  // if there is no level difference then there is no need to adjust stats;
+    if(growthRate.size() < 29) {
+        throw runtime_error("growth rate must have a value for all stats");
+    }
+
+    stats.setMaxHealth(stats.getMaxHealth() + (growthRate.at(0)*diff));
+    stats.setCurrHealth(stats.getCurrHealth() + (growthRate.at(1)*diff));
+    stats.setVigor(stats.getVigor() + (growthRate.at(2)*diff));
+    stats.setPhysicalDef(stats.getPhysicalDef() + (growthRate.at(3)*diff));
+    stats.setMagicalPower(stats.getMagicalPower() + (growthRate.at(4)*diff));
+    stats.setMagicalDef(stats.getMagicalDef() + (growthRate.at(5)*diff));
+    stats.setImmunity(stats.getImmunity() + (growthRate.at(6)*diff));
+    stats.setAgility(stats.getAgility() + (growthRate.at(7)*diff));
+    stats.setStrength(stats.getStrength() + (growthRate.at(8)*diff));
+    stats.setStamina(stats.getStamina() + (growthRate.at(9)*diff));
+    stats.setPierceResistance(stats.getPierceResistance() + (growthRate.at(10)*diff));
+    stats.setBluntResistance(stats.getBluntResistance() + (growthRate.at(11)*diff));
+    stats.setSlashResistance(stats.getSlashResistance() + (growthRate.at(12)*diff));
+    stats.setFireAffinity(stats.getFireAffinity() + (growthRate.at(13)*diff));
+    stats.setEarthAffinity(stats.getEarthAffinity() + (growthRate.at(14)*diff));
+    stats.setWaterAffinity(stats.getWaterAffinity() + (growthRate.at(15)*diff));
+    stats.setWindAffinity(stats.getWindAffinity() + (growthRate.at(16)*diff));
+    stats.setLightningAffinity(stats.getLightningAffinity() + (growthRate.at(17)*diff));
+    stats.setFireResistance(stats.getFireResistance() + (growthRate.at(18)*diff));
+    stats.setEarthResistance(stats.getEarthResistance() + (growthRate.at(19)*diff));
+    stats.setWaterResistance(stats.getWaterResistance() + (growthRate.at(20)*diff));
+    stats.setWindResistance(stats.getWindResistance() + (growthRate.at(21)*diff));
+    stats.setLightningResistance(stats.getLightningResistance() + (growthRate.at(22)*diff));
+    stats.setPoisonResistance(stats.getPoisonResistance() + (growthRate.at(23)*diff));
+    stats.setSleepResistance(stats.getSleepResistance() + (growthRate.at(24)*diff));
+    stats.setParalysisResistance(stats.getParalysisResistance() + (growthRate.at(25)*diff));
+    stats.setStatResistance(stats.getStatResistance() + (growthRate.at(26)*diff));
+    stats.setDexterity(stats.getDexterity() + (growthRate.at(27)*diff));
+    stats.setSpeed(stats.getSpeed() + (growthRate.at(28)*diff));
+
+    previousLevel = level;
+}
+void Player::printStats() {
+    cout << "Name: " << name << endl;
+    cout << "Level: " << level << endl;
+    cout << "Class: " << playerClass << endl;
+    cout << "School: " << classSchool << endl;
+    cout << "Health: " << stats.currHealth << "/" <<  stats.maxHealth << endl;
+    cout << "XP: " << EXP << endl;
+    cout << "XP to next level: " << EXPToNextLevel << endl;
+    cout << "Vigor: " << stats.vigor << endl;
+    cout << "Physical Def: " << stats.physicalDef << endl;
+    cout << "Magical Power: " << stats.magicalPower << endl;
+    cout << "Magical Def: " << stats.magicalDef << endl;
+    cout << "Immunity: " << stats.immunity << endl;
+    cout << "Agility: " << stats.agility << endl;
+}
+void Player::openInventory() {
+    playerInventory.printInventory();
 }
