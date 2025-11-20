@@ -41,6 +41,12 @@ ADD_EXECUTABLE(gtesting
     src/Item.cpp
 )
 
+ADD_EXECUTABLE(playerTester
+    tests/playerTest.cpp
+    src/player.cpp
+    src/Inventory.cpp
+    src/Item.cpp
+)
 
 TARGET_LINK_LIBRARIES(gtesting gtest)
 TARGET_COMPILE_DEFINITIONS(gtesting PRIVATE gtest_disable_pthreads=ON)
