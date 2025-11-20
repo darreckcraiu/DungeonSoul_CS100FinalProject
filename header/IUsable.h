@@ -5,7 +5,7 @@
 //interface
 class IUsable {
 public:
-    virtual void use(Player* player, CharacterStats* playerStats) = 0;
+    virtual void use(Player* player) = 0;
 };
 
 #endif
