@@ -1,6 +1,7 @@
 #include <string>
 #include <vector>
 #include "../header/player.h"
+#include "../header/Item.hpp"
 using namespace std;
 
 Player::Player() : playerInventory(0) {
@@ -67,6 +68,10 @@ int Player::getX() {
 }
 int Player::getY() {
     return Y;
+}
+
+void Player::useItem(Item* item) {
+    item->use();
 }
 int Player::getLevel() {
     return level;
