@@ -21,11 +21,16 @@
         Inventory(int sizeForItems, int sizeForAccessories);
 
         bool itemsAreFull() const;
+        bool accessoriesAreFull() const;
         bool addItem(Item* item);
+        bool addAccessory(Accessory* accessory);
         bool removeItem(Item* item);
+        bool removeAccessory(Accessory* accessory);
         void printInventory() const;
         Item* getItem(const string& name);
+        Accessory* getAccessory(const string& name);
         bool hasItem(const string& name) const;
+        bool hasAccessory(const string& name) const;
 
         int getItemsSize() const;
         int getAccessoriesSize() const;
