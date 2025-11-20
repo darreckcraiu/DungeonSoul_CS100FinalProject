@@ -54,7 +54,6 @@ public:
     vector<int> getGrowthRate();
     string getName();
     int getMaxAccessorySlots();
-    void openInventory();
     void useItem(Item* item);
     
 
