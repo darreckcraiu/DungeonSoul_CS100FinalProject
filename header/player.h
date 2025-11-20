@@ -6,6 +6,7 @@
 #include <vector>
 #include "Inventory.hpp"
 #include "CharacterStats.h"
+#include "Accessory.h"
 using namespace std;
 
 class Player{
@@ -54,7 +55,9 @@ public:
     vector<int> getGrowthRate();
     string getName();
     int getMaxAccessorySlots();
+
     void useItem(Item* item);
+    void equipAccessory(Accessory* accessory);
     
 
     // implement Inventory, CharacterStats, Accessory, Weapon, and Armor
@@ -77,10 +80,9 @@ public:
     void setMaxInventorySlots(int);
     void setStats(CharacterStats);
 
-    // implement Accessory, Item, Weapon, and Armor
+    // implement Item, Weapon, and Armor
     //equipArmor(Armor)
     //equipWeapon(Weapon)
-    //equipAccessory(Accessory)
 };
 
 #endif
