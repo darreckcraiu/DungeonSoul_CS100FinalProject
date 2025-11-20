@@ -14,6 +14,7 @@ ADD_EXECUTABLE(game_exec
     src/player.cpp
     src/Item.cpp
     src/Inventory.cpp
+    src/Potion.cpp
 )
 
 add_library(enemyTest STATIC tests/enemyTest.cpp)
