@@ -78,7 +78,10 @@ void Player::useItem(Item* item) {
     
     IUsable* usable = dynamic_cast<IUsable*>(item);
     if (usable) {
-        usable->use(this, &(this->stats)); //pass a pointer to the player and the player stats object
+        usable->use(this); //pass a pointer to the player
+        if (item->getCount() <= 0) {
+            playerInventory.removeItem(item);
+        }
     } else {
         cout << "This item cannot be used.\n";
     }
@@ -107,13 +110,13 @@ string Player::getName() {
 int Player::getMaxAccessorySlots() {
     return maxAccesorySlots;
 }
-Inventory Player::getInventory() {
-    return playerInventory;
+Inventory& Player::getInventory() {
+    return this->playerInventory;
 }
 int Player::getMaxInventorySlots() {
     return maxInventorySlots;
 }
-CharacterStats Player::getPlayerStats() {
+CharacterStats& Player::getPlayerStats() {
     return stats;
 }
 

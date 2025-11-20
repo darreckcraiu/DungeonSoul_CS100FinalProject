@@ -9,7 +9,7 @@ private:
     int healAmount;
 
 public:
-    Potion(int healAmount);
+    Potion(int healAmount, int count);
     void use(Player* player) override;
     int getHealAmount() const;
 };

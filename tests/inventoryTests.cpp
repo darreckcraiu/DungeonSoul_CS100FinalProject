@@ -14,6 +14,10 @@ public:
 // AddItem Tests
 // ----------------------------------------
 TEST(InventoryTests, AddItem_Success) {
+    cout<<"\n\n----------------------\n\n";
+    cout << "Inventory Tests";
+    cout<<"\n\n----------------------\n\n";
+
     Inventory inv(3);
     TestItem item("item", "description", 1);
 
@@ -128,7 +132,6 @@ TEST(InventoryTests, ManualPrintCheck) {
     inv.printInventory();
     cout << "------------------------------------\n";
 }
-
 
 // ----------------------------------------
 // GoogleTest Main

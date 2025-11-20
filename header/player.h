@@ -60,9 +60,9 @@ public:
     // implement Inventory, CharacterStats, Accessory, Weapon, and Armor
     //setStats(CharacterStats)
     //getStats(): CharacterStats
-    Inventory getInventory();
+    Inventory& getInventory();
     int getMaxInventorySlots();
-    CharacterStats getPlayerStats();
+    CharacterStats& getPlayerStats();
 
     void setPosition(int x, int y);
     void setLevel(int);
