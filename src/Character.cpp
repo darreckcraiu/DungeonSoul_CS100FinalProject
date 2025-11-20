@@ -17,6 +17,7 @@ void Character::setGrowthRate(vector<int> growthRate) {
 void Character::setLevel(int level) {
     this->previousLevel = this->level;  // in case a character levels up more than once
     this->level = level;
+    adjustStatsForLevel();
 }
 
 int Character::getLevel() const {
