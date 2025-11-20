@@ -10,9 +10,8 @@ using namespace std;
 //accessories have a list of the specific characterStat members they modify along with the values they will modified with
 
 class Accessory : public Item {
-private:
-    vector<pair<string, int>> statValuePairs;
 public:
+    vector<pair<string, int>> statValuePairs;
     Accessory(vector<pair<string, int>> statValuePairs, string name, string description, int count);
 
 };
