@@ -54,9 +54,15 @@ public:
     vector<int> getGrowthRate();
     string getName();
     int getMaxAccessorySlots();
-    Inventory getInventory();
+    void useItem(Item* item);
+    
+
+    // implement Inventory, CharacterStats, Accessory, Weapon, and Armor
+    //setStats(CharacterStats)
+    //getStats(): CharacterStats
+    Inventory& getInventory();
     int getMaxInventorySlots();
-    CharacterStats getPlayerStats();
+    CharacterStats& getPlayerStats();
 
     void setPosition(int x, int y);
     void setLevel(int);
@@ -75,7 +81,6 @@ public:
     //equipArmor(Armor)
     //equipWeapon(Weapon)
     //equipAccessory(Accessory)
-    //useItem(Item)
 };
 
 #endif

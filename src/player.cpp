@@ -1,6 +1,8 @@
 #include <string>
 #include <vector>
 #include "../header/player.h"
+#include "../header/Item.hpp"
+#include "../header/IUsable.h"
 using namespace std;
 
 Player::Player() : playerInventory(0) {
@@ -68,6 +70,22 @@ int Player::getX() {
 int Player::getY() {
     return Y;
 }
+void Player::useItem(Item* item) {
+    if (this->getInventory().hasItem(item->getName()) == false) {
+        cout << "Item not found in inventory.\n";
+        return;
+    }
+    
+    IUsable* usable = dynamic_cast<IUsable*>(item);
+    if (usable) {
+        usable->use(this); //pass a pointer to the player
+        if (item->getCount() <= 0) {
+            playerInventory.removeItem(item);
+        }
+    } else {
+        cout << "This item cannot be used.\n";
+    }
+}
 int Player::getLevel() {
     return level;
 }
@@ -92,13 +110,13 @@ string Player::getName() {
 int Player::getMaxAccessorySlots() {
     return maxAccesorySlots;
 }
-Inventory Player::getInventory() {
-    return playerInventory;
+Inventory& Player::getInventory() {
+    return this->playerInventory;
 }
 int Player::getMaxInventorySlots() {
     return maxInventorySlots;
 }
-CharacterStats Player::getPlayerStats() {
+CharacterStats& Player::getPlayerStats() {
     return stats;
 }
 

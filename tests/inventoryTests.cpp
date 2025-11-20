@@ -6,17 +6,18 @@ using namespace std;
 class TestItem : public Item {
 public:
     TestItem(std::string name, std::string description, int count)
-        : Item(name, description, count) {}
-
-    void use() override {
-        // No behavior needed for inventory tests
-    }
-};
+        : Item(name, description, count) {
+        }
+    };
 
 // ----------------------------------------
 // AddItem Tests
 // ----------------------------------------
 TEST(InventoryTests, AddItem_Success) {
+    cout<<"\n\n----------------------\n\n";
+    cout << "Inventory Tests";
+    cout<<"\n\n----------------------\n\n";
+
     Inventory inv(3);
     TestItem item("item", "description", 1);
 
@@ -131,7 +132,6 @@ TEST(InventoryTests, ManualPrintCheck) {
     inv.printInventory();
     cout << "------------------------------------\n";
 }
-
 
 // ----------------------------------------
 // GoogleTest Main
