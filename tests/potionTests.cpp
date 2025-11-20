@@ -22,7 +22,7 @@ TEST(ConstructorTests, ConstructorCount) {
 
 TEST(UseTests, PotionIncreasesHealth) {
     Player player;
-    player.getInventory().setSize(1);
+    player.getInventory().setItemsSize(1);
     player.getPlayerStats().maxHealth= 50;
     player.getPlayerStats().currHealth= 10;
     
@@ -34,7 +34,7 @@ TEST(UseTests, PotionIncreasesHealth) {
 
 TEST(UseTests, PotionDoesNotOverheatl) {
     Player player;
-    player.getInventory().setSize(1);
+    player.getInventory().setItemsSize(1);
     player.getPlayerStats().maxHealth= 50;
     player.getPlayerStats().currHealth= 50;
     
@@ -46,7 +46,7 @@ TEST(UseTests, PotionDoesNotOverheatl) {
 
 TEST(UseTests, PotionCountDecreasesAfterUse) {
     Player player;
-    player.getInventory().setSize(1);
+    player.getInventory().setItemsSize(1);
     
     Potion potion(30, 1);
     player.getInventory().addItem(&potion);
@@ -60,7 +60,7 @@ TEST(PotionTests, ManualPrintCheck) {
     cout << "------------------------------------\n";
     
     Player player;
-    player.getInventory().setSize(1);
+    player.getInventory().setItemsSize(1);
     
     Potion potion(100, 3);
     player.getInventory().addItem(&potion);

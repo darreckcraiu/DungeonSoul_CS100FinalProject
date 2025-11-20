@@ -4,16 +4,27 @@
 #include <iomanip>
 using namespace std;
 
-Inventory::Inventory(int size) {
-    this->size = size;
+Inventory::Inventory() {
+    this->itemsSize = 0;
+    this->accessoriesSize = 0;
 }
 
-bool Inventory::isFull() const {
-    return items.size() >= size;
+Inventory::Inventory(int itemsSize) {
+    this->itemsSize = itemsSize;
+    this->accessoriesSize = 0;
+}
+
+Inventory::Inventory(int itemsSize, int accessoriesSize) {
+    this->itemsSize = itemsSize;
+    this->accessoriesSize = accessoriesSize;
+}
+
+bool Inventory::itemsAreFull() const {
+    return items.size() >= itemsSize;
 }
 
 bool Inventory::addItem(Item* item) {
-    if (isFull())
+    if (itemsAreFull())
         return false;
     items.push_back(item);
     return true;
@@ -49,9 +60,6 @@ bool Inventory::hasItem(const std::string& name) const {
     return false;
 }
 
-int Inventory::getSize() const { return this->size; }
-void Inventory::setSize(int size) { this->size = size; }
-
 void Inventory::printInventory() const {
     if (items.size() <= 0) {
         cout << "Inventory is empty\n";
@@ -61,3 +69,14 @@ void Inventory::printInventory() const {
         cout << item->getName() << "\tx" << item->getCount() << '\n';
     }
 };
+
+
+
+
+
+int Inventory::getItemsSize() const { return this->itemsSize; }
+int Inventory::getAccessoriesSize() const { return this->accessoriesSize; }
+
+
+void Inventory::setItemsSize(int size) { this->itemsSize = size; }
+void Inventory::setAccessoriesSize(int size) { this->accessoriesSize = size; }

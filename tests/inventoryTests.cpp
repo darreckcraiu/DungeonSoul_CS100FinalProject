@@ -31,28 +31,28 @@ TEST(InventoryTests, AddItem_FullInventoryFails) {
     TestItem item2("item2", "desc", 1);
 
     EXPECT_TRUE(inv.addItem(&item1));   // first fits
-    EXPECT_TRUE(inv.isFull());
+    EXPECT_TRUE(inv.itemsAreFull());
     EXPECT_FALSE(inv.addItem(&item2));  // second fails
 }
 
 // ----------------------------------------
-// isFull Tests
+// itemsAreFull Tests
 // ----------------------------------------
-TEST(InventoryTests, IsFull_EmptyNotFull) {
+TEST(InventoryTests, itemsAreFull_EmptyNotFull) {
     Inventory inv(2);
-    EXPECT_FALSE(inv.isFull());
+    EXPECT_FALSE(inv.itemsAreFull());
 }
 
-TEST(InventoryTests, IsFull_FillsCorrectly) {
+TEST(InventoryTests, itemsAreFull_FillsCorrectly) {
     Inventory inv(2);
     TestItem a("a", "desc", 1);
     TestItem b("b", "desc", 1);
 
     inv.addItem(&a);
-    EXPECT_FALSE(inv.isFull());
+    EXPECT_FALSE(inv.itemsAreFull());
 
     inv.addItem(&b);
-    EXPECT_TRUE(inv.isFull());
+    EXPECT_TRUE(inv.itemsAreFull());
 }
 
 // ----------------------------------------
