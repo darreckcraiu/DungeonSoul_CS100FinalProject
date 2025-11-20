@@ -71,6 +71,11 @@ int Player::getY() {
     return Y;
 }
 void Player::useItem(Item* item) {
+    if (this->getInventory().hasItem(item->getName()) == false) {
+        cout << "Item not found in inventory.\n";
+        return;
+    }
+    
     IUsable* usable = dynamic_cast<IUsable*>(item);
     if (usable) {
         usable->use(this, &(this->stats)); //pass a pointer to the player and the player stats object
