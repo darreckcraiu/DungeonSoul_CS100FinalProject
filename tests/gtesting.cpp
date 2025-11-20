@@ -6,12 +6,9 @@ using namespace std;
 class TestItem : public Item {
 public:
     TestItem(std::string name, std::string description, int count)
-        : Item(name, description, count) {}
-
-    void use() override {
-        // No behavior needed for inventory tests
-    }
-};
+        : Item(name, description, count) {
+        }
+    };
 
 // ----------------------------------------
 // AddItem Tests

@@ -2,6 +2,7 @@
 #include <vector>
 #include "../header/player.h"
 #include "../header/Item.hpp"
+#include "../header/IUsable.h"
 using namespace std;
 
 Player::Player() : playerInventory(0) {
@@ -69,9 +70,13 @@ int Player::getX() {
 int Player::getY() {
     return Y;
 }
-
 void Player::useItem(Item* item) {
-    item->use();
+    IUsable* usable = dynamic_cast<IUsable*>(item);
+    if (usable) {
+        usable->use(this, &(this->stats)); //pass a pointer to the player and the player stats object
+    } else {
+        cout << "This item cannot be used.\n";
+    }
 }
 int Player::getLevel() {
     return level;
