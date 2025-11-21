@@ -4,6 +4,7 @@
 #include "../header/Item.hpp"
 #include "../header/IUsable.h"
 #include "../header/Accessory.h"
+#include "../header/CharacterStats.h"
 using namespace std;
 
 Player::Player() : playerInventory(0) {
@@ -96,9 +97,17 @@ void Player::equipAccessory(Accessory* accessory) {
     playerInventory.removeItem(accessory);
     
     for(auto& statValuePair : accessory->statValuePairs) {
-        string statName = statValuePair.first;
-        int statValue = statValuePair.second;
-        //now to modify the corresponding player stat but it seems like this will be complicated to do  
+        const string statName = statValuePair.first;
+        const int statValue = statValuePair.second;
+        auto it = CharacterStats::statLookup.find(statName);
+        if (it != CharacterStats::statLookup.end()) {
+            // access this player's stats and modify the field
+            stats.*(it->second) += statValue;
+            cout << "\nPlayer's " << statName << " increased by " << statValue << ". New value: " << stats.*(it->second) << "\n";
+        }
+        else {
+            std::cout << "Unknown stat: " << statName << "\n";
+        }
     }
 }
 int Player::getLevel() {
