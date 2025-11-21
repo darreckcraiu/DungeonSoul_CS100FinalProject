@@ -94,14 +94,14 @@ void characterTest() {
 
     cout << "level up test:" << endl;
     tester.setLevel(3);
-    CharacterStats originalStats1 = tester.getStats();
+    const CharacterStats* originalStats1 = tester.getStats();
     tester.adjustStatsForLevel();
     if(tester.getLevel() == 3) {
         cout << "PASS: level up is working properly" << endl;
     } else {
         cout << "FAIL: level up is not working properly" << endl;
     }
-    if(tester.getStats().getMaxHealth() == (originalStats1.getMaxHealth() + 2)) {
+    if(tester.getStats()->getMaxHealth() == (originalStats1->getMaxHealth() + 2)) {
         cout << "PASS: stats are properly changed" << endl;
     } else {
         cout << "FAIL: stats are not properly changed" << endl;
