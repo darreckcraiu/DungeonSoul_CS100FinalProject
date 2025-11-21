@@ -43,6 +43,7 @@ ADD_EXECUTABLE(gtesting
     tests/inventoryTests.cpp
     tests/potionTests.cpp
     tests/accessoryTest.cpp
+    tests/armorTest.cpp
     src/Actor.cpp
     src/Character.cpp
     src/Enemy.cpp

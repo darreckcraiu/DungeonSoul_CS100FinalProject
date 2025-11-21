@@ -95,6 +95,7 @@ void Player::equipAccessory(Accessory* accessory) {
         return;
     }
     playerInventory.addAccessory(accessory);
+    cout << "Equipping accessory: " << accessory->getName() << "\n";
     playerInventory.removeItem(accessory);
     
     if (accessory->statValuePairs.empty()) {
@@ -109,6 +110,8 @@ void Player::equipArmor(Armor* armor) {
         return;
     }
 
+    cout << "Equipping armor: " << armor->getName() << "\n";
+    
     switch (armor->type) {
         case Armor::HELM:
             equipHelm(armor);
@@ -190,7 +193,7 @@ void Player::applyStatsFromVector(const vector<pair<string, int>>& statValuePair
         auto it = CharacterStats::statLookup.find(statName);
         if (it != CharacterStats::statLookup.end()) {
             stats.*(it->second) += statValue;
-            cout << "\nPlayer's " << statName << " increased by " << statValue << ". New value: " << stats.*(it->second) << "\n";
+            cout << "Player's " << statName << " increased by " << statValue << ". New value: " << stats.*(it->second) << "\n";
         } else {
             cout << "Unknown stat: " << statName << "\n";
         }

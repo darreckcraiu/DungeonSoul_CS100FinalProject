@@ -24,7 +24,7 @@ TEST(AccessoryConstructorTests, StatValue) {
     EXPECT_EQ(acc.statValuePairs[0].second, 20);
 }
 
-TEST(UseTests, AccessoryModifiesSingleStat) {
+TEST(AccessoryUseTests, AccessoryModifiesSingleStat) {
     Player player;
     player.getPlayerStats().setMaxHealth(40);
     
@@ -38,7 +38,7 @@ TEST(UseTests, AccessoryModifiesSingleStat) {
     EXPECT_EQ(player.getPlayerStats().getMaxHealth(), 60);
 }
 
-TEST(UseTests, AccessoryModifiesMultipleStats) {
+TEST(AccessoryUseTests, AccessoryModifiesMultipleStats) {
     Player player;
     player.getPlayerStats().setMaxHealth(40);
     player.getPlayerStats().setDexterity(8);
