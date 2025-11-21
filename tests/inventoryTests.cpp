@@ -132,6 +132,32 @@ TEST(InventoryTests, PlayerPicksUpItemAndItStacks) {
     EXPECT_EQ(player.getInventory().getItem("item1")->getCount(), 11);
 }
 
+TEST(InventoryTests, PlayerPicksUpItemAndItStacksWhileInventoryFull) {
+    Player player;
+    Inventory inv(1);
+    player.setInventory(inv);
+
+    Item item1("item1", "desc", 7);
+    Item item2("item1", "desc", 4);
+    player.pickupItem(&item1);
+    player.pickupItem(&item2);
+    
+    EXPECT_EQ(player.getInventory().getItem("item1")->getCount(), 11);
+}
+
+TEST(InventoryTests, PlayerPickupItemFailsIfInventoryFull) {
+    Player player;
+    Inventory inv(1);
+    player.setInventory(inv);
+
+    Item item1("item1", "desc", 7);
+    Item item2("item2", "desc", 4);
+    player.pickupItem(&item1);
+    player.pickupItem(&item2);
+    
+    EXPECT_FALSE(player.getInventory().hasItem("item2"));
+}
+
 
 TEST(InventoryTests, ManualPrintCheck) {
     Player player;

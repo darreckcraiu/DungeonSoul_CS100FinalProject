@@ -28,26 +28,24 @@ bool Inventory::accessoriesAreFull() const {
 }
 
 bool Inventory::addItem(Item* item) {
-    if (itemsAreFull())
-        return false;
-
     //only non-equipment items can stack
     bool isWeapon = dynamic_cast<Weapon*>(item) != nullptr;
     bool isArmor  = dynamic_cast<Armor*>(item)  != nullptr;
     bool isAccessory = dynamic_cast<Accessory*>(item) != nullptr;
 
-
+    // If item already exists and is stackable, increase the count
     if (this->hasItem(item->getName()) && !isWeapon && !isArmor && !isAccessory) {
-        // If item already exists, increase the count
         Item* existingItem = this->getItem(item->getName());
         existingItem->setCount(existingItem->getCount() + item->getCount());
         return true;
     }
+    else if (itemsAreFull()) {
+        return false;
+    }
     else {
         items.push_back(item);
+        return true;
     }
-    
-    return true;
 }
 bool Inventory::addAccessory(Accessory* accessory) {
     if (accessoriesAreFull())
