@@ -1,6 +1,10 @@
 #include "../header/Weapon.h"
+#include "../header/Enemy.h"
+#include "../header/CharacterStats.h"
 #include <iostream>
 #include <string>
+#include <vector>
+#include <utility>
 using namespace std;
 
 Weapon::Weapon(vector<pair<string, int>> attackStatValuePairs, string name, string description, int count)

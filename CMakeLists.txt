@@ -64,10 +64,20 @@ ADD_EXECUTABLE(gtesting
 
 ADD_EXECUTABLE(playerTester
     tests/playerTest.cpp
+    src/Actor.cpp
+    src/Character.cpp
+    src/Enemy.cpp
+    src/floorTIle.cpp
+    src/floor.cpp
+    src/dungeon.cpp
     src/player.cpp
-    src/Inventory.cpp
     src/Item.cpp
+    src/Inventory.cpp
+    src/Potion.cpp
     src/CharacterStats.cpp
+    src/Accessory.cpp
+    src/Armor.cpp
+    src/Weapon.cpp
 )
 
 TARGET_LINK_LIBRARIES(gtesting gtest)
