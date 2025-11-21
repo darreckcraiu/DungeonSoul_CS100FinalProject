@@ -57,7 +57,7 @@ void Player::setMaxAccessorySlots(int MaxAccSlots) {
     maxAccesorySlots = MaxAccSlots;
 }
 void Player::setInventory(Inventory playerInventory) {
-    playerInventory = playerInventory;
+    this->playerInventory = playerInventory;
 }
 void Player::setMaxInventorySlots(int MaxInvSlots) {
     maxInventorySlots = MaxInvSlots;
@@ -96,6 +96,10 @@ void Player::equipAccessory(Accessory* accessory) {
     playerInventory.addAccessory(accessory);
     playerInventory.removeItem(accessory);
     
+    if (accessory->statValuePairs.empty()) {
+        cout << "Accessory has no stat modifications.\n";
+        return;
+    }
     for(auto& statValuePair : accessory->statValuePairs) {
         const string statName = statValuePair.first;
         const int statValue = statValuePair.second;

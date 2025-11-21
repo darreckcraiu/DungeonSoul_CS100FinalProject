@@ -1,6 +1,9 @@
 #include "gtest/gtest.h"
 #include "../header/Inventory.hpp"
 #include "../header/Item.hpp"
+#include "../header/Armor.h"
+#include "../header/player.h"
+#include "../header/Accessory.h"
 using namespace std;
 
 // ----------------------------------------
@@ -107,19 +110,27 @@ TEST(InventoryTests, HasItem_FalseWhenNotPresent) {
 
 
 TEST(InventoryTests, ManualPrintCheck) {
-    Inventory inv(3);
+    Player player;
+    Inventory inv(3, 5);
     Item a("Sword", "Sharp blade", 1);
     Item b("Apple", "Crunchy fruit", 2);
+    Armor helm({}, "Iron Helm", "Sturdy headgear", 1);
+    Accessory accessory({}, "Silver Ring", "A shiny ring", 1);
 
+    inv.setHelm(&helm);
     inv.addItem(&a);
     inv.addItem(&b);
+    inv.addItem(&accessory);
+
+    player.setInventory(inv);
+    player.equipAccessory(&accessory);
 
     cout << "\n--- Manual Inventory Output Below ---\n";
-    inv.printInventory();
-    cout << "\n--- Manual Empty Inventory Output Below ---\n";
-    inv.removeItem(&a);
-    inv.removeItem(&b);
-    inv.printInventory();
+    player.getInventory().printInventory();
+    cout << "\n--- Manual Empty Items Output Below ---\n";
+    player.getInventory().removeItem(&a);
+    player.getInventory().removeItem(&b);
+    player.getInventory().printInventory();
     cout << "------------------------------------\n";
 }
 
