@@ -114,16 +114,17 @@ TEST(InventoryTests, ManualPrintCheck) {
     Inventory inv(3, 5);
     Item a("Sword", "Sharp blade", 1);
     Item b("Apple", "Crunchy fruit", 2);
-    Armor helm({}, "Iron Helm", "Sturdy headgear", 1);
+    Armor helm(Armor::ArmorType::HELM, {{"poisonResistance", 5}}, "Iron Helm", "Sturdy headgear", 1);
     Accessory accessory({}, "Silver Ring", "A shiny ring", 1);
 
-    inv.setHelm(&helm);
+    inv.addItem(&helm);
     inv.addItem(&a);
     inv.addItem(&b);
     inv.addItem(&accessory);
 
     player.setInventory(inv);
     player.equipAccessory(&accessory);
+    player.equipArmor(&helm);
 
     cout << "\n--- Manual Inventory Output Below ---\n";
     player.getInventory().printInventory();

@@ -7,12 +7,10 @@
 using namespace std;
 
 class Armor : public Item {
-private:
-    vector<pair<string, int>> statValuePairs;
-
 public:
-    Armor(vector<pair<string, int>> statValuePairs, string name, string description, int count);
-
+enum ArmorType { HELM, CHEST, LEGS, SHOES } type;
+    vector<pair<string, int>> statValuePairs;
+    Armor(ArmorType type, vector<pair<string, int>> statValuePairs, string name, string description, int count);
 };
 
 #endif // ARMOR_H
