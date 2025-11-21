@@ -15,6 +15,8 @@ ADD_EXECUTABLE(game_exec
     src/Item.cpp
     src/Inventory.cpp
     src/Potion.cpp
+    src/CharacterStats.cpp
+    src/Accessory.cpp
 )
 
 add_library(enemyTest STATIC tests/enemyTest.cpp)
@@ -39,10 +41,19 @@ ADD_EXECUTABLE(enemyTileTester
 ADD_EXECUTABLE(gtesting
     tests/inventoryTests.cpp
     tests/potionTests.cpp
-    src/Inventory.cpp
-    src/Item.cpp
-    src/Potion.cpp
+    tests/accessoryTest.cpp
+    src/Actor.cpp
+    src/Character.cpp
+    src/Enemy.cpp
+    src/floorTIle.cpp
+    src/floor.cpp
+    src/dungeon.cpp
     src/player.cpp
+    src/Item.cpp
+    src/Inventory.cpp
+    src/Potion.cpp
+    src/CharacterStats.cpp
+    src/Accessory.cpp
 )
 
 ADD_EXECUTABLE(playerTester
@@ -50,6 +61,7 @@ ADD_EXECUTABLE(playerTester
     src/player.cpp
     src/Inventory.cpp
     src/Item.cpp
+    src/CharacterStats.cpp
 )
 
 TARGET_LINK_LIBRARIES(gtesting gtest)

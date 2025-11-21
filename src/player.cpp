@@ -3,6 +3,8 @@
 #include "../header/player.h"
 #include "../header/Item.hpp"
 #include "../header/IUsable.h"
+#include "../header/Accessory.h"
+#include "../header/CharacterStats.h"
 using namespace std;
 
 Player::Player() : playerInventory(0) {
@@ -84,6 +86,28 @@ void Player::useItem(Item* item) {
         }
     } else {
         cout << "This item cannot be used.\n";
+    }
+}
+void Player::equipAccessory(Accessory* accessory) {
+    if (playerInventory.hasItem(accessory->getName()) == false) {
+        cout << "Accessory not found in inventory.\n";
+        return;
+    }
+    playerInventory.addAccessory(accessory);
+    playerInventory.removeItem(accessory);
+    
+    for(auto& statValuePair : accessory->statValuePairs) {
+        const string statName = statValuePair.first;
+        const int statValue = statValuePair.second;
+        auto it = CharacterStats::statLookup.find(statName);
+        if (it != CharacterStats::statLookup.end()) {
+            // access this player's stats and modify the field
+            stats.*(it->second) += statValue;
+            cout << "\nPlayer's " << statName << " increased by " << statValue << ". New value: " << stats.*(it->second) << "\n";
+        }
+        else {
+            std::cout << "Unknown stat: " << statName << "\n";
+        }
     }
 }
 int Player::getLevel() {

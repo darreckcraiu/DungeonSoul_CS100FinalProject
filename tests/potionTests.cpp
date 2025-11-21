@@ -4,25 +4,22 @@
 using namespace std;
 
 //Constructor
-TEST(ConstructorTests, ConstructorHealAmount) {
-    cout<<"\n\n----------------------\n\n";
-    cout << "Potion Tests";
-    cout<<"\n\n----------------------\n\n";
+TEST(PotionConstructorTests, ConstructorHealAmount) {
 
     Potion potion(50, 1);
 
     EXPECT_EQ(potion.getHealAmount(), 50);
 }
 
-TEST(ConstructorTests, ConstructorCount) {
+TEST(PotionConstructorTests, ConstructorCount) {
     Potion potion(50, 4);
 
     EXPECT_EQ(potion.getCount(), 4);
 }
 
-TEST(UseTests, PotionIncreasesHealth) {
+TEST(PotionUseTests, PotionIncreasesHealth) {
     Player player;
-    player.getInventory().setSize(1);
+    player.getInventory().setItemsSize(1);
     player.getPlayerStats().maxHealth= 50;
     player.getPlayerStats().currHealth= 10;
     
@@ -32,9 +29,9 @@ TEST(UseTests, PotionIncreasesHealth) {
     EXPECT_EQ(player.getPlayerStats().currHealth, 40);
 }
 
-TEST(UseTests, PotionDoesNotOverheatl) {
+TEST(PotionUseTests, PotionDoesNotOverheatl) {
     Player player;
-    player.getInventory().setSize(1);
+    player.getInventory().setItemsSize(1);
     player.getPlayerStats().maxHealth= 50;
     player.getPlayerStats().currHealth= 50;
     
@@ -44,9 +41,9 @@ TEST(UseTests, PotionDoesNotOverheatl) {
     EXPECT_EQ(player.getPlayerStats().currHealth, 50);
 }
 
-TEST(UseTests, PotionCountDecreasesAfterUse) {
+TEST(PotionUseTests, PotionCountDecreasesAfterUse) {
     Player player;
-    player.getInventory().setSize(1);
+    player.getInventory().setItemsSize(1);
     
     Potion potion(30, 1);
     player.getInventory().addItem(&potion);
@@ -55,12 +52,12 @@ TEST(UseTests, PotionCountDecreasesAfterUse) {
     EXPECT_EQ(potion.getCount(), 0);
 }
 
-TEST(PotionTests, ManualPrintCheck) {
+TEST(PotionPrintTests, ManualPrintCheck) {
     cout << "\n--- Manual Potion Use Output Below ---\n";
     cout << "------------------------------------\n";
     
     Player player;
-    player.getInventory().setSize(1);
+    player.getInventory().setItemsSize(1);
     
     Potion potion(100, 3);
     player.getInventory().addItem(&potion);
