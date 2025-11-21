@@ -17,6 +17,7 @@ ADD_EXECUTABLE(game_exec
     src/Potion.cpp
     src/CharacterStats.cpp
     src/Accessory.cpp
+    src/Armor.cpp
 )
 
 add_library(enemyTest STATIC tests/enemyTest.cpp)
@@ -54,6 +55,7 @@ ADD_EXECUTABLE(gtesting
     src/Potion.cpp
     src/CharacterStats.cpp
     src/Accessory.cpp
+    src/Armor.cpp
 )
 
 ADD_EXECUTABLE(playerTester

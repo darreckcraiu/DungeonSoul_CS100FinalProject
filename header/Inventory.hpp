@@ -1,6 +1,7 @@
     #ifndef INVENTORY_HPP
     #define INVENTORY_HPP
 
+    #include "../header/Armor.h"
     #include <string>
     #include <vector>
     using namespace std;
@@ -12,6 +13,10 @@
     private:
         vector<Item*> items;
         vector<Accessory*> accessories;
+        Armor* helm = nullptr;
+        Armor* chest = nullptr;
+        Armor* legs = nullptr;
+        Armor* shoes = nullptr;
         int itemsSize; //number of items the inventory can hold
         int accessoriesSize; //number of items the inventory can hold
 
@@ -34,9 +39,17 @@
 
         int getItemsSize() const;
         int getAccessoriesSize() const;
+        Armor* getHelm() const;
+        Armor* getChest() const;
+        Armor* getLegs() const;
+        Armor* getShoes() const;
 
         void setItemsSize(int size);
         void setAccessoriesSize(int size);
+        void setHelm(Armor* helm);
+        void setChest(Armor* chest);
+        void setLegs(Armor* legs);
+        void setShoes(Armor* shoes);
     };
 
     #endif // INVENTORY_HPP
