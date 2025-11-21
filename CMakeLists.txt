@@ -48,5 +48,19 @@ ADD_EXECUTABLE(playerTester
     src/Item.cpp
 )
 
+ADD_EXECUTABLE(tileTester
+    tests/tileTest.cpp
+    src/dungeon.cpp
+    src/floor.cpp
+    src/floorTIle.cpp
+    src/Enemy.cpp
+    src/player.cpp
+    src/Character.cpp
+    src/Inventory.cpp
+    src/Item.cpp
+    src/Actor.cpp
+)
+TARGET_LINK_LIBRARIES(tileTester gtest gtest_main)
+
 TARGET_LINK_LIBRARIES(gtesting gtest)
 TARGET_COMPILE_DEFINITIONS(gtesting PRIVATE gtest_disable_pthreads=ON)
