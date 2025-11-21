@@ -99,13 +99,19 @@ void Inventory::printInventory() const {
     cout << "\n ____________________________________________________________________\n";
     cout << "| Inventory (" <<  items.size() << '/' << itemsSize << ")\n";
     cout << "| Accessory(ies) (" << accessories.size() << '/' << accessoriesSize << ")\n";
-    cout << "| Armor: Helm [] | Chest [] | Legs [] | Shoes [] \n";
+
+    //armor
+    cout << "| Armor: Helm [" << (helm ? helm->getName() : "None") << "] ";
+    cout << "Chest [" << (chest ? chest->getName() : "None") << "] ";
+    cout << "Legs [" << (legs ? legs->getName() : "None") << "] ";
+    cout << "Shoes [" << (shoes ? shoes->getName() : "None") << "]\n";
+
     cout << "| Weapon(s): placeholder []\n";
 
     cout << "| Accessories:\n";
     if (accessories.size() >= 1) {
         for (int i = 0; i < accessories.size(); i++) {
-            cout << "|  " << i + 1 << ") " << accessories[i]->getName() << "(x" << accessories[i]->getCount() << ")\n";
+            cout << "|  " << i + 1 << ") " << accessories[i]->getName() << '\n';
         }     
         cout << "|\n";   
     }
@@ -116,7 +122,7 @@ void Inventory::printInventory() const {
     cout << "| Items:\n";    
     if (items.size() >= 1) {
         for (int i = 0; i < items.size(); i++) {
-            cout << "|  " << i + 1 << ") " << items[i]->getName() << "(x" << items[i]->getCount() << ")\n";
+            cout << "|  " << i + 1 << ") " << items[i]->getName() << " (x" << items[i]->getCount() << ")\n";
         }     
         cout << "|\n";   
     }
@@ -139,7 +145,15 @@ void Inventory::printInventory() const {
 
 int Inventory::getItemsSize() const { return this->itemsSize; }
 int Inventory::getAccessoriesSize() const { return this->accessoriesSize; }
+Armor* Inventory::getHelm() const { return const_cast<Armor*>(this->helm); }
+Armor* Inventory::getChest() const { return const_cast<Armor*>(this->chest); }
+Armor* Inventory::getLegs() const { return const_cast<Armor*>(this->legs); }
+Armor* Inventory::getShoes() const { return const_cast<Armor*>(this->shoes); }
 
 
 void Inventory::setItemsSize(int size) { this->itemsSize = size; }
 void Inventory::setAccessoriesSize(int size) { this->accessoriesSize = size; }
+void Inventory::setHelm(Armor* helm) { this->helm = helm; }
+void Inventory::setChest(Armor* chest) { this->chest = chest; }
+void Inventory::setLegs(Armor* legs) { this->legs = legs; }
+void Inventory::setShoes(Armor* shoes) { this->shoes = shoes; }

@@ -5,6 +5,7 @@
 #include "../header/IUsable.h"
 #include "../header/Accessory.h"
 #include "../header/CharacterStats.h"
+#include "../header/Armor.h"
 using namespace std;
 
 Player::Player() : playerInventory(0) {
@@ -57,7 +58,7 @@ void Player::setMaxAccessorySlots(int MaxAccSlots) {
     maxAccesorySlots = MaxAccSlots;
 }
 void Player::setInventory(Inventory playerInventory) {
-    playerInventory = playerInventory;
+    this->playerInventory = playerInventory;
 }
 void Player::setMaxInventorySlots(int MaxInvSlots) {
     maxInventorySlots = MaxInvSlots;
@@ -94,19 +95,107 @@ void Player::equipAccessory(Accessory* accessory) {
         return;
     }
     playerInventory.addAccessory(accessory);
+    cout << "Equipping accessory: " << accessory->getName() << "\n";
     playerInventory.removeItem(accessory);
     
-    for(auto& statValuePair : accessory->statValuePairs) {
-        const string statName = statValuePair.first;
-        const int statValue = statValuePair.second;
+    if (accessory->statValuePairs.empty()) {
+        cout << "Accessory has no stat modifications.\n";
+        return;
+    }
+    this->applyStatsFromVector(accessory->statValuePairs);
+}
+void Player::equipArmor(Armor* armor) {
+    if (armor == nullptr) {
+        cout << "Invalid armor provided.\n";
+        return;
+    }
+
+    cout << "Equipping armor: " << armor->getName() << "\n";
+    
+    switch (armor->type) {
+        case Armor::HELM:
+            equipHelm(armor);
+            break;
+        case Armor::CHEST:
+            equipChest(armor);
+            break;
+        case Armor::LEGS:
+            equipLegs(armor);
+            break;
+        case Armor::SHOES:
+            equipShoes(armor);
+            break;
+        default:
+            cout << "Unknown armor type.\n";
+            break;
+    }
+}
+void Player::equipHelm(Armor* helm) {
+if (playerInventory.hasItem(helm->getName()) == false) {
+        cout << "Helm not found in inventory.\n";
+        return;
+    }
+    playerInventory.setHelm(helm);
+    playerInventory.removeItem(helm);
+    
+    if (helm->statValuePairs.empty()) {
+        cout << "Helm has no stat modifications.\n";
+        return;
+    }
+    this->applyStatsFromVector(helm->statValuePairs);
+}
+void Player::equipChest(Armor* chest) {
+    if (playerInventory.hasItem(chest->getName()) == false) {
+        cout << "Chest armor not found in inventory.\n";
+        return;
+    }
+    playerInventory.setChest(chest);
+    playerInventory.removeItem(chest);
+    
+    if (chest->statValuePairs.empty()) {
+        cout << "Chest armor has no stat modifications.\n";
+        return;
+    }
+    this->applyStatsFromVector(chest->statValuePairs);
+}
+void Player::equipLegs(Armor* legs) {
+    if (playerInventory.hasItem(legs->getName()) == false) {
+        cout << "Leg armor not found in inventory.\n";
+        return;
+    }
+    playerInventory.setLegs(legs);
+    playerInventory.removeItem(legs);
+    
+    if (legs->statValuePairs.empty()) {
+        cout << "Leg armor has no stat modifications.\n";
+        return;
+    }
+    this->applyStatsFromVector(legs->statValuePairs);
+}
+void Player::equipShoes(Armor* shoes) {
+    if (playerInventory.hasItem(shoes->getName()) == false) {
+    cout << "Shoes not found in inventory.\n";
+    return;
+    }
+    playerInventory.setShoes(shoes);
+    playerInventory.removeItem(shoes);
+    
+    if (shoes->statValuePairs.empty()) {
+        cout << "Shoes has no stat modifications.\n";
+        return;
+    }
+    this->applyStatsFromVector(shoes->statValuePairs);
+}
+void Player::applyStatsFromVector(const vector<pair<string, int>>& statValuePairs) {
+    for (const auto& statValuePair : statValuePairs) {
+        const string& statName = statValuePair.first;
+        int statValue = statValuePair.second;
         auto it = CharacterStats::statLookup.find(statName);
         if (it != CharacterStats::statLookup.end()) {
-            // access this player's stats and modify the field
             stats.*(it->second) += statValue;
-            cout << "\nPlayer's " << statName << " increased by " << statValue << ". New value: " << stats.*(it->second) << "\n";
-        }
-        else {
-            std::cout << "Unknown stat: " << statName << "\n";
+            cout << "Player's " << statName << " increased by " << statValue << ". New value: " << stats.*(it->second) << "\n";
+        } else {
+            cout << "Unknown stat: " << statName << "\n";
         }
     }
 }

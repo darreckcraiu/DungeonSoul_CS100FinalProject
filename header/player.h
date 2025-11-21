@@ -26,6 +26,12 @@ private:
     int maxInventorySlots;
     CharacterStats stats;
 
+    void applyStatsFromVector(const vector<pair<string, int>>& statValuePairs);
+    void equipHelm(Armor* helm);
+    void equipChest(Armor* chest);
+    void equipLegs(Armor* legs);
+    void equipShoes(Armor* shoes);
+
     // implement CharacterStats, Accessory, and Armor
     //equippedWeapon: Armor
     //headArmor: Armor
@@ -58,7 +64,8 @@ public:
 
     void useItem(Item* item);
     void equipAccessory(Accessory* accessory);
-    
+    void equipArmor(Armor* armor); // generic equip armor function
+    //void equipWeapon(Weapon* weapon);
 
     // implement Inventory, CharacterStats, Accessory, Weapon, and Armor
     //setStats(CharacterStats)
@@ -79,10 +86,6 @@ public:
     void setInventory(Inventory);
     void setMaxInventorySlots(int);
     void setStats(CharacterStats);
-
-    // implement Item, Weapon, and Armor
-    //equipArmor(Armor)
-    //equipWeapon(Weapon)
 };
 
 #endif

@@ -1,14 +1,10 @@
 #include "gtest/gtest.h"
 #include "../header/Inventory.hpp"
 #include "../header/Item.hpp"
+#include "../header/Armor.h"
+#include "../header/player.h"
+#include "../header/Accessory.h"
 using namespace std;
-
-class TestItem : public Item {
-public:
-    TestItem(std::string name, std::string description, int count)
-        : Item(name, description, count) {
-        }
-    };
 
 // ----------------------------------------
 // AddItem Tests
@@ -16,7 +12,7 @@ public:
 TEST(InventoryTests, AddItem_Success) {
 
     Inventory inv(3);
-    TestItem item("item", "description", 1);
+    Item item("item", "description", 1);
 
     EXPECT_TRUE(inv.addItem(&item));
     EXPECT_TRUE(inv.hasItem("item"));
@@ -24,8 +20,8 @@ TEST(InventoryTests, AddItem_Success) {
 
 TEST(InventoryTests, AddItem_FullInventoryFails) {
     Inventory inv(1);
-    TestItem item1("item1", "desc", 1);
-    TestItem item2("item2", "desc", 1);
+    Item item1("item1", "desc", 1);
+    Item item2("item2", "desc", 1);
 
     EXPECT_TRUE(inv.addItem(&item1));   // first fits
     EXPECT_TRUE(inv.itemsAreFull());
@@ -42,8 +38,8 @@ TEST(InventoryTests, itemsAreFull_EmptyNotFull) {
 
 TEST(InventoryTests, itemsAreFull_FillsCorrectly) {
     Inventory inv(2);
-    TestItem a("a", "desc", 1);
-    TestItem b("b", "desc", 1);
+    Item a("a", "desc", 1);
+    Item b("b", "desc", 1);
 
     inv.addItem(&a);
     EXPECT_FALSE(inv.itemsAreFull());
@@ -57,7 +53,7 @@ TEST(InventoryTests, itemsAreFull_FillsCorrectly) {
 // ----------------------------------------
 TEST(InventoryTests, RemoveItem_Success) {
     Inventory inv(3);
-    TestItem item("item", "desc", 1);
+    Item item("item", "desc", 1);
 
     inv.addItem(&item);
 
@@ -68,8 +64,8 @@ TEST(InventoryTests, RemoveItem_Success) {
 
 TEST(InventoryTests, RemoveItem_NotPresentFails) {
     Inventory inv(3);
-    TestItem item1("item1", "desc", 1);
-    TestItem item2("item2", "desc", 1);
+    Item item1("item1", "desc", 1);
+    Item item2("item2", "desc", 1);
 
     inv.addItem(&item1);
 
@@ -82,7 +78,7 @@ TEST(InventoryTests, RemoveItem_NotPresentFails) {
 // ----------------------------------------
 TEST(InventoryTests, GetItem_ReturnsCorrectPointer) {
     Inventory inv(3);
-    TestItem item("item", "desc", 1);
+    Item item("item", "desc", 1);
 
     inv.addItem(&item);
 
@@ -101,7 +97,7 @@ TEST(InventoryTests, GetItem_ReturnsNullIfMissing) {
 // ----------------------------------------
 TEST(InventoryTests, HasItem_TrueWhenPresent) {
     Inventory inv(3);
-    TestItem item("apple", "fruit", 1);
+    Item item("apple", "fruit", 1);
 
     inv.addItem(&item);
     EXPECT_TRUE(inv.hasItem("apple"));
@@ -114,19 +110,28 @@ TEST(InventoryTests, HasItem_FalseWhenNotPresent) {
 
 
 TEST(InventoryTests, ManualPrintCheck) {
-    Inventory inv(3);
-    TestItem a("Sword", "Sharp blade", 1);
-    TestItem b("Apple", "Crunchy fruit", 2);
+    Player player;
+    Inventory inv(3, 5);
+    Item a("Sword", "Sharp blade", 1);
+    Item b("Apple", "Crunchy fruit", 2);
+    Armor helm(Armor::ArmorType::HELM, {{"poisonResistance", 5}}, "Iron Helm", "Sturdy headgear", 1);
+    Accessory accessory({}, "Silver Ring", "A shiny ring", 1);
 
+    inv.addItem(&helm);
     inv.addItem(&a);
     inv.addItem(&b);
+    inv.addItem(&accessory);
+
+    player.setInventory(inv);
+    player.equipAccessory(&accessory);
+    player.equipArmor(&helm);
 
     cout << "\n--- Manual Inventory Output Below ---\n";
-    inv.printInventory();
-    cout << "\n--- Manual Empty Inventory Output Below ---\n";
-    inv.removeItem(&a);
-    inv.removeItem(&b);
-    inv.printInventory();
+    player.getInventory().printInventory();
+    cout << "\n--- Manual Empty Items Output Below ---\n";
+    player.getInventory().removeItem(&a);
+    player.getInventory().removeItem(&b);
+    player.getInventory().printInventory();
     cout << "------------------------------------\n";
 }
 
