@@ -1,6 +1,8 @@
 #include "../header/Inventory.hpp"
 #include "../header/Item.hpp"
 #include "../header/Accessory.h"
+#include "../header/Weapon.h"
+#include "../header/Armor.h"
 #include <iostream>
 #include <iomanip>
 using namespace std;
@@ -106,7 +108,7 @@ void Inventory::printInventory() const {
     cout << "Legs [" << (legs ? legs->getName() : "None") << "] ";
     cout << "Shoes [" << (shoes ? shoes->getName() : "None") << "]\n";
 
-    cout << "| Weapon(s): placeholder []\n";
+    cout << "| Weapon(s): [" << (weapon ? weapon->getName() : "None") << "]\n";
 
     cout << "| Accessories:\n";
     if (accessories.size() >= 1) {
@@ -149,6 +151,7 @@ Armor* Inventory::getHelm() const { return const_cast<Armor*>(this->helm); }
 Armor* Inventory::getChest() const { return const_cast<Armor*>(this->chest); }
 Armor* Inventory::getLegs() const { return const_cast<Armor*>(this->legs); }
 Armor* Inventory::getShoes() const { return const_cast<Armor*>(this->shoes); }
+Weapon* Inventory::getWeapon() const { return const_cast<Weapon*>(this->weapon); }
 
 
 void Inventory::setItemsSize(int size) { this->itemsSize = size; }
@@ -157,3 +160,4 @@ void Inventory::setHelm(Armor* helm) { this->helm = helm; }
 void Inventory::setChest(Armor* chest) { this->chest = chest; }
 void Inventory::setLegs(Armor* legs) { this->legs = legs; }
 void Inventory::setShoes(Armor* shoes) { this->shoes = shoes; }
+void Inventory::setWeapon(Weapon* weapon) { this->weapon = weapon; }

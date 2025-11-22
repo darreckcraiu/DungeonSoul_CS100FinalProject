@@ -7,6 +7,8 @@
 #include "Inventory.hpp"
 #include "CharacterStats.h"
 #include "Accessory.h"
+#include "Armor.h"
+#include "Weapon.h"
 using namespace std;
 
 class Player{
@@ -25,6 +27,7 @@ private:
     Inventory playerInventory;
     int maxInventorySlots;
     CharacterStats stats;
+    int weaponlessAttackDamage = 5; //default unarmed attack damage
 
     void applyStatsFromVector(const vector<pair<string, int>>& statValuePairs);
     void equipHelm(Armor* helm);
@@ -65,9 +68,11 @@ public:
     void useItem(Item* item);
     void equipAccessory(Accessory* accessory);
     void equipArmor(Armor* armor); // generic equip armor function
-    //void equipWeapon(Weapon* weapon);
+    void equipWeapon(Weapon* weapon);
 
-    // implement Inventory, CharacterStats, Accessory, Weapon, and Armor
+    void attackEnemy(Enemy* enemy);
+
+    // implement , CharacterStats
     //setStats(CharacterStats)
     //getStats(): CharacterStats
     Inventory& getInventory();
