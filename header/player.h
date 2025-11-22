@@ -70,6 +70,8 @@ public:
     void equipArmor(Armor* armor); // generic equip armor function
     void equipWeapon(Weapon* weapon);
 
+    void pickupItem(Item* item);
+
     void attackEnemy(Enemy* enemy);
 
     // implement , CharacterStats

@@ -229,6 +229,18 @@ void Player::attackEnemy(Enemy* enemy) {
     }
 }
 
+void Player::pickupItem(Item* item) {
+    if (item == nullptr) {
+        cout << "No item to pick up.\n";
+        return;
+    }
+    if (playerInventory.addItem(item)) {
+        cout << "Picked up item: " << item->getName() << "\n";
+    } else {
+        cout << "Inventory full. Cannot pick up item: " << item->getName() << "\n";
+    }
+}
+
 int Player::getLevel() {
     return level;
 }

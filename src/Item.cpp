@@ -3,7 +3,11 @@
 Item::Item(string name, string description, int count) {
     this->name = name;
     this->description = description;
-    this->count = count;
+    if (count < 0) {
+        this->count = 0;
+    } else {
+        this->count = count;
+    }
 }
 
 bool Item::operator==(const Item& other) const { 
