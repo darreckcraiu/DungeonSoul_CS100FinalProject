@@ -12,10 +12,18 @@ using namespace std;
 Floor::Floor(int row, int column, Player player){
     this->height = row;
     this->width = column;
-    grid.resize(height, std::vector<FloorTile>(width));
+    grid.resize(height, std::vector<FloorTile*>(width));
     generateLevel();
     placePlayerStart(player);
     placePortal();
+}
+
+Floor::~Floor(){
+    for (int i = 0; i < height; i++) {
+        for (int j = 0; j < width; j++) {
+            delete grid.at(i).at(j);
+        }
+    }
 }
 
 void Floor::generateLevel(){
@@ -27,7 +35,7 @@ void Floor::generateLevel(){
     }
 }
 
-FloorTile& Floor::getTileAt(int row, int column){
+FloorTile* Floor::getTileAt(int row, int column){
     return grid.at(row).at(column);
 }
 
@@ -35,45 +43,15 @@ void Floor::randomizeTileContent(int row, int column){
     int random_number = rand() % 5 + 1;
     int trapDamage = rand() % 3 + 1;
     if(random_number == 1){
-        grid.at(row).at(column).setTileType("enemy");
-        grid.at(row).at(column).setHasTrap(false);
-        grid.at(row).at(column).setTrapDamage(0);
-        grid.at(row).at(column).setHasTreasure(false);
-        grid.at(row).at(column).setHasPortal(false);
-        grid.at(row).at(column).setIsWalkable(true);
-        //add more when enemies, npcs, and treasures are available
+        grid.at(row).at(column) = new EnemyTile;
     }else if(random_number == 2){
-        grid.at(row).at(column).setTileType("trap");
-        grid.at(row).at(column).setHasTrap(true);
-        grid.at(row).at(column).setTrapDamage(trapDamage);
-        grid.at(row).at(column).setHasTreasure(false);
-        grid.at(row).at(column).setHasPortal(false);
-        grid.at(row).at(column).setIsWalkable(true);
-        //add more when enemies, npcs, and treasures are available
+        grid.at(row).at(column) = new TrapTile;
     }else if(random_number == 3){
-        grid.at(row).at(column).setTileType("treasure");
-        grid.at(row).at(column).setHasTrap(false);
-        grid.at(row).at(column).setTrapDamage(0);
-        grid.at(row).at(column).setHasTreasure(true);
-        grid.at(row).at(column).setHasPortal(false);
-        grid.at(row).at(column).setIsWalkable(true);
-        //add more when enemies, npcs, and treasures are available
+        grid.at(row).at(column) = new TreasureTile;
     }else if(random_number == 4){
-        grid.at(row).at(column).setTileType("empty");
-        grid.at(row).at(column).setHasTrap(false);
-        grid.at(row).at(column).setTrapDamage(0);
-        grid.at(row).at(column).setHasTreasure(false);
-        grid.at(row).at(column).setHasPortal(false);
-        grid.at(row).at(column).setIsWalkable(true);
-        //add more when enemies, npcs, and treasures are available
+        grid.at(row).at(column) = new EmptyTile;
     }else if(random_number == 5){
-        grid.at(row).at(column).setTileType("npc");
-        grid.at(row).at(column).setHasTrap(false);
-        grid.at(row).at(column).setTrapDamage(0);
-        grid.at(row).at(column).setHasTreasure(false);
-        grid.at(row).at(column).setHasPortal(false);
-        grid.at(row).at(column).setIsWalkable(true);
-        //add more when enemies, npcs, and treasures are available
+        grid.at(row).at(column) = new NPCTile;
     }
 }
 
@@ -82,20 +60,16 @@ void Floor::placePlayerStart(Player player){ // seting to 0,0 for now, will upda
 }
 
 void Floor::placePortal(){ // place at a undetermined place, using 0,1 for now
-    grid.at(0).at(1).setTileType("portal");
-    grid.at(0).at(1).setHasTrap(false);
-    grid.at(0).at(1).setTrapDamage(0);
-    grid.at(0).at(1).setHasTreasure(false);
-    grid.at(0).at(1).setHasPortal(true);
-    grid.at(0).at(1).setIsWalkable(true);
+    delete grid.at(0).at(1);
+    grid.at(0).at(1) = new PortalTile;
 }
 
 bool Floor::isValidTile(int tileX, int tileY){
     if(tileX >= width || tileY >= height)return false;
-    return grid.at(tileX).at(tileY).getIsWalkable();
+    return grid.at(tileX).at(tileY)->isWalkable();
 }
 
-void Floor::printGrid(Player player){
+void Floor::printGrid(Player player){ // will be deleted when renderer is made
     for(int i = 0; i < height; i++){
         if(i == 0){
             cout << "│   x→   0 ";
@@ -110,7 +84,7 @@ void Floor::printGrid(Player player){
             if(player.getX() == i && player.getY() == j){
                 cout << "@ ";
             }else{
-                getTileAt(i,j).printTile();
+                cout << getTileAt(i,j)->getSymbol() << " ";
             }
         }
     }

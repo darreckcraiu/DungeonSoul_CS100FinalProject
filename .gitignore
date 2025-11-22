@@ -10,4 +10,5 @@ enemyTileTester
 libenemyTileTest.a
 lib/
 gtesting
+tileTester
 playerTester

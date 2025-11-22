@@ -8,8 +8,8 @@ CharacterStats makeGoblinBaseStats();
 int main() {
     cout << "----------Adding Enemies to Tiles----------" << endl;
     // 1. Create a tile
-    FloorTile tile;
-    tile.setTileType("enemy");
+
+    EnemyTile tile;
 
     // 2. Create some enemies
     CharacterStats goblinStats = makeGoblinBaseStats();
@@ -46,7 +46,7 @@ int main() {
     }
 
     cout << "----------There are no Enemies in the Tile----------" << endl;
-    FloorTile t;
+    EnemyTile t;
     cout << "Number of Enemies in the tile: " << t.getTileEnemies().size() << endl; // should be 0
 
 
