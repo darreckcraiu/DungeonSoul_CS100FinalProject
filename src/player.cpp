@@ -1,6 +1,13 @@
 #include <string>
 #include <vector>
 #include "../header/player.h"
+#include "../header/Item.hpp"
+#include "../header/IUsable.h"
+#include "../header/Accessory.h"
+#include "../header/CharacterStats.h"
+#include "../header/Armor.h"
+#include "../header/Weapon.h"
+#include "../header/Enemy.h"
 using namespace std;
 
 Player::Player() : playerInventory(0) {
@@ -53,7 +60,7 @@ void Player::setMaxAccessorySlots(int MaxAccSlots) {
     maxAccesorySlots = MaxAccSlots;
 }
 void Player::setInventory(Inventory playerInventory) {
-    playerInventory = playerInventory;
+    this->playerInventory = playerInventory;
 }
 void Player::setMaxInventorySlots(int MaxInvSlots) {
     maxInventorySlots = MaxInvSlots;
@@ -68,6 +75,172 @@ int Player::getX() {
 int Player::getY() {
     return Y;
 }
+void Player::useItem(Item* item) {
+    if (this->getInventory().hasItem(item->getName()) == false) {
+        cout << "Item not found in inventory.\n";
+        return;
+    }
+    
+    IUsable* usable = dynamic_cast<IUsable*>(item);
+    if (usable) {
+        usable->use(this); //pass a pointer to the player
+        if (item->getCount() <= 0) {
+            playerInventory.removeItem(item);
+        }
+    } else {
+        cout << "This item cannot be used.\n";
+    }
+}
+void Player::equipAccessory(Accessory* accessory) {
+    if (playerInventory.hasItem(accessory->getName()) == false) {
+        cout << "Accessory not found in inventory.\n";
+        return;
+    }
+    playerInventory.addAccessory(accessory);
+    cout << "Equipping accessory: " << accessory->getName() << "\n";
+    playerInventory.removeItem(accessory);
+    
+    if (accessory->statValuePairs.empty()) {
+        cout << "Accessory has no stat modifications.\n";
+        return;
+    }
+    this->applyStatsFromVector(accessory->statValuePairs);
+}
+void Player::equipWeapon(Weapon* weapon) {
+    if (playerInventory.hasItem(weapon->getName()) == false) {
+        cout << "Weapon not found in inventory.\n";
+        return;
+    }
+    playerInventory.setWeapon(weapon);
+    cout << "Equipping weapon: " << weapon->getName() << "\n";
+    playerInventory.removeItem(weapon);
+}
+void Player::equipArmor(Armor* armor) {
+    if (armor == nullptr) {
+        cout << "Invalid armor provided.\n";
+        return;
+    }
+
+    cout << "Equipping armor: " << armor->getName() << "\n";
+    
+    switch (armor->type) {
+        case Armor::HELM:
+            equipHelm(armor);
+            break;
+        case Armor::CHEST:
+            equipChest(armor);
+            break;
+        case Armor::LEGS:
+            equipLegs(armor);
+            break;
+        case Armor::SHOES:
+            equipShoes(armor);
+            break;
+        default:
+            cout << "Unknown armor type.\n";
+            break;
+    }
+}
+void Player::equipHelm(Armor* helm) {
+if (playerInventory.hasItem(helm->getName()) == false) {
+        cout << "Helm not found in inventory.\n";
+        return;
+    }
+    playerInventory.setHelm(helm);
+    playerInventory.removeItem(helm);
+    
+    if (helm->statValuePairs.empty()) {
+        cout << "Helm has no stat modifications.\n";
+        return;
+    }
+    this->applyStatsFromVector(helm->statValuePairs);
+}
+void Player::equipChest(Armor* chest) {
+    if (playerInventory.hasItem(chest->getName()) == false) {
+        cout << "Chest armor not found in inventory.\n";
+        return;
+    }
+    playerInventory.setChest(chest);
+    playerInventory.removeItem(chest);
+    
+    if (chest->statValuePairs.empty()) {
+        cout << "Chest armor has no stat modifications.\n";
+        return;
+    }
+    this->applyStatsFromVector(chest->statValuePairs);
+}
+void Player::equipLegs(Armor* legs) {
+    if (playerInventory.hasItem(legs->getName()) == false) {
+        cout << "Leg armor not found in inventory.\n";
+        return;
+    }
+    playerInventory.setLegs(legs);
+    playerInventory.removeItem(legs);
+    
+    if (legs->statValuePairs.empty()) {
+        cout << "Leg armor has no stat modifications.\n";
+        return;
+    }
+    this->applyStatsFromVector(legs->statValuePairs);
+}
+void Player::equipShoes(Armor* shoes) {
+    if (playerInventory.hasItem(shoes->getName()) == false) {
+    cout << "Shoes not found in inventory.\n";
+    return;
+    }
+    playerInventory.setShoes(shoes);
+    playerInventory.removeItem(shoes);
+    
+    if (shoes->statValuePairs.empty()) {
+        cout << "Shoes has no stat modifications.\n";
+        return;
+    }
+    this->applyStatsFromVector(shoes->statValuePairs);
+}
+void Player::applyStatsFromVector(const vector<pair<string, int>>& statValuePairs) {
+    for (const auto& statValuePair : statValuePairs) {
+        const string& statName = statValuePair.first;
+        int statValue = statValuePair.second;
+        auto it = CharacterStats::statLookup.find(statName);
+        if (it != CharacterStats::statLookup.end()) {
+            stats.*(it->second) += statValue;
+            cout << "Player's " << statName << " increased by " << statValue << ". New value: " << stats.*(it->second) << "\n";
+        } else {
+            cout << "Unknown stat: " << statName << "\n";
+        }
+    }
+}
+
+void Player::attackEnemy(Enemy* enemy) {
+    if (enemy == nullptr) {
+        cout << "No enemy to attack.\n";
+        return;
+    }
+    Weapon* weapon = playerInventory.getWeapon();
+    CharacterStats& enemyStats = enemy->getEnemyStats();
+
+    cout << "Attacking enemy with " << (weapon ? weapon->getName() : "fists") << "!\n";
+    if (!weapon) {
+        enemyStats.currHealth -= this->weaponlessAttackDamage;
+        cout <<"The " << enemy->getEnemyType() << "'s " << "current health" << " changed by " << -this->weaponlessAttackDamage << ". New value: " << enemyStats.currHealth << "\n";
+    }
+    else {
+        weapon->applyAttack(enemy);
+    }
+}
+
+void Player::pickupItem(Item* item) {
+    if (item == nullptr) {
+        cout << "No item to pick up.\n";
+        return;
+    }
+    if (playerInventory.addItem(item)) {
+        cout << "Picked up item: " << item->getName() << "\n";
+    } else {
+        cout << "Inventory full. Cannot pick up item: " << item->getName() << "\n";
+    }
+}
+
 int Player::getLevel() {
     return level;
 }
@@ -92,13 +265,13 @@ string Player::getName() {
 int Player::getMaxAccessorySlots() {
     return maxAccesorySlots;
 }
-Inventory Player::getInventory() {
-    return playerInventory;
+Inventory& Player::getInventory() {
+    return this->playerInventory;
 }
 int Player::getMaxInventorySlots() {
     return maxInventorySlots;
 }
-CharacterStats Player::getPlayerStats() {
+CharacterStats& Player::getPlayerStats() {
     return stats;
 }
 

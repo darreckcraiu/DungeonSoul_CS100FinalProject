@@ -1,4 +1,5 @@
 #include "../header/Enemy.h"
+#include "../header/Item.hpp"
 
 using namespace std;
 
@@ -41,4 +42,19 @@ int Enemy::getEXPDrop() const {
 }
 string Enemy::getFamily() const {
     return family;
+}
+
+vector<Item*> Enemy::getDeathLootItemList() {
+    return this->deathLootItemList;
+}
+
+void Enemy::setMaterialDrop(Item* item) {
+    this->materialDrop = item;
+}
+
+Item* Enemy::getMaterialDrop() {
+    return this->materialDrop;
+}
+CharacterStats& Enemy::getEnemyStats() {
+    return this->stats;
 }

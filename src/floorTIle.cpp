@@ -2,6 +2,7 @@
 #include <vector>
 #include <iostream>
 #include "../header/floorTile.h"
+#include "../header/Item.hpp"
 using namespace std;
 
 // FloorTile::FloorTile(){

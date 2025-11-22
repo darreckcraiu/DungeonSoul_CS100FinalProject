@@ -6,6 +6,9 @@
 #include <vector>
 #include "Inventory.hpp"
 #include "CharacterStats.h"
+#include "Accessory.h"
+#include "Armor.h"
+#include "Weapon.h"
 using namespace std;
 
 class Player{
@@ -24,6 +27,13 @@ private:
     Inventory playerInventory;
     int maxInventorySlots;
     CharacterStats stats;
+    int weaponlessAttackDamage = 5; //default unarmed attack damage
+
+    void applyStatsFromVector(const vector<pair<string, int>>& statValuePairs);
+    void equipHelm(Armor* helm);
+    void equipChest(Armor* chest);
+    void equipLegs(Armor* legs);
+    void equipShoes(Armor* shoes);
 
     // implement CharacterStats, Accessory, and Armor
     //equippedWeapon: Armor
@@ -54,9 +64,22 @@ public:
     vector<int> getGrowthRate();
     string getName();
     int getMaxAccessorySlots();
-    Inventory getInventory();
+
+    void useItem(Item* item);
+    void equipAccessory(Accessory* accessory);
+    void equipArmor(Armor* armor); // generic equip armor function
+    void equipWeapon(Weapon* weapon);
+
+    void pickupItem(Item* item);
+
+    void attackEnemy(Enemy* enemy);
+
+    // implement , CharacterStats
+    //setStats(CharacterStats)
+    //getStats(): CharacterStats
+    Inventory& getInventory();
     int getMaxInventorySlots();
-    CharacterStats getPlayerStats();
+    CharacterStats& getPlayerStats();
 
     void setPosition(int x, int y);
     void setLevel(int);
@@ -70,12 +93,6 @@ public:
     void setInventory(Inventory);
     void setMaxInventorySlots(int);
     void setStats(CharacterStats);
-
-    // implement Accessory, Item, Weapon, and Armor
-    //equipArmor(Armor)
-    //equipWeapon(Weapon)
-    //equipAccessory(Accessory)
-    //useItem(Item)
 };
 
 #endif

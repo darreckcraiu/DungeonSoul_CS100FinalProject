@@ -1,6 +1,10 @@
 #ifndef CHARACTERSTATS_H
 #define CHARACTERSTATS_H
 
+#include <string>
+#include <unordered_map>
+using namespace std;
+
 struct CharacterStats {
     int maxHealth;  // health stats, determines how close to death you are
     int currHealth;
@@ -39,6 +43,10 @@ struct CharacterStats {
     int dexterity;  // these are made up into agility
     int speed;
 
+    ///////////////////////////////////////////////// the second type in here is a pointer to an int member in the struct
+    static const std::unordered_map<std::string, int CharacterStats::*> statLookup; // lookup table for stats
+    /////////////////////////////////////////////////
+    
     int getMaxHealth() const {return maxHealth;}  // getters
     int getCurrHealth() const {return currHealth;}
     int getVigor() const {return vigor;}
