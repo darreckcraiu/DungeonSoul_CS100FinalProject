@@ -502,15 +502,48 @@ int main() {
     dungeon.generateDungeon(3,3,player); // 3x3 for now
     
     //implement a battle prompt screen / entry if a screen
+    char userInChar;
     do{
         dungeon.printFloor(player);
-        cin >> userInput;
+        cin >> userInChar;
+        userInChar = toupper(userInChar);
+        if(userInChar == 'E'){
+            //E) Open Inventory
+            cout << "Not Implemented yet Inventory screen place holder" << endl;
+            cin >> userInChar;
 
-    }while(dungeonWon = 0);
+        }else if(userInChar == 'Q'){
+            //Q) View Character
+            cout << "Not Implemented yet Character screen place holder" << endl;
+            cin >> userInChar;
+
+
+        }
+        else if(userInChar == 'P'){
+            //P) Pause/Save
+            cout << "Not Implemented yet Pause Screen place holder" << endl;
+            cin >> userInChar;
+
+        }
+    }while(dungeonWon == 0);
     
+//Need to figure out how to check to see if the userInput would result in which square
 
-
-
+/*
+Encounter Screen
+cout << "------------------------------------------------------" << endl;
+cout << " Encounter!" << endl;
+cout << " A Goblin ambushes you! (Humanoid family)" << endl;
+cout << " Traits: High Agility; average defenses." << endl;
+cout << "" << endl;
+cout << " What will you do?" << endl;
+cout << "------------------------------------------------------" << endl;
+cout << " 1) Fight" << endl;
+cout << " 2) Attempt to Flee (Agility check)" << endl;
+cout << " 3) Use Item" << endl;
+cout << "------------------------------------------------------" << endl;
+cout << "Input › ";
+*/
 
     /*
     //NOW WE WILL DO THE BEGIN GAME PART
