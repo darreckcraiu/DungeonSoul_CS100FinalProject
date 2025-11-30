@@ -112,46 +112,46 @@ bool Inventory::hasAccessory(const std::string& name) const {
 }
 
 void Inventory::printInventory() const {
-    cout << "\n ____________________________________________________________________\n";
-    cout << "| Inventory (" <<  items.size() << '/' << itemsSize << ")\n";
-    cout << "| Accessory(ies) (" << accessories.size() << '/' << accessoriesSize << ")\n";
+    cout << "\n ------------------------------------------------------\n";
+    cout << " Inventory (" <<  items.size() << '/' << itemsSize << ")\n";
+    cout << " Accessory(ies) (" << accessories.size() << '/' << accessoriesSize << ")\n";
 
     //armor
-    cout << "| Armor: Helm [" << (helm ? helm->getName() : "None") << "] ";
-    cout << "Chest [" << (chest ? chest->getName() : "None") << "] ";
-    cout << "Legs [" << (legs ? legs->getName() : "None") << "] ";
-    cout << "Shoes [" << (shoes ? shoes->getName() : "None") << "]\n";
+    cout << " Armor: Helm [" << (helm ? helm->getName() : "None") << "] ";
+    cout <<  "Chest [" << (chest ? chest->getName() : "None") << "] ";
+    cout << " Legs [" << (legs ? legs->getName() : "None") << "] ";
+    cout << " Shoes [" << (shoes ? shoes->getName() : "None") << "]\n";
 
-    cout << "| Weapon(s): [" << (weapon ? weapon->getName() : "None") << "]\n";
+    cout << " Weapon(s): [" << (weapon ? weapon->getName() : "None") << "]\n";
 
-    cout << "| Accessories:\n";
+    cout << " Accessories:\n";
     if (accessories.size() >= 1) {
         for (int i = 0; i < accessories.size(); i++) {
             cout << "|  " << i + 1 << ") " << accessories[i]->getName() << '\n';
         }     
-        cout << "|\n";   
+        cout << "\n";   
     }
     else {
-        cout << "|  NONE\n|\n";
+        cout << "  NONE\n\n";
     }
 
-    cout << "| Items:\n";    
+    cout << " Items:\n";    
     if (items.size() >= 1) {
         for (int i = 0; i < items.size(); i++) {
-            cout << "|  " << i + 1 << ") " << items[i]->getName() << " (x" << items[i]->getCount() << ")\n";
+            cout << "  " << i + 1 << ") " << items[i]->getName() << " (x" << items[i]->getCount() << ")\n";
         }     
-        cout << "|\n";   
+        cout << "\n";   
     }
     else {
-        cout << "|  NONE\n|\n";
+        cout << "  NONE\n\n";
     }
     
-    cout << "| Rules: Full inventory blocks pickups; accessory swaps not allowed.\n";
-    cout << "|___________________________________________________________________\n";
-    cout << "| a) Use item  b) Equip/Unequip armor c) Back\n";
-    cout << "|___________________________________________________________________\n";
-    cout << "| Input > _\n";
-    cout << "|___________________________________________________________________\n";
+    cout << " Rules: Full inventory blocks pickups; accessory swaps not allowed.\n";
+    cout << "------------------------------------------------------\n";
+    cout << " a) Use item  b) Equip/Unequip armor c) Back\n";
+    cout << "\n";
+    cout << " Input: ";
+    
 
 };
 
