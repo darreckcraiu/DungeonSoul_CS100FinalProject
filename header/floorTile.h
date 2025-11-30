@@ -8,45 +8,13 @@ using namespace std;
 
 class FloorTile{
 private:
-    // string tileType;
-    // bool hasTrap;
-    // int trapDamage;
-    // bool hasTreasure;
-    // bool hasPortal;
-    //bool Walkable;
-    // vector<Enemy*> tileEnemies;
 
-
-    //commented out due to NPCs not being implemented yet
-    //NPC* tileNPC;
 public:
     bool Walkable = true;
-    //~FloorTile();
+    virtual ~FloorTile() {}
     virtual bool isWalkable() = 0;
     virtual char getSymbol() = 0;
     void changeWalkable();
-
-    // FloorTile();
-    // void setTileType(string); //enemy, trap, treasure, empty, npc
-    // string getTileType();
-    // void setHasTrap(bool);
-    // bool getHasTrap();
-    // void setTrapDamage(int);
-    // int getTrapDamage();
-    // void setHasTreasure(bool);
-    // bool getHasTreasure();
-    // void setHasPortal(bool);
-    // bool getHasPortal();
-    // void setIsWalkable (bool);
-    // bool getIsWalkable();
-    // void printTile();
-
-    // void setTileEnemies(const vector<Enemy*>&);
-    // vector<Enemy*> getTileEnemies();
-
-    //commented out due to enemies,NPCs not being implemented yet
-    //setTileNPC(NPC) 
-    //getTileNPC(): NPC
 };
 
 class EmptyTile: public FloorTile{
@@ -59,7 +27,7 @@ class EnemyTile: public FloorTile{
 private:
     vector<Enemy*> enemies;
 public:
-    ~EnemyTile(){
+    ~EnemyTile() override{
         for(Enemy* e:enemies){
             delete e;
         }

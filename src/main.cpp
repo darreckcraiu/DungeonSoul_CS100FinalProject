@@ -508,6 +508,43 @@ int main() {
     char userInChar;
     do{
         //dungeon.printFloor(player);
+        cout << "------------------------------------------------------" << endl;
+        cout << "Floor " << dungeon.getCurrentFloorIndex() << ": " << endl;
+        cout << "" << endl;
+        cout << " Mini-Map (9x13) — @=You, X=Battle, M=Mini-boss, B=Boss" << endl;
+        cout << " O=Empty, N=NPC, T=Trap, #=Wall" << endl;
+        cout << "" << endl;
+        for(int i = 0; i < dungeon.getCurrentFloor().getHeight(); i++){
+            if(i == 0){
+                cout << "│   x→   0 ";
+                for(int k = 1; k < dungeon.getCurrentFloor().getWidth(); k++){
+                    cout << k << " ";
+                }
+                cout << endl << "│ y=0    ";
+            }else{
+                cout << endl << "│ y=" << i << "    ";
+            }
+            for(int j = 0; j < dungeon.getCurrentFloor().getWidth(); j++){
+                if(player.getX() == i && player.getY() == j){
+                    cout << "@ ";
+                }else{
+                    cout << dungeon.getCurrentFloor().getTileAt(i,j)->getSymbol() << " ";
+                }
+            }
+        }
+        cout << endl;
+        cout << "" << endl;
+        cout << " Status: HP " << "" << " | Vigor " << "" << " | PhysDef " << 8 << " | MagDef " << " | Agility"  << "" << endl;
+        cout << "         Immunity "<< ""<< " | Magic " << "" << " | Inventory: " << "" << endl;
+        cout << " ------------------------------------------------------" << endl;
+        cout << " Movement:" << endl;
+        cout << "  w) Up   s) Down   a) Left   d) Right" << endl;
+        cout << "" << endl;
+        cout << "  E) Open Inventory         Q) View Character         P) Pause/Save" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cout << "------------------------------------------------------" << endl;
+
         cin >> userInChar;
         userInChar = toupper(userInChar);
         if(userInChar == 'E'){
@@ -566,6 +603,8 @@ int main() {
             cout << "Not Implemented yet Pause Screen place holder" << endl;
             cin >> userInChar;
 
+        }else{
+            dungeonWon = 1;
         }
     }while(dungeonWon == 0);
     
