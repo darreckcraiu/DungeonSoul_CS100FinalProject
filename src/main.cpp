@@ -498,24 +498,64 @@ int main() {
     //Next screen View the Dungeon screen (in which the user can select where they want to go then do a do while loop to make sure we check to see if we had beaten the dungeon)
     
     bool dungeonWon = 0;
-    Dungeon dungeon = Dungeon(1); // 1 floor for now
-    dungeon.generateDungeon(3,3,player); // 3x3 for now
+    
+    //Dungeon dungeon = Dungeon(1); // 1 floor for now
+    //dungeon.generateDungeon(3,3,player); // 3x3 for now
     
     //implement a battle prompt screen / entry if a screen
     char userInChar;
     do{
-        dungeon.printFloor(player);
+        //dungeon.printFloor(player);
         cin >> userInChar;
         userInChar = toupper(userInChar);
         if(userInChar == 'E'){
             //E) Open Inventory
             cout << "Not Implemented yet Inventory screen place holder" << endl;
+
+
+            
+
+
             cin >> userInChar;
 
         }else if(userInChar == 'Q'){
             //Q) View Character
-            cout << "Not Implemented yet Character screen place holder" << endl;
+            
+            cout << "------------------------------------------------------" << endl;
+            cout << " Character Sheet (Detailed)" << endl;
+            cout << " Class/School: " << player.getClass() << "/" << player.getClassSchool() << " Level: " << player.getLevel() << endl;
+            cout << " Main Stats:" << endl;
+            cout << " - Health: " << playerStatStruct.getCurrHealth() << "/" << playerStatStruct.getMaxHealth() << endl;
+            cout << " - Physical Def: " << playerStatStruct.getPhysicalDef() << " (Pierce " << playerStatStruct.getPierceResistance() << " | Blunt " << playerStatStruct.getBluntResistance()  << " | Slash " << playerStatStruct.getSlashResistance() << ")" << endl;
+            cout << " - Vigor: " << playerStatStruct.getVigor() << " (Strength " << playerStatStruct.getStrength() << " | Stamina " << playerStatStruct.getStamina() << ")" << endl;
+            cout << " - Magical Def: " << playerStatStruct.getMagicalDef() << " (Fire " << playerStatStruct.getFireResistance() << " | Water " << playerStatStruct.getWaterResistance() << " | Earth " << playerStatStruct.getEarthResistance() << " | Wind " << playerStatStruct.getWindResistance() << " | Lightning " << playerStatStruct.getLightningResistance() << ")"<< endl; 
+            cout << " - Magical Power: " << playerStatStruct.getMagicalPower() << " (FireAff " << playerStatStruct.getFireAffinity() << " | WaterAff " << playerStatStruct.getWaterAffinity() << " | EarthAff " << playerStatStruct.getEarthAffinity() << " | WindAff " << playerStatStruct.getWindAffinity() << " | LightningAff " << playerStatStruct.getLightningAffinity() << ")"<< endl; 
+            cout << " - Immunity: " << playerStatStruct.getImmunity() << " (Poison " << playerStatStruct.getPoisonResistance() << " | Paralysis " << playerStatStruct.getParalysisResistance() << " | Sleep " << playerStatStruct.getSleepResistance() << " | StatRes " << playerStatStruct.getStatResistance() << ")"<< endl;
+            cout << " - Agility: " << playerStatStruct.getAgility() << " (Dex " << playerStatStruct.getDexterity() << " | Speed " << playerStatStruct.getSpeed() << ")" << endl;
+
+            cout << " Crit chance = ceil(Dex/10)%" << endl;
+            cout << " Full Dodge = ceil((Dex+Speed)/100)%" << endl;
+            cout << " Partial Dodge = ceil((Dex + Speed/2)/10)%" << endl;
+            cout << "" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << " 0) Back" << endl;
+            cout << "" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << " Input: ";
+
             cin >> userInChar;
+
+            /*
+
+
+  • Physical Def 8  (Pierce 5 | Blunt 6 | Slash 8)
+  • Vigor 12        (Strength 7 | Stamina 17)
+
+
+            */
+
+
+            
 
 
         }
