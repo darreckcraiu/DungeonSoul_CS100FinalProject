@@ -503,7 +503,7 @@ int main() {
     
     //Dungeon dungeon = Dungeon(1); // 1 floor for now
     //dungeon.generateDungeon(3,3,player); // 3x3 for now
-    
+    Inventory playerInventory = (3,3);
     //implement a battle prompt screen / entry if a screen
     char userInChar;
     do{
@@ -512,13 +512,23 @@ int main() {
         userInChar = toupper(userInChar);
         if(userInChar == 'E'){
             //E) Open Inventory
-            cout << "Not Implemented yet Inventory screen place holder" << endl;
+            playerInventory.printInventory();
+            cin >> userInChar;
+            if(userInChar == 'a'){
+                //implement Use Item Screen
+                cout << "Not Implemented yet Use Item Screen place holder" << endl;
+            }else if(userInChar == 'b'){
+                 //implement Use Equip/Unequip Armor Screen
+                 cout << "Not Implemented yet Use Equip/Unequip Armor Screen place holder" << endl;
 
+            }else{
+
+            }
 
             
 
 
-            cin >> userInChar;
+            
 
         }else if(userInChar == 'Q'){
             //Q) View Character
@@ -546,16 +556,6 @@ int main() {
             cout << " Input: ";
 
             cin >> userInChar;
-
-            /*
-
-
-  • Physical Def 8  (Pierce 5 | Blunt 6 | Slash 8)
-  • Vigor 12        (Strength 7 | Stamina 17)
-
-
-            */
-
 
             
 
