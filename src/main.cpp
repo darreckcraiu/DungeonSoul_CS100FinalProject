@@ -1,5 +1,7 @@
 #include <iostream>
 #include "../header/dungeon.h"
+#include "../header/Inventory.hpp"
+#include "../header/CharacterStats.h"
 
 // bring std names (cout, endl) into the global namespace
 using namespace std;
