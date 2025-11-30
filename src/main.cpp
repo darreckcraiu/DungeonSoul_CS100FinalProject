@@ -501,8 +501,8 @@ int main() {
     
     bool dungeonWon = 0;
     
-    //Dungeon dungeon = Dungeon(1); // 1 floor for now
-    //dungeon.generateDungeon(3,3,player); // 3x3 for now
+    Dungeon dungeon = Dungeon(1); // 1 floor for now
+    dungeon.generateDungeon(3,3,player); // 3x3 for now
     Inventory playerInventory = (3,3);
     //implement a battle prompt screen / entry if a screen
     char userInChar;
@@ -534,8 +534,8 @@ int main() {
         }
         cout << endl;
         cout << "" << endl;
-        cout << " Status: HP " << "" << " | Vigor " << "" << " | PhysDef " << 8 << " | MagDef " << " | Agility"  << "" << endl;
-        cout << "         Immunity "<< ""<< " | Magic " << "" << " | Inventory: " << "" << endl;
+        //cout << " Status: HP " << "" << " | Vigor " << "" << " | PhysDef " << 8 << " | MagDef " << " | Agility"  << "" << endl;
+        //cout << "         Immunity "<< ""<< " | Magic " << "" << " | Inventory: " << "" << endl;
         cout << " ------------------------------------------------------" << endl;
         cout << " Movement:" << endl;
         cout << "  w) Up   s) Down   a) Left   d) Right" << endl;
@@ -543,7 +543,6 @@ int main() {
         cout << "  E) Open Inventory         Q) View Character         P) Pause/Save" << endl;
         cout << "------------------------------------------------------" << endl;
         cout << " Input: ";
-        cout << "------------------------------------------------------" << endl;
 
         cin >> userInChar;
         userInChar = toupper(userInChar);
@@ -593,6 +592,7 @@ int main() {
             cout << " Input: ";
 
             cin >> userInChar;
+            
 
             
 
@@ -600,7 +600,11 @@ int main() {
         }
         else if(userInChar == 'P'){
             //P) Pause/Save
-            cout << "Not Implemented yet Pause Screen place holder" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << "               Game Paused" << endl;
+            cout << "   Enter Any Key to get back to the fun" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << " Input: ";
             cin >> userInChar;
 
         }else{
