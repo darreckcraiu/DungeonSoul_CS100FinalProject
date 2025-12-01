@@ -43,27 +43,63 @@ void trapScreen(CharacterStats& playerSSIn){
 void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerStatIn){
     FloorTile* tile = dungeonIn.getCurrentFloor().getTileAt(rowIn, colIn);
     char currSymbol = tile->getSymbol();
+    char wait;
     if(currSymbol == 'T'){
         //cout << "Trap Tile" << endl;
         trapScreen(playerStatIn);
     }
     else if(currSymbol == 'X'){
         cout << "Enemy Tile" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cin >> wait;
     }
     else if(currSymbol == 'M'){
         cout << "TreasureTile" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cin >> wait;
     }
     else if(currSymbol == 'N'){
         cout << "NPCTile" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cin >> wait;
     }
     else if(currSymbol == 'B'){
         cout << "PortalTile" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cin >> wait;
     }
     else if(currSymbol == 'O'){
-        cout << "EmptyTile" << endl;
+        //emptyTile
+        cout << "------------------------------------------------------" << endl;
+        cout << "You Just found a whole lot of nothing." << endl;
+        cout << "Hint: get better at the game" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cin >> wait;
     }
     else{
-        cout << "EmptyTile" << endl;
+         cout << "------------------------------------------------------" << endl;
+        cout << "You Just found a whole lot of nothing." << endl;
+        cout << "Hint: get better at the game" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cin >> wait;
     }
     
 
