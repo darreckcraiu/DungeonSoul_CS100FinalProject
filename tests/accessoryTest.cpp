@@ -54,8 +54,8 @@ TEST(AccessoryUseTests, AccessoryModifiesMultipleStats) {
         player.getPlayerStats().getDexterity() == 12);
 }
 
-TEST(AccessoryPrintTests, ManualPrintCheckForConstruction) {
-    cout << "\n--- Manual Accessory Output Below ---\n";
+TEST(AccessoryPrintTests, PrintStat) {
+    cout << "\n--- Print stat below ---\n";
     cout << "------------------------------------\n";
     
     Accessory acc({{"maxHealth", 20}}, "Health Stone", "Increases max health by 20.", 1);
@@ -64,8 +64,8 @@ TEST(AccessoryPrintTests, ManualPrintCheckForConstruction) {
     cout << "------------------------------------\n";
 }
 
-TEST(AccessoryPrintTests, ManualPrintCheckForUse) {
-    cout << "\n--- Manual Accessory Use Output Below ---\n";
+TEST(AccessoryPrintTests, PrintFromUseFunction) {
+    cout << "\n--- Print from accessory 'use' function below ---\n";
     cout << "------------------------------------\n";
     
     Accessory acc({{"maxHealth", 20}}, "Health Stone", "Increases max health by 20.", 1);
