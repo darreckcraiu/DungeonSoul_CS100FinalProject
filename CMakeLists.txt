@@ -29,6 +29,9 @@ add_executable(testing
     tests/armorTest.cpp
     tests/inventoryTests.cpp
     tests/potionTests.cpp
+    tests/actorTest.cpp
+    tests/characterTest.cpp
+    tests/enemyTest.cpp
 )
 
 target_link_libraries(testing
