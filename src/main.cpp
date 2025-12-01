@@ -2,20 +2,79 @@
 #include "../header/dungeon.h"
 #include "../header/Inventory.hpp"
 #include "../header/CharacterStats.h"
-
+#include <ctime>
+#include <cstdlib>
 // bring std names (cout, endl) into the global namespace
 using namespace std;
 
 
+void trapScreen(CharacterStats& playerSSIn){
+    int rC = (rand() % 100) + 1; // 1 - 100
+    rC += playerSSIn.getAgility();
 
+    if(rC <= 50){
+        cout << "------------------------------------------------------" << endl; 
+        cout << "Trap Tile: Bad Output" << endl;
+        cout << "------------------------------------------------------" << endl;
+       
+    }
+    else if(rC <= 75){
+        cout << "------------------------------------------------------" << endl;
+        cout << "Trap Tile: okay Output" << endl;
+        cout << "------------------------------------------------------" << endl;
+    }
+    else if(rC <= 100){
+        cout << "------------------------------------------------------" << endl;
+        cout << "Trap Tile: Good output" << endl;
+        cout << "------------------------------------------------------" << endl;
+    }else{
+        cout << "------------------------------------------------------" << endl;
+        cout << "Trap Tile: AMAZING output" << endl;
+        cout << "------------------------------------------------------" << endl;
+    }
+    cout << " 0) Continue" << endl;
+    cout << "------------------------------------------------------" << endl;
+    cout << " Input: ";
+    char wait;
+    cin >> wait;
 
+}
 
+void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerStatIn){
+    FloorTile* tile = dungeonIn.getCurrentFloor().getTileAt(rowIn, colIn);
+    char currSymbol = tile->getSymbol();
+    if(currSymbol == 'T'){
+        //cout << "Trap Tile" << endl;
+        trapScreen(playerStatIn);
+    }
+    else if(currSymbol == 'X'){
+        cout << "Enemy Tile" << endl;
+    }
+    else if(currSymbol == 'M'){
+        cout << "TreasureTile" << endl;
+    }
+    else if(currSymbol == 'N'){
+        cout << "NPCTile" << endl;
+    }
+    else if(currSymbol == 'B'){
+        cout << "PortalTile" << endl;
+    }
+    else if(currSymbol == 'O'){
+        cout << "EmptyTile" << endl;
+    }
+    else{
+        cout << "EmptyTile" << endl;
+    }
+    
+
+}
 
 
 
 int main() {
 
 //Welcome Screen Text
+    srand(time(0));
     int begin = 1;
     int classSchoolDone = 1;
     int userInput;
@@ -506,6 +565,7 @@ int main() {
     Inventory playerInventory = (3,3);
     //implement a battle prompt screen / entry if a screen
     char userInChar;
+    
     do{
         //dungeon.printFloor(player);
         cout << "------------------------------------------------------" << endl;
@@ -611,6 +671,9 @@ int main() {
             if(dungeon.getCurrentFloor().isValidTile(player.getX(),player.getY() - 1)){
                 if(dungeon.getCurrentFloor().getTileAt(player.getX(),player.getY() - 1)->isWalkable()){
                     player.setPosition(player.getX(),player.getY() - 1);
+
+
+                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct);
                 }else{
                     cout << "Can't go there" << endl;
                 }
@@ -621,6 +684,8 @@ int main() {
             if(dungeon.getCurrentFloor().isValidTile(player.getX() - 1,player.getY())){
                 if(dungeon.getCurrentFloor().getTileAt(player.getX() - 1,player.getY())->isWalkable()){
                     player.setPosition(player.getX() - 1,player.getY());
+
+                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct);
                 }else{
                     cout << "Can't go there" << endl;
                 }
@@ -631,6 +696,9 @@ int main() {
             if(dungeon.getCurrentFloor().isValidTile(player.getX(),player.getY() + 1)){
                 if(dungeon.getCurrentFloor().getTileAt(player.getX(),player.getY() + 1)->isWalkable()){
                     player.setPosition(player.getX(),player.getY() + 1);
+
+
+                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct);
                 }else{
                     cout << "Can't go there" << endl;
                 }
@@ -641,6 +709,9 @@ int main() {
             if(dungeon.getCurrentFloor().isValidTile(player.getX() + 1,player.getY())){
                 if(dungeon.getCurrentFloor().getTileAt(player.getX() + 1,player.getY())->isWalkable()){
                     player.setPosition(player.getX() + 1,player.getY());
+
+
+                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct);
                 }else{
                     cout << "Can't go there" << endl;
                 }
