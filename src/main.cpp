@@ -103,6 +103,7 @@ void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerS
     else if(currSymbol == 'X'){
         //cout << "Enemy Tile" << endl;
         battleEncScr(playerStatIn);
+        //nOW IMPLEMENT A battle scene here 
 
         
     }
@@ -113,6 +114,7 @@ void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerS
         cout << "------------------------------------------------------" << endl;
         cout << " Input: ";
         cin >> wait;
+        // Now implement a trasure tile here
     }
     else if(currSymbol == 'N'){
         cout << "NPCTile" << endl;
@@ -120,6 +122,7 @@ void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerS
         cout << " 0) Continue" << endl;
         cout << "------------------------------------------------------" << endl;
         cout << " Input: ";
+        //need an npc to be implemented first
         cin >> wait;
     }
     else if(currSymbol == 'B'){
