@@ -110,6 +110,21 @@ ADD_EXECUTABLE(combatTester
     src/Potion.cpp
 )
 
+ADD_EXECUTABLE(enemyDropTester
+    tests/enemyDropsTest.cpp
+    src/Enemy.cpp
+    src/player.cpp
+    src/Character.cpp
+    src/Inventory.cpp
+    src/Item.cpp
+    src/Actor.cpp
+    src/CharacterStats.cpp
+    src/Weapon.cpp
+    src/AIController.cpp
+    src/CombatSystem.cpp
+    src/Potion.cpp
+)
+
 TARGET_LINK_LIBRARIES(tileTester gtest gtest_main)
 
 TARGET_LINK_LIBRARIES(gtesting gtest)
