@@ -3,13 +3,21 @@
 
 using namespace std;
 
-Enemy::Enemy(): family(""), EXPDrop(0), enemyType(""), isMiniBoss(false), isBoss(false) {}
+Enemy::Enemy(): family(""), EXPDrop(0), enemyType(""), isMiniBoss(false), isBoss(false) {
+    materialDrop = nullptr;
+}
 Enemy::Enemy(string family, int EXPDrop, string enemyType, bool isMiniBoss, bool isBoss):
-family(family), EXPDrop(EXPDrop), enemyType(enemyType), isMiniBoss(isMiniBoss), isBoss(isBoss) {}
+family(family), EXPDrop(EXPDrop), enemyType(enemyType), isMiniBoss(isMiniBoss), isBoss(isBoss) {
+    materialDrop = nullptr;
+}
 Enemy::Enemy(string family, int EXPDrop, string enemyType, bool isMiniBoss, bool isBoss, int level, vector<int> growthRate, CharacterStats stats):
-family(family), EXPDrop(EXPDrop), enemyType(enemyType), isMiniBoss(isMiniBoss), isBoss(isBoss), Character(level, growthRate, stats) {}
+family(family), EXPDrop(EXPDrop), enemyType(enemyType), isMiniBoss(isMiniBoss), isBoss(isBoss), Character(level, growthRate, stats) {
+    materialDrop = nullptr;
+}
 Enemy::Enemy(string family, int EXPDrop, string enemyType, bool isMiniBoss, bool isBoss, int level, vector<int> growthRate, CharacterStats stats, int x, int y):
-family(family), EXPDrop(EXPDrop), enemyType(enemyType), isMiniBoss(isMiniBoss), isBoss(isBoss), Character(level, growthRate, stats, x, y) {}
+family(family), EXPDrop(EXPDrop), enemyType(enemyType), isMiniBoss(isMiniBoss), isBoss(isBoss), Character(level, growthRate, stats, x, y) {
+    materialDrop = nullptr;
+}
 
 void Enemy::setEnemyState(bool miniBoss, bool boss) {
     if (miniBoss && boss) {  // can't be a mini boss and a boss at the same time
@@ -45,16 +53,36 @@ string Enemy::getFamily() const {
 }
 
 vector<Item*> Enemy::getDeathLootItemList() {
-    return this->deathLootItemList;
+    return deathLootItemList;
+}
+void Enemy::addToDeathLootItemList(Item* addedItem) {
+    deathLootItemList.push_back(addedItem);
 }
 
 void Enemy::setMaterialDrop(Item* item) {
-    this->materialDrop = item;
+    bool inItemList = false;
+    for(int i = 0; i < deathLootItemList.size(); i++) {
+        if(deathLootItemList.at(i) == item) {
+            inItemList = true;
+        }
+    }
+    if(!inItemList) {
+        addToDeathLootItemList(item);
+    }
+    materialDrop = item;
+}
+void Enemy::randomizeMaterialDrop() {
+    if(deathLootItemList.size() == 0) {
+        throw runtime_error("Taking from empty loot table");
+    }
+    srand(time(nullptr));
+    int randomIndex = rand() % deathLootItemList.size();
+    materialDrop = deathLootItemList.at(randomIndex);
 }
 
 Item* Enemy::getMaterialDrop() {
-    return this->materialDrop;
+    return materialDrop;
 }
 CharacterStats& Enemy::getEnemyStats() {
-    return this->stats;
+    return stats;
 }
