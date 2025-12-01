@@ -54,13 +54,15 @@ protected:
     }
 };
 
-TEST(FloorTileFunctionsTests, SetTileType) {
+using FloorTileFunctionsTests = FloorTileTestingUsingCharacterStats;
+
+TEST_F(FloorTileFunctionsTests, SetTileType) {
     FloorTile tile;
     tile.setTileType("enemy");
     EXPECT_EQ(tile.getTileType(), "enemy");
 }
 
-TEST_F(FloorTileTestingUsingCharacterStats, SetTileEnemiesVectorCount) {
+TEST_F(FloorTileFunctionsTests, SetTileEnemiesVectorCount) {
     FloorTile tile;
     tile.setTileType("enemy");
     tile.setTileEnemies(enemies);
@@ -68,7 +70,7 @@ TEST_F(FloorTileTestingUsingCharacterStats, SetTileEnemiesVectorCount) {
     EXPECT_EQ(tile.getTileEnemies().size(), 2);
 }
 
-TEST_F(FloorTileTestingUsingCharacterStats, PrintEnemiesOnTile) {  
+TEST_F(FloorTileFunctionsTests, PrintEnemiesOnTile) {  
     cout << "\n--- Print info of enemies on the tile below ---\n";
     cout << "------------------------------------\n";
     

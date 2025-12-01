@@ -3,7 +3,7 @@
 #include "../header/CharacterStats.h"
 using namespace std;
 
-class EnemyTestingWithStats : public ::testing::Test {
+class EnemyTestingUsingCharacterStats : public ::testing::Test {
 protected:
 
     CharacterStats stats;   // <--- Shared for all tests in this suite
@@ -41,6 +41,8 @@ protected:
     }
 };
 
+using EnemyGetTests = EnemyTestingUsingCharacterStats;
+
 TEST(EnemyConstructorTests, DefaultConstructorEnemyPosition) {
     Enemy a;
     
@@ -59,28 +61,28 @@ TEST(EnemyConstructorTests, DefaultConstructorCharacterLevel1) {
     EXPECT_EQ(a.getLevel(), 1);
 }
 
-TEST_F(EnemyTestingWithStats, GetFamily) {
+TEST_F(EnemyGetTests, GetFamily) {
     vector<int> growth(29,1);
     Enemy goblin("humanoid", 10, "goblin", false, false, 1, growth, stats);
 
     EXPECT_EQ(goblin.getFamily(), "humanoid");
 }
 
-TEST_F(EnemyTestingWithStats, GetEnemyType) {
+TEST_F(EnemyGetTests, GetEnemyType) {
     vector<int> growth(29,1);
     Enemy goblin("humanoid", 10, "goblin", false, false, 1, growth, stats);
 
     EXPECT_EQ(goblin.getEnemyType(), "goblin");
 }
 
-TEST_F(EnemyTestingWithStats, getEXPDrop) {
+TEST_F(EnemyGetTests, GetEXPDrop) {
     vector<int> growth(29,1);
     Enemy goblin("humanoid", 10, "goblin", false, false, 1, growth, stats);
 
     EXPECT_EQ(goblin.getEXPDrop(), 10);
 }
 \
-TEST_F(EnemyTestingWithStats, GetIsBossFalse) {
+TEST_F(EnemyGetTests, GetIsBossFalse) {
     vector<int> growth(29,1);
     Enemy goblin("humanoid", 10, "goblin", false, false, 1, growth, stats);
 

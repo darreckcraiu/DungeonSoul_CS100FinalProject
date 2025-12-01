@@ -3,7 +3,7 @@
 #include "../header/CharacterStats.h"
 using namespace std;
 
-class CharacterLevelingTests : public ::testing::Test {
+class CharacterTestsUsingCharacterStats : public ::testing::Test {
 protected:
 
     CharacterStats stats;   // <--- Shared for all tests in this suite
@@ -40,6 +40,8 @@ protected:
         stats.speed = 28;
     }
 };
+
+using CharacterLevelingTests = CharacterTestsUsingCharacterStats;
 
 TEST(CharacterConstructorTests, DefaultConstructorCharacterPosition) {
     Character a;
