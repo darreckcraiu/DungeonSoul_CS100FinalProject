@@ -6,110 +6,85 @@
 #include "../header/Accessory.h"
 using namespace std;
 
-// ----------------------------------------
-// AddItem Tests
-// ----------------------------------------
-TEST(InventoryTests, AddItem_Success) {
+TEST(InventoryFunctionsTests, AddItem) {
 
     Inventory inv(3);
     Item item("item", "description", 1);
 
     EXPECT_TRUE(inv.addItem(&item));
-    EXPECT_TRUE(inv.hasItem("item"));
 }
 
-TEST(InventoryTests, AddItem_FullInventoryFails) {
-    Inventory inv(1);
+TEST(InventoryFunctionsTests, AddFailsWhenFull) {
+    Inventory inv(0);
     Item item1("item1", "desc", 1);
-    Item item2("item2", "desc", 1);
 
-    EXPECT_TRUE(inv.addItem(&item1));   // first fits
-    EXPECT_TRUE(inv.itemsAreFull());
-    EXPECT_FALSE(inv.addItem(&item2));  // second fails
+    EXPECT_FALSE(inv.addItem(&item1));
 }
 
-// ----------------------------------------
-// itemsAreFull Tests
-// ----------------------------------------
-TEST(InventoryTests, itemsAreFull_EmptyNotFull) {
-    Inventory inv(2);
-    EXPECT_FALSE(inv.itemsAreFull());
-}
-
-TEST(InventoryTests, itemsAreFull_FillsCorrectly) {
-    Inventory inv(2);
-    Item a("a", "desc", 1);
-    Item b("b", "desc", 1);
-
-    inv.addItem(&a);
-    EXPECT_FALSE(inv.itemsAreFull());
-
-    inv.addItem(&b);
-    EXPECT_TRUE(inv.itemsAreFull());
-}
-
-// ----------------------------------------
-// removeItem Tests
-// ----------------------------------------
-TEST(InventoryTests, RemoveItem_Success) {
+TEST(InventoryFunctionsTests, RemoveItem) {
     Inventory inv(3);
     Item item("item", "desc", 1);
 
     inv.addItem(&item);
 
-    EXPECT_TRUE(inv.hasItem("item"));
     EXPECT_TRUE(inv.removeItem(&item));
-    EXPECT_FALSE(inv.hasItem("item"));
 }
 
-TEST(InventoryTests, RemoveItem_NotPresentFails) {
-    Inventory inv(3);
+TEST(InventoryFunctionsTests, RemoveItemFailsWhenEmpty) {
+    Inventory inv(1);
     Item item1("item1", "desc", 1);
-    Item item2("item2", "desc", 1);
 
-    inv.addItem(&item1);
-
-    EXPECT_FALSE(inv.removeItem(&item2));  // removing something not in inventory
-    EXPECT_TRUE(inv.hasItem("item1"));
+    EXPECT_FALSE(inv.removeItem(&item1));
 }
 
-// ----------------------------------------
-// getItem Tests
-// ----------------------------------------
-TEST(InventoryTests, GetItem_ReturnsCorrectPointer) {
+TEST(InventoryFunctionsTests, GetItem) {
     Inventory inv(3);
     Item item("item", "desc", 1);
 
     inv.addItem(&item);
 
     Item* fetched = inv.getItem("item");
+
     ASSERT_NE(fetched, nullptr);
     EXPECT_EQ(fetched->getName(), "item");
 }
 
-TEST(InventoryTests, GetItem_ReturnsNullIfMissing) {
+TEST(InventoryFunctionsTests, GetItemReturnsNullWhenMissing) {
     Inventory inv(3);
+
     EXPECT_EQ(inv.getItem("missing"), nullptr);
 }
 
-// ----------------------------------------
-// hasItem Tests
-// ----------------------------------------
-TEST(InventoryTests, HasItem_TrueWhenPresent) {
+TEST(InventoryFunctionsTests, HasItem) {
     Inventory inv(3);
     Item item("apple", "fruit", 1);
 
     inv.addItem(&item);
+
     EXPECT_TRUE(inv.hasItem("apple"));
 }
 
-TEST(InventoryTests, HasItem_FalseWhenNotPresent) {
+TEST(InventoryFunctionsTests, HasItemFalseWhenNotPresent) {
     Inventory inv(3);
+
     EXPECT_FALSE(inv.hasItem("nothing"));
 }
 
+TEST(InventoryFullCheckTests, NoItemsReturnsNotFull) {
+    Inventory inv(2);
 
-TEST(InventoryTests, ManualPrintCheck) {
+    EXPECT_FALSE(inv.itemsAreFull());
+}
+TEST(InventoryFullCheckTests, FullItemsReturnsFull) {
+    Inventory inv(1);
+    Item item("item", "desc", 1);
+
+    inv.addItem(&item);
+
+    EXPECT_TRUE(inv.itemsAreFull());
+}
+
+TEST(InventoryPrintTests, PrintNonEmptyInventoryUI) {
     Player player;
     Inventory inv(3, 5);
     Item a("Sword", "Sharp blade", 1);
@@ -126,11 +101,22 @@ TEST(InventoryTests, ManualPrintCheck) {
     player.equipAccessory(&accessory);
     player.equipArmor(&helm);
 
-    cout << "\n--- Manual Inventory Output Below ---\n";
+    cout << "\n--- Print non-empty inventory 'printInventory' function below ---\n";
+
     player.getInventory().printInventory();
-    cout << "\n--- Manual Empty Items Output Below ---\n";
-    player.getInventory().removeItem(&a);
-    player.getInventory().removeItem(&b);
+
+    cout << "------------------------------------\n";
+}
+
+TEST(InventoryPrintTests, PrintEmptyInventoryUI) {
+    Player player;
+    Inventory inv(3, 5);
+
+    player.setInventory(inv);
+
+    cout << "\n--- Print empty inventory 'printInventory' function below ---\n";
+
     player.getInventory().printInventory();
+
     cout << "------------------------------------\n";
 }

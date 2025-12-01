@@ -52,17 +52,15 @@ TEST(PotionUseTests, PotionCountDecreasesAfterUse) {
     EXPECT_EQ(potion.getCount(), 0);
 }
 
-TEST(PotionPrintTests, ManualPrintCheck) {
-    cout << "\n--- Manual Potion Use Output Below ---\n";
+TEST(PotionPrintTests, PrintFromUseFunction) {
+    cout << "\n--- Print from player 'useItem' function below ---\n";
     cout << "------------------------------------\n";
     
     Player player;
     player.getInventory().setItemsSize(1);
     
-    Potion potion(100, 3);
+    Potion potion(24, 1);
     player.getInventory().addItem(&potion);
-    player.useItem(&potion);
-    player.useItem(&potion);
     player.useItem(&potion);
 
     cout << "------------------------------------\n";
