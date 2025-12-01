@@ -1,5 +1,7 @@
 #include <iostream>
 #include "../header/dungeon.h"
+#include "../header/Inventory.hpp"
+#include "../header/CharacterStats.h"
 
 // bring std names (cout, endl) into the global namespace
 using namespace std;
@@ -272,69 +274,361 @@ int main() {
     cout << endl;
     
     //Here we are going to do a bunch of if else's to set the stats of the user
+    
+    //Player Base stats without school input and class input
+        player.setLevel(1);
+        player.setEXP(0);
+        player.setEXPToNextLevel(100); // adjust later if needed
+        CharacterStats& playerStatStruct = player.getPlayerStats();
+        playerStatStruct.setMaxHealth(5);
+        playerStatStruct.setCurrHealth(5);
+
+        playerStatStruct.setStrength(4);
+        playerStatStruct.setStamina(5);
+
+        playerStatStruct.setPierceResistance(3);
+        playerStatStruct.setBluntResistance(3);
+        playerStatStruct.setSlashResistance(3);
+
+        playerStatStruct.setFireResistance(3);
+        playerStatStruct.setEarthResistance(5);
+        playerStatStruct.setWaterResistance(3);
+        playerStatStruct.setWindResistance(3);
+        playerStatStruct.setLightningResistance(2);
+
+        playerStatStruct.setFireAffinity(0);
+        playerStatStruct.setEarthAffinity(0);
+        playerStatStruct.setWaterAffinity(0);
+        playerStatStruct.setWindAffinity(0);
+        playerStatStruct.setLightningAffinity(0);
+
+        playerStatStruct.setPoisonResistance(3);
+        playerStatStruct.setSleepResistance(3);
+        playerStatStruct.setParalysisResistance(3);
+        playerStatStruct.setStatResistance(3);
+
+        playerStatStruct.setMagicalPower(3);
+        playerStatStruct.setMagicalDef(3);
+        playerStatStruct.setImmunity(3);
+        playerStatStruct.setAgility(3);
+        playerStatStruct.setDexterity(3);
+        playerStatStruct.setSpeed(3);
+
     if(player.getClass() == "Swordsman"){
         if(player.getClassSchool() == "Strength"){
+            // +15: 2 HP, 5 STR, 2 STA, 2 pierce, 2 blunt, 2 slash
+            playerStatStruct.setMaxHealth(playerStatStruct.getMaxHealth() + 2);
+            playerStatStruct.setCurrHealth(playerStatStruct.getMaxHealth());
+
+            playerStatStruct.setStrength(playerStatStruct.getStrength() + 5);
+            playerStatStruct.setStamina(playerStatStruct.getStamina() + 2);
+
+            playerStatStruct.setPierceResistance(playerStatStruct.getPierceResistance() + 2);
+            playerStatStruct.setBluntResistance(playerStatStruct.getBluntResistance() + 2);
+            playerStatStruct.setSlashResistance(playerStatStruct.getSlashResistance() + 2);
+
 
         }
         else if(player.getClassSchool() == "Agility"){
+            // +15: 1 HP, 1 STR, 3 STA, 3 SPD, 3 DEX, 2 slash, 2 wind
+            playerStatStruct.setMaxHealth(playerStatStruct.getMaxHealth() + 1);
+            playerStatStruct.setCurrHealth(playerStatStruct.getMaxHealth());
 
+            playerStatStruct.setStrength(playerStatStruct.getStrength() + 1);
+            playerStatStruct.setStamina(playerStatStruct.getStamina() + 3);
+
+            playerStatStruct.setSpeed(playerStatStruct.getSpeed() + 3);
+            playerStatStruct.setDexterity(playerStatStruct.getDexterity() + 3);
+
+            playerStatStruct.setSlashResistance(playerStatStruct.getSlashResistance() + 2);
+            playerStatStruct.setWindResistance(playerStatStruct.getWindResistance() + 2);   
         }
         else if(player.getClassSchool() == "Balance"){
+            // +15: 1 HP, 2 STR, 2 STA, +1 to each phys resist (3), +2 DEX, +2 SPD, +2 earth, +1 water
+            playerStatStruct.setMaxHealth(playerStatStruct.getMaxHealth() + 1);
+            playerStatStruct.setCurrHealth(playerStatStruct.getMaxHealth());
 
+            playerStatStruct.setStrength(playerStatStruct.getStrength() + 2);
+            playerStatStruct.setStamina(playerStatStruct.getStamina() + 2);
+
+            playerStatStruct.setPierceResistance(playerStatStruct.getPierceResistance() + 1);
+            playerStatStruct.setBluntResistance(playerStatStruct.getBluntResistance() + 1);
+            playerStatStruct.setSlashResistance(playerStatStruct.getSlashResistance() + 1);
+
+            playerStatStruct.setSpeed(playerStatStruct.getSpeed() + 2);
+            playerStatStruct.setDexterity(playerStatStruct.getDexterity() + 2);
+
+            playerStatStruct.setEarthResistance(playerStatStruct.getEarthResistance() + 2);
+            playerStatStruct.setWaterResistance(playerStatStruct.getWaterResistance() + 1);   
         }
     }else if(player.getClass() == "Mage"){
         if(player.getClassSchool() == "redAndPurple"){
+            // +15: 4 FireAff, 4 LightningAff, 2 FireRes, 2 LightningRes, 2 SPD, 1 DEX
+            playerStatStruct.setFireAffinity(playerStatStruct.getFireAffinity() + 4);
+            playerStatStruct.setLightningAffinity(playerStatStruct.getLightningAffinity() + 4);
 
+            playerStatStruct.setFireResistance(playerStatStruct.getFireResistance() + 2);
+            playerStatStruct.setLightningResistance(playerStatStruct.getLightningResistance() + 2);   
+
+            playerStatStruct.setSpeed(playerStatStruct.getSpeed() + 2);
+            playerStatStruct.setDexterity(playerStatStruct.getDexterity() + 1);
         }
         else if(player.getClassSchool() == "blueAndBrown"){
+            // +15: 4 EarthAff, 4 WaterAff, 2 EarthRes, 2 WaterRes, 2 STA, 1 HP
+
+            playerStatStruct.setEarthAffinity(playerStatStruct.getEarthAffinity() + 4);
+            playerStatStruct.setWaterAffinity(playerStatStruct.getWaterAffinity() + 4);
+
+            playerStatStruct.setEarthResistance(playerStatStruct.getEarthResistance() + 2);
+            playerStatStruct.setWaterResistance(playerStatStruct.getWaterResistance() + 2);   
+
+            playerStatStruct.setMaxHealth(playerStatStruct.getMaxHealth() + 1);
+            playerStatStruct.setCurrHealth(playerStatStruct.getMaxHealth());
+
+            
+            playerStatStruct.setStamina(playerStatStruct.getStamina() + 2);
 
         }
         else if(player.getClassSchool() == "change"){
+            // +15: 4 WindAff, 3 WindRes, 2 PoisonRes  2 DEX, 2 SPD, 2 STA, 
 
+            playerStatStruct.setWindAffinity(playerStatStruct.getWindAffinity() + 4);
+
+            playerStatStruct.setWindResistance(playerStatStruct.getWindResistance() + 3);
+            playerStatStruct.setPoisonResistance(playerStatStruct.getPoisonResistance() + 2);   
+
+            playerStatStruct.setDexterity(playerStatStruct.getDexterity() + 2);
+            playerStatStruct.setSpeed(playerStatStruct.getSpeed() + 2);    
+            playerStatStruct.setStamina(playerStatStruct.getStamina() + 2);
         }
         
 
 
     }else if(player.getClass() == "Assassin"){
         if(player.getClassSchool() == "Unseen"){
+            // +15: 1 STR, 3 STA, 4 SPD, 4 DEX, 3 PierceRe
+            
+            
+
+             playerStatStruct.setStrength(playerStatStruct.getStrength() + 1);
+             playerStatStruct.setStamina(playerStatStruct.getStamina() + 3);
+             playerStatStruct.setSpeed(playerStatStruct.getSpeed() + 4);  
+             playerStatStruct.setDexterity(playerStatStruct.getDexterity() + 4);
+             playerStatStruct.setPierceResistance(playerStatStruct.getPierceResistance() + 3);
+
+
+
 
         }
         else if(player.getClassSchool() == "Unwanted"){
+            // +15: 2 STA, 3 PoisonRes, 3 SleepRes, 3 ParalysisRes, 2 StatRes, 2 DEX
 
-        }
+            playerStatStruct.setStamina(playerStatStruct.getStamina() + 2);
+            playerStatStruct.setPoisonResistance(playerStatStruct.getPoisonResistance() + 3);
+            playerStatStruct.setSleepResistance(playerStatStruct.getSleepResistance() + 3);
+            playerStatStruct.setParalysisResistance(playerStatStruct.getParalysisResistance() + 3);
+            playerStatStruct.setStatResistance(playerStatStruct.getStatResistance() + 2);
+            playerStatStruct.setDexterity(playerStatStruct.getDexterity() + 2);
+
+        }   
         else if(player.getClassSchool() == "Hatred"){
+            // +15: 3 STR, 2 STA, 4 DEX, 3 SPD, 3 SlashRes
+            playerStatStruct.setStrength(playerStatStruct.getStrength() + 3);
+            playerStatStruct.setStamina(playerStatStruct.getStamina() + 2);
+            playerStatStruct.setDexterity(playerStatStruct.getDexterity() + 4);
+            playerStatStruct.setSpeed(playerStatStruct.getSpeed() + 3);  
+            playerStatStruct.setSlashResistance(playerStatStruct.getSlashResistance() + 3);
+           
+
 
         }
+
+
+
+
     }else if(player.getClass() == "Tank"){
         if(player.getClassSchool() == "Wall"){
+            // +15: 4 HP, 3 STA, 2 STR, 2 pierce, 2 blunt, 2 slash
+            playerStatStruct.setMaxHealth(playerStatStruct.getMaxHealth() + 4);
+            playerStatStruct.setCurrHealth(playerStatStruct.getMaxHealth());
 
+            playerStatStruct.setStrength(playerStatStruct.getStrength() + 2);
+            playerStatStruct.setStamina(playerStatStruct.getStamina() + 3);
+
+            playerStatStruct.setPierceResistance(playerStatStruct.getPierceResistance() + 2);
+            playerStatStruct.setBluntResistance(playerStatStruct.getBluntResistance() + 2);
+            playerStatStruct.setSlashResistance(playerStatStruct.getSlashResistance() + 2);
         }
         else if(player.getClassSchool() == "Mysteries"){
+            // +15: 2 HP, 2 STA, 3 FireRes, 3 EarthRes, 3 WaterRes, 2 LightningRes
+            playerStatStruct.setMaxHealth(playerStatStruct.getMaxHealth() + 2);
+            playerStatStruct.setCurrHealth(playerStatStruct.getMaxHealth());
 
+            playerStatStruct.setEarthResistance(playerStatStruct.getEarthResistance() + 3);
+            playerStatStruct.setWaterResistance(playerStatStruct.getWaterResistance() + 3);   
+            playerStatStruct.setFireResistance(playerStatStruct.getFireResistance() + 3);
+            playerStatStruct.setLightningResistance(playerStatStruct.getLightningResistance() + 2);  
+
+            playerStatStruct.setStamina(playerStatStruct.getStamina() + 2);
         }
         else if(player.getClassSchool() == "Protector"){
+            // +15: 3 HP, 2 STR, 2 STA, 2 pierce, 2 slash, 2 earth, 2 water
+            playerStatStruct.setMaxHealth(playerStatStruct.getMaxHealth() + 3);
+            playerStatStruct.setCurrHealth(playerStatStruct.getMaxHealth());
 
+            playerStatStruct.setStrength(playerStatStruct.getStrength() + 2);
+            playerStatStruct.setStamina(playerStatStruct.getStamina() + 2);
+
+            playerStatStruct.setPierceResistance(playerStatStruct.getPierceResistance() + 2);
+            playerStatStruct.setSlashResistance(playerStatStruct.getSlashResistance() + 2);
+
+            playerStatStruct.setWaterResistance(playerStatStruct.getWaterResistance() + 2);   
         }
     }
-
-
+    //Make sure those combined stats are proper
+        playerStatStruct.setVigor(playerStatStruct.getStrength() + playerStatStruct.getStamina());
+        playerStatStruct.setPhysicalDef(playerStatStruct.getPierceResistance() + playerStatStruct.getBluntResistance() + playerStatStruct.getSlashResistance());
+        int tempSum = playerStatStruct.getFireResistance() + playerStatStruct.getEarthResistance() + playerStatStruct.getWaterResistance() + playerStatStruct.getWindResistance() + playerStatStruct.getLightningResistance();
+        playerStatStruct.setMagicalDef(tempSum / 5);
+        tempSum = playerStatStruct.getPoisonResistance() + playerStatStruct.getSleepResistance() + playerStatStruct.getParalysisResistance() + playerStatStruct.getStatResistance();
+        playerStatStruct.setImmunity(tempSum / 4);
+        playerStatStruct.setAgility((playerStatStruct.getDexterity() + playerStatStruct.getSpeed() ) / 2);
+        tempSum = playerStatStruct.getFireAffinity() + playerStatStruct.getEarthAffinity() + playerStatStruct.getWaterAffinity() + playerStatStruct.getWindAffinity() + playerStatStruct.getLightningAffinity();
+        playerStatStruct.setMagicalPower(tempSum / 2);
+    
 
     //Next screen View the Dungeon screen (in which the user can select where they want to go then do a do while loop to make sure we check to see if we had beaten the dungeon)
     
     bool dungeonWon = 0;
+    
     Dungeon dungeon = Dungeon(1); // 1 floor for now
     dungeon.generateDungeon(3,3,player); // 3x3 for now
-    
+    Inventory playerInventory = (3,3);
     //implement a battle prompt screen / entry if a screen
+    char userInChar;
     do{
-        dungeon.printFloor(player);
-        cin >> userInput;
+        //dungeon.printFloor(player);
+        cout << "------------------------------------------------------" << endl;
+        cout << "Floor " << dungeon.getCurrentFloorIndex() << ": " << endl;
+        cout << "" << endl;
+        cout << " Mini-Map (9x13) — @=You, X=Battle, M=Mini-boss, B=Boss" << endl;
+        cout << " O=Empty, N=NPC, T=Trap, #=Wall" << endl;
+        cout << "" << endl;
+        for(int i = 0; i < dungeon.getCurrentFloor().getHeight(); i++){
+            if(i == 0){
+                cout << "│   x→   0 ";
+                for(int k = 1; k < dungeon.getCurrentFloor().getWidth(); k++){
+                    cout << k << " ";
+                }
+                cout << endl << "│ y=0    ";
+            }else{
+                cout << endl << "│ y=" << i << "    ";
+            }
+            for(int j = 0; j < dungeon.getCurrentFloor().getWidth(); j++){
+                if(player.getX() == i && player.getY() == j){
+                    cout << "@ ";
+                }else{
+                    cout << dungeon.getCurrentFloor().getTileAt(i,j)->getSymbol() << " ";
+                }
+            }
+        }
+        cout << endl;
+        cout << "" << endl;
+        //cout << " Status: HP " << "" << " | Vigor " << "" << " | PhysDef " << 8 << " | MagDef " << " | Agility"  << "" << endl;
+        //cout << "         Immunity "<< ""<< " | Magic " << "" << " | Inventory: " << "" << endl;
+        cout << " ------------------------------------------------------" << endl;
+        cout << " Movement:" << endl;
+        cout << "  w) Up   s) Down   a) Left   d) Right" << endl;
+        cout << "" << endl;
+        cout << "  E) Open Inventory         Q) View Character         P) Pause/Save" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
 
-    }while(dungeonWon = 0);
+        cin >> userInChar;
+        userInChar = toupper(userInChar);
+        if(userInChar == 'E'){
+            //E) Open Inventory
+            playerInventory.printInventory();
+            cin >> userInChar;
+            if(userInChar == 'a'){
+                //implement Use Item Screen
+                cout << "Not Implemented yet Use Item Screen place holder" << endl;
+            }else if(userInChar == 'b'){
+                 //implement Use Equip/Unequip Armor Screen
+                 cout << "Not Implemented yet Use Equip/Unequip Armor Screen place holder" << endl;
+
+            }else{
+
+            }
+
+            
+
+
+            
+
+        }else if(userInChar == 'Q'){
+            //Q) View Character
+            
+            cout << "------------------------------------------------------" << endl;
+            cout << " Character Sheet (Detailed)" << endl;
+            cout << " Class/School: " << player.getClass() << "/" << player.getClassSchool() << " Level: " << player.getLevel() << endl;
+            cout << " Main Stats:" << endl;
+            cout << " - Health: " << playerStatStruct.getCurrHealth() << "/" << playerStatStruct.getMaxHealth() << endl;
+            cout << " - Physical Def: " << playerStatStruct.getPhysicalDef() << " (Pierce " << playerStatStruct.getPierceResistance() << " | Blunt " << playerStatStruct.getBluntResistance()  << " | Slash " << playerStatStruct.getSlashResistance() << ")" << endl;
+            cout << " - Vigor: " << playerStatStruct.getVigor() << " (Strength " << playerStatStruct.getStrength() << " | Stamina " << playerStatStruct.getStamina() << ")" << endl;
+            cout << " - Magical Def: " << playerStatStruct.getMagicalDef() << " (Fire " << playerStatStruct.getFireResistance() << " | Water " << playerStatStruct.getWaterResistance() << " | Earth " << playerStatStruct.getEarthResistance() << " | Wind " << playerStatStruct.getWindResistance() << " | Lightning " << playerStatStruct.getLightningResistance() << ")"<< endl; 
+            cout << " - Magical Power: " << playerStatStruct.getMagicalPower() << " (FireAff " << playerStatStruct.getFireAffinity() << " | WaterAff " << playerStatStruct.getWaterAffinity() << " | EarthAff " << playerStatStruct.getEarthAffinity() << " | WindAff " << playerStatStruct.getWindAffinity() << " | LightningAff " << playerStatStruct.getLightningAffinity() << ")"<< endl; 
+            cout << " - Immunity: " << playerStatStruct.getImmunity() << " (Poison " << playerStatStruct.getPoisonResistance() << " | Paralysis " << playerStatStruct.getParalysisResistance() << " | Sleep " << playerStatStruct.getSleepResistance() << " | StatRes " << playerStatStruct.getStatResistance() << ")"<< endl;
+            cout << " - Agility: " << playerStatStruct.getAgility() << " (Dex " << playerStatStruct.getDexterity() << " | Speed " << playerStatStruct.getSpeed() << ")" << endl;
+
+            cout << " Crit chance = ceil(Dex/10)%" << endl;
+            cout << " Full Dodge = ceil((Dex+Speed)/100)%" << endl;
+            cout << " Partial Dodge = ceil((Dex + Speed/2)/10)%" << endl;
+            cout << "" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << " 0) Back" << endl;
+            cout << "" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << " Input: ";
+
+            cin >> userInChar;
+            
+
+            
+
+
+        }
+        else if(userInChar == 'P'){
+            //P) Pause/Save
+            cout << "------------------------------------------------------" << endl;
+            cout << "               Game Paused" << endl;
+            cout << "   Enter Any Key to get back to the fun" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << " Input: ";
+            cin >> userInChar;
+
+        }else{
+            dungeonWon = 1;
+        }
+    }while(dungeonWon == 0);
     
+//Need to figure out how to check to see if the userInput would result in which square
 
-
-
+/*
+Encounter Screen
+cout << "------------------------------------------------------" << endl;
+cout << " Encounter!" << endl;
+cout << " A Goblin ambushes you! (Humanoid family)" << endl;
+cout << " Traits: High Agility; average defenses." << endl;
+cout << "" << endl;
+cout << " What will you do?" << endl;
+cout << "------------------------------------------------------" << endl;
+cout << " 1) Fight" << endl;
+cout << " 2) Attempt to Flee (Agility check)" << endl;
+cout << " 3) Use Item" << endl;
+cout << "------------------------------------------------------" << endl;
+cout << "Input › ";
+*/
 
     /*
     //NOW WE WILL DO THE BEGIN GAME PART

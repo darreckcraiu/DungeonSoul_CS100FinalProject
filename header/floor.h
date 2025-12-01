@@ -10,16 +10,19 @@ class Floor{
 private:
     int width;
     int height;
-    vector<vector<FloorTile>> grid;
+    vector<vector<FloorTile*>> grid;
 public:
-    Floor(int, int, Player);
+    Floor(int, int, Player&);
+    ~Floor();
     void generateLevel();
-    FloorTile& getTileAt(int, int);
+    FloorTile* getTileAt(int, int);
     void randomizeTileContent(int, int);
-    void placePlayerStart(Player);
+    void placePlayerStart(Player&);
     void placePortal();
     bool isValidTile(int, int);
     void printGrid(Player);
+    int getWidth();
+    int getHeight();
 
 };
 

@@ -1,13 +1,14 @@
     #ifndef INVENTORY_HPP
     #define INVENTORY_HPP
 
-    #include "../header/Armor.h"
     #include <string>
     #include <vector>
     using namespace std;
 
     class Item; //forward declarations
     class Accessory;
+    class Armor;
+    class Weapon;
 
     class Inventory {
     private:
@@ -17,6 +18,7 @@
         Armor* chest = nullptr;
         Armor* legs = nullptr;
         Armor* shoes = nullptr;
+        Weapon* weapon = nullptr;
         int itemsSize; //number of items the inventory can hold
         int accessoriesSize; //number of items the inventory can hold
 
@@ -43,6 +45,7 @@
         Armor* getChest() const;
         Armor* getLegs() const;
         Armor* getShoes() const;
+        Weapon* getWeapon() const;
 
         void setItemsSize(int size);
         void setAccessoriesSize(int size);
@@ -50,6 +53,7 @@
         void setChest(Armor* chest);
         void setLegs(Armor* legs);
         void setShoes(Armor* shoes);
+        void setWeapon(Weapon* weapon);
     };
 
     #endif // INVENTORY_HPP

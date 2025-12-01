@@ -14,8 +14,9 @@ private:
     int totalFloors;
 public:
     Dungeon(int);
-    void generateDungeon(int, int, Player);
+    void generateDungeon(int, int, Player&);
     Floor& getCurrentFloor();
+    int getCurrentFloorIndex();
     void goToNextFloor();
     bool isLastFloor();
     void printFloor(Player);

@@ -26,6 +26,7 @@ class Enemy : public Character {  // Enemy keeps track of specific information i
         int getEXPDrop() const;
         void setFamily(std::string);
         std::string getFamily() const;
+        CharacterStats& getEnemyStats();
     private:
         std::string family;  // enemies of the same family wont attack eachother, but might attack other enemies from different families
         int EXPDrop;

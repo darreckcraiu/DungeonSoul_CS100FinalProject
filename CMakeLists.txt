@@ -35,6 +35,7 @@ add_executable(testing
     tests/enemyOnFloorTileTest.cpp
     tests/playerTest.cpp
 )
+TARGET_LINK_LIBRARIES(tileTester gtest gtest_main)
 
 target_link_libraries(testing
     PRIVATE

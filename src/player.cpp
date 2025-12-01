@@ -6,6 +6,8 @@
 #include "../header/Accessory.h"
 #include "../header/CharacterStats.h"
 #include "../header/Armor.h"
+#include "../header/Weapon.h"
+#include "../header/Enemy.h"
 using namespace std;
 
 Player::Player() : playerInventory(0) {
@@ -104,6 +106,15 @@ void Player::equipAccessory(Accessory* accessory) {
     }
     this->applyStatsFromVector(accessory->statValuePairs);
 }
+void Player::equipWeapon(Weapon* weapon) {
+    if (playerInventory.hasItem(weapon->getName()) == false) {
+        cout << "Weapon not found in inventory.\n";
+        return;
+    }
+    playerInventory.setWeapon(weapon);
+    cout << "Equipping weapon: " << weapon->getName() << "\n";
+    playerInventory.removeItem(weapon);
+}
 void Player::equipArmor(Armor* armor) {
     if (armor == nullptr) {
         cout << "Invalid armor provided.\n";
@@ -199,6 +210,37 @@ void Player::applyStatsFromVector(const vector<pair<string, int>>& statValuePair
         }
     }
 }
+
+void Player::attackEnemy(Enemy* enemy) {
+    if (enemy == nullptr) {
+        cout << "No enemy to attack.\n";
+        return;
+    }
+    Weapon* weapon = playerInventory.getWeapon();
+    CharacterStats& enemyStats = enemy->getEnemyStats();
+
+    cout << "Attacking enemy with " << (weapon ? weapon->getName() : "fists") << "!\n";
+    if (!weapon) {
+        enemyStats.currHealth -= this->weaponlessAttackDamage;
+        cout <<"The " << enemy->getEnemyType() << "'s " << "current health" << " changed by " << -this->weaponlessAttackDamage << ". New value: " << enemyStats.currHealth << "\n";
+    }
+    else {
+        weapon->applyAttack(enemy);
+    }
+}
+
+void Player::pickupItem(Item* item) {
+    if (item == nullptr) {
+        cout << "No item to pick up.\n";
+        return;
+    }
+    if (playerInventory.addItem(item)) {
+        cout << "Picked up item: " << item->getName() << "\n";
+    } else {
+        cout << "Inventory full. Cannot pick up item: " << item->getName() << "\n";
+    }
+}
+
 int Player::getLevel() {
     return level;
 }
