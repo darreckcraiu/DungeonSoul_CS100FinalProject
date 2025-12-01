@@ -55,3 +55,6 @@ void Enemy::setMaterialDrop(Item* item) {
 Item* Enemy::getMaterialDrop() {
     return this->materialDrop;
 }
+CharacterStats& Enemy::getEnemyStats() {
+    return this->stats;
+}
