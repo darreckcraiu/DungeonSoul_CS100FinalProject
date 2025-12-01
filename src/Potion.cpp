@@ -8,7 +8,7 @@ Potion::Potion(int healAmount, int count) : Item("Potion", "Heals the player's h
 
 void Potion::use(Player* player) {
     CharacterStats* playerStats = &(player->getPlayerStats());
-    cout << "\nPlayer heals for " << this->healAmount << " health...\n";
+    cout << "\nPlayer uses potion and heals for " << this->healAmount << " health...\n";
 
     int potentialHealAmount = playerStats->maxHealth - playerStats->currHealth;
     if (potentialHealAmount < this->healAmount) {

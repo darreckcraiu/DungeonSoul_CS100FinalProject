@@ -61,8 +61,8 @@ TEST(ArmorUseTests, ArmorModifiesMultipleStats) {
 }
 
 
-TEST(ArmorPrintTests, ManualPrintCheckForConstruction) {
-    cout << "\n--- Manual Armor Output Below ---\n";
+TEST(ArmorPrintTests, PrintTypeAndStat) {
+    cout << "\n--- Armor type and stat below ---\n";
     cout << "------------------------------------\n";
     
     Armor helm(Armor::ArmorType::HELM, {{"maxHealth", 20}}, "Health Helmet", "Increases max health by 20.", 1);
@@ -71,8 +71,8 @@ TEST(ArmorPrintTests, ManualPrintCheckForConstruction) {
 }
 
 
-TEST(ArmorPrintTests, ManualPrintCheckForUse) {
-    cout << "\n--- Manual Armor Use Output Below ---\n";
+TEST(ArmorPrintTests, PrintFromEquipFunction) {
+    cout << "\n--- Print from player 'equip' function below ---\n";
     cout << "------------------------------------\n";
     
     Armor helm(Armor::ArmorType::HELM, {{"maxHealth", 20}}, "Health Helmet", "Increases max health by 20.", 1);
