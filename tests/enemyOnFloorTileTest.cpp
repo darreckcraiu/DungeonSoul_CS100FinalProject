@@ -14,8 +14,9 @@ protected:
     /* ^Shared for all tests in this suite^ */ 
 
     void SetUp() override {
-        growth.push_back(29);
-        growth.push_back(1);
+        for (int i = 0; i < 29; i++) {
+            growth.push_back(1);
+        }   
         
         stats.maxHealth = 1;
         stats.currHealth = 2;
