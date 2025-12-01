@@ -525,7 +525,7 @@ int main() {
                 cout << endl << "│ y=" << i << "    ";
             }
             for(int j = 0; j < dungeon.getCurrentFloor().getWidth(); j++){
-                if(player.getX() == i && player.getY() == j){
+                if(player.getX() == j && player.getY() == i){
                     cout << "@ ";
                 }else{
                     cout << dungeon.getCurrentFloor().getTileAt(i,j)->getSymbol() << " ";
@@ -607,6 +607,46 @@ int main() {
             cout << " Input: ";
             cin >> userInChar;
 
+        }else if(userInChar == 'W'){
+            if(dungeon.getCurrentFloor().isValidTile(player.getX(),player.getY() - 1)){
+                if(dungeon.getCurrentFloor().getTileAt(player.getX(),player.getY() - 1)->isWalkable()){
+                    player.setPosition(player.getX(),player.getY() - 1);
+                }else{
+                    cout << "Can't go there" << endl;
+                }
+            }else{
+                cout << "Invalid Tile" << endl;
+            }
+        }else if(userInChar == 'A'){
+            if(dungeon.getCurrentFloor().isValidTile(player.getX() - 1,player.getY())){
+                if(dungeon.getCurrentFloor().getTileAt(player.getX() - 1,player.getY())->isWalkable()){
+                    player.setPosition(player.getX() - 1,player.getY());
+                }else{
+                    cout << "Can't go there" << endl;
+                }
+            }else{
+                cout << "Invalid Tile" << endl;
+            }
+        }else if(userInChar == 'S'){
+            if(dungeon.getCurrentFloor().isValidTile(player.getX(),player.getY() + 1)){
+                if(dungeon.getCurrentFloor().getTileAt(player.getX(),player.getY() + 1)->isWalkable()){
+                    player.setPosition(player.getX(),player.getY() + 1);
+                }else{
+                    cout << "Can't go there" << endl;
+                }
+            }else{
+                cout << "Invalid Tile" << endl;
+            }
+        }else if(userInChar == 'D'){
+            if(dungeon.getCurrentFloor().isValidTile(player.getX() + 1,player.getY())){
+                if(dungeon.getCurrentFloor().getTileAt(player.getX() + 1,player.getY())->isWalkable()){
+                    player.setPosition(player.getX() + 1,player.getY());
+                }else{
+                    cout << "Can't go there" << endl;
+                }
+            }else{
+                cout << "Invalid Tile" << endl;
+            }
         }else{
             dungeonWon = 1;
         }
