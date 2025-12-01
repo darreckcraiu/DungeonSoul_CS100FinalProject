@@ -29,7 +29,7 @@ TEST(PotionUseTests, PotionIncreasesHealth) {
     EXPECT_EQ(player.getPlayerStats().currHealth, 40);
 }
 
-TEST(PotionUseTests, PotionDoesNotOverheatl) {
+TEST(PotionUseTests, PotionDoesNotOverheal) {
     Player player;
     player.getInventory().setItemsSize(1);
     player.getPlayerStats().maxHealth= 50;

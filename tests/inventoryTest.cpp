@@ -85,38 +85,30 @@ TEST(InventoryFullCheckTests, FullItemsReturnsFull) {
 }
 
 TEST(InventoryPrintTests, PrintNonEmptyInventoryUI) {
-    Player player;
     Inventory inv(3, 5);
     Item a("Sword", "Sharp blade", 1);
     Item b("Apple", "Crunchy fruit", 2);
     Armor helm(Armor::ArmorType::HELM, {{"poisonResistance", 5}}, "Iron Helm", "Sturdy headgear", 1);
     Accessory accessory({}, "Silver Ring", "A shiny ring", 1);
 
-    inv.addItem(&helm);
     inv.addItem(&a);
     inv.addItem(&b);
-    inv.addItem(&accessory);
-
-    player.setInventory(inv);
-    player.equipAccessory(&accessory);
-    player.equipArmor(&helm);
+    inv.addAccessory(&accessory);
+    inv.setHelm(&helm);
 
     cout << "\n--- Print non-empty inventory 'printInventory' function below ---\n";
 
-    player.getInventory().printInventory();
+    inv.printInventory();
 
     cout << "------------------------------------\n";
 }
 
 TEST(InventoryPrintTests, PrintEmptyInventoryUI) {
-    Player player;
     Inventory inv(3, 5);
-
-    player.setInventory(inv);
 
     cout << "\n--- Print empty inventory 'printInventory' function below ---\n";
 
-    player.getInventory().printInventory();
+    inv.printInventory();
 
     cout << "------------------------------------\n";
 }

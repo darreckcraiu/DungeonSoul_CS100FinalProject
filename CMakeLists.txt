@@ -27,12 +27,13 @@ target_link_libraries(game_exec PRIVATE game_lib)
 add_executable(testing
     tests/accessoryTest.cpp
     tests/armorTest.cpp
-    tests/inventoryTests.cpp
-    tests/potionTests.cpp
+    tests/inventoryTest.cpp
+    tests/potionTest.cpp
     tests/actorTest.cpp
     tests/characterTest.cpp
     tests/enemyTest.cpp
     tests/enemyOnFloorTileTest.cpp
+    tests/playerTest.cpp
 )
 
 target_link_libraries(testing
