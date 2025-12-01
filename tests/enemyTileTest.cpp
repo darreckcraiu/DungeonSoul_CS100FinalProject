@@ -1,33 +1,77 @@
-#include <iostream>
+#include "gtest/gtest.h"
+#include "../header/Enemy.h"
+#include "../header/CharacterStats.h"
 #include "../header/floorTile.h"
-
+#include <vector>
 using namespace std;
 
-CharacterStats makeGoblinBaseStats();
+class EnemyTileTestingUsingCharacterStats : public ::testing::Test {
+protected:
 
-int main() {
-    cout << "----------Adding Enemies to Tiles----------" << endl;
-    // 1. Create a tile
-
-    EnemyTile tile;
-
-    // 2. Create some enemies
-    CharacterStats goblinStats = makeGoblinBaseStats();
-    vector<int> goblinGrowthRate(29, 1);
-    Enemy* e1 = new Enemy("Humanoid", 1, "Goblin", false, false);
-    Enemy* e2 = new Enemy("Humanoid", 10, "Goblin", false, false, 3, goblinGrowthRate, goblinStats);
-
-    // 3. Add them to a vector
+    vector<int> growth;
     vector<Enemy*> enemies;
-    enemies.push_back(e1);
-    enemies.push_back(e2);
+    CharacterStats stats;   
+    /* ^Shared for all tests in this suite^ */ 
 
-    // 4. Assign to the tile
+    void SetUp() override {
+        for (int i = 0; i < 29; i++) {
+            growth.push_back(1);
+        }   
+        
+        stats.maxHealth = 1;
+        stats.currHealth = 2;
+        stats.vigor = 3;
+        stats.physicalDef = 4;
+        stats.magicalPower = 5;
+        stats.magicalDef = 6;
+        stats.immunity = 7;
+        stats.agility = 8;
+        stats.strength = 9;
+        stats.stamina = 9;
+        stats.pierceResistance = 10;
+        stats.bluntResistance = 11;
+        stats.slashResistance = 12;
+        stats.fireAffinity = 13;
+        stats.earthAffinity = 14;
+        stats.waterAffinity = 15;
+        stats.windAffinity = 16;
+        stats.lightningAffinity = 17;
+        stats.fireResistance = 18;
+        stats.earthResistance = 19;
+        stats.waterResistance = 20;
+        stats.windResistance = 21;
+        stats.lightningResistance = 22;
+        stats.poisonResistance = 23;
+        stats.sleepResistance = 24;
+        stats.paralysisResistance = 25;
+        stats.statResistance = 26;
+        stats.dexterity = 27;
+        stats.speed = 28;
+
+        Enemy* e1 = new Enemy("Humanoid", 1, "Goblin", false, false);
+        Enemy* e2 = new Enemy("Humanoid", 10, "Goblin", false, false, 3, growth, stats);
+        enemies.push_back(e1);
+        enemies.push_back(e2);
+    }
+};
+
+using EnemyTileFunctionsTests = EnemyTileTestingUsingCharacterStats;
+
+TEST_F(EnemyTileFunctionsTests, EnemiesVectorCount) {
+    EnemyTile tile;
     tile.setTileEnemies(enemies);
+    
+    EXPECT_EQ(tile.getTileEnemies().size(), 2);
+}
 
-    // 5. Retrieve and print to confirm
+TEST_F(EnemyTileFunctionsTests, PrintEnemiesOnTile) {  
+    cout << "\n--- Print info of enemies on the tile below ---\n";
+    cout << "------------------------------------\n";
+    
+    EnemyTile tile;
+    tile.setTileEnemies(enemies);
     vector<Enemy*> result = tile.getTileEnemies();
-    cout << "Enemy count: " << result.size() << endl;
+    
     for(int i = 0; i < result.size(); i++) {
         cout << "Enemy Family: " << result.at(i)->getFamily() << endl;
         cout << "Enemy EXP Drop: " << result.at(i)->getEXPDrop() << endl;
@@ -45,53 +89,5 @@ int main() {
         cout << "Enemy Level: " << result.at(i)->getLevel() << endl;
     }
 
-    cout << "----------There are no Enemies in the Tile----------" << endl;
-    EnemyTile t;
-    cout << "Number of Enemies in the tile: " << t.getTileEnemies().size() << endl; // should be 0
-
-
-
-    return 0;
-}
-
-CharacterStats makeGoblinBaseStats() {
-    CharacterStats goblinBaseStats;
-    // main stats
-    goblinBaseStats.setMaxHealth(3);
-    goblinBaseStats.setCurrHealth(3);
-    goblinBaseStats.setVigor(4);
-    goblinBaseStats.setPhysicalDef(4);
-    goblinBaseStats.setMagicalPower(2);
-    goblinBaseStats.setMagicalDef(3);
-    goblinBaseStats.setImmunity(2);
-    goblinBaseStats.setAgility(7);
-    // makes up vigor
-    goblinBaseStats.setStrength(2);
-    goblinBaseStats.setStamina(6);
-    // makes up physDef
-    goblinBaseStats.setPierceResistance(4);
-    goblinBaseStats.setBluntResistance(5);
-    goblinBaseStats.setSlashResistance(3);
-    // makes up magPow
-    goblinBaseStats.setFireAffinity(0);
-    goblinBaseStats.setEarthAffinity(4);
-    goblinBaseStats.setWaterAffinity(2);
-    goblinBaseStats.setWindAffinity(4);
-    goblinBaseStats.setLightningAffinity(0);
-    // makes up magDef
-    goblinBaseStats.setFireResistance(2);
-    goblinBaseStats.setEarthResistance(5);
-    goblinBaseStats.setWaterResistance(3);
-    goblinBaseStats.setWindResistance(3);
-    goblinBaseStats.setLightningResistance(2);
-    // makes up immunity
-    goblinBaseStats.setPoisonResistance(4);
-    goblinBaseStats.setParalysisResistance(4);
-    goblinBaseStats.setSleepResistance(0);
-    goblinBaseStats.setStatResistance(0);
-    // makes up agility
-    goblinBaseStats.setDexterity(6);
-    goblinBaseStats.setSpeed(8);
-
-    return goblinBaseStats;
+    cout << "------------------------------------\n";
 }

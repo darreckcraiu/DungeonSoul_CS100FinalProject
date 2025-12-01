@@ -17,6 +17,7 @@ add_library(game_lib
     src/Item.cpp
     src/player.cpp
     src/Potion.cpp
+    src/Weapon.cpp
 )
 
 target_include_directories(game_lib PUBLIC include)
@@ -27,15 +28,16 @@ target_link_libraries(game_exec PRIVATE game_lib)
 add_executable(testing
     tests/accessoryTest.cpp
     tests/armorTest.cpp
+    tests/weaponTest.cpp
     tests/inventoryTest.cpp
     tests/potionTest.cpp
     tests/actorTest.cpp
     tests/characterTest.cpp
     tests/enemyTest.cpp
-    tests/enemyOnFloorTileTest.cpp
     tests/playerTest.cpp
+    tests/tileTest.cpp
+    tests/enemyTileTest.cpp
 )
-TARGET_LINK_LIBRARIES(tileTester gtest gtest_main)
 
 target_link_libraries(testing
     PRIVATE
