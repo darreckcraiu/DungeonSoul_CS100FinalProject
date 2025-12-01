@@ -32,6 +32,7 @@ add_executable(testing
     tests/actorTest.cpp
     tests/characterTest.cpp
     tests/enemyTest.cpp
+    tests/enemyOnFloorTileTest.cpp
 )
 
 target_link_libraries(testing
