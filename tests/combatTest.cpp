@@ -1,0 +1,161 @@
+#include "../header/CombatSystem.h"
+#include "../header/Potion.h"
+
+CharacterStats makeGoblinBaseStats();
+CharacterStats makeZombieBaseStats();
+CharacterStats makePlayerBaseStats();
+
+int main() {
+    // make encounter enemies
+    CharacterStats goblinStats = makeGoblinBaseStats();
+    CharacterStats zombieStats = makeZombieBaseStats();
+    vector<int> goblinGrowthRate(29, 1);
+    vector<int> zombieGrowthRate(29, 1);
+    Enemy* e1 = new Enemy("Humanoid", 1, "Goblin", false, false, 3, goblinGrowthRate, goblinStats);
+    Enemy* e2 = new Enemy("Humanoid", 10, "Goblin", false, false, 3, goblinGrowthRate, goblinStats);
+    Enemy* e3 = new Enemy("Undead", 10, "Zombie", false, false, 2, zombieGrowthRate, zombieStats);
+    vector<Enemy*> encounter;
+    encounter.push_back(e1);
+    encounter.push_back(e2);
+    encounter.push_back(e3);
+    // make player
+    CharacterStats playerStats = makePlayerBaseStats();
+    vector<int> playerGrowthRate(29, 1);
+    Inventory playerInventory(1);
+    Item* healthPotion = new Potion(10, 2);
+    playerInventory.addItem(healthPotion);
+    Player tester(0, 0, 1, 0, "Swordsman", "Swift Sword", playerGrowthRate, "Adam", 0, playerInventory, 0, playerStats);
+    //fight
+    CombatSystem simulation(encounter, &tester);
+    cout << "goblin speed " << e1->getEnemyStats().speed << endl;
+    cout << "goblin2 speed " << e2->getEnemyStats().speed << endl;
+    cout << "zombie speed " << e3->getEnemyStats().speed << endl;
+    cout << "player speed " << tester.getPlayerStats().speed << endl;
+    simulation.startCombat();
+
+    return 0;
+}
+
+CharacterStats makeGoblinBaseStats() {
+    CharacterStats goblinBaseStats;
+    // main stats
+    goblinBaseStats.setMaxHealth(3);
+    goblinBaseStats.setCurrHealth(3);
+    goblinBaseStats.setVigor(4);
+    goblinBaseStats.setPhysicalDef(4);
+    goblinBaseStats.setMagicalPower(2);
+    goblinBaseStats.setMagicalDef(3);
+    goblinBaseStats.setImmunity(2);
+    goblinBaseStats.setAgility(7);
+    // makes up vigor
+    goblinBaseStats.setStrength(2);
+    goblinBaseStats.setStamina(6);
+    // makes up physDef
+    goblinBaseStats.setPierceResistance(4);
+    goblinBaseStats.setBluntResistance(5);
+    goblinBaseStats.setSlashResistance(3);
+    // makes up magPow
+    goblinBaseStats.setFireAffinity(0);
+    goblinBaseStats.setEarthAffinity(4);
+    goblinBaseStats.setWaterAffinity(2);
+    goblinBaseStats.setWindAffinity(4);
+    goblinBaseStats.setLightningAffinity(0);
+    // makes up magDef
+    goblinBaseStats.setFireResistance(2);
+    goblinBaseStats.setEarthResistance(5);
+    goblinBaseStats.setWaterResistance(3);
+    goblinBaseStats.setWindResistance(3);
+    goblinBaseStats.setLightningResistance(2);
+    // makes up immunity
+    goblinBaseStats.setPoisonResistance(4);
+    goblinBaseStats.setParalysisResistance(4);
+    goblinBaseStats.setSleepResistance(0);
+    goblinBaseStats.setStatResistance(0);
+    // makes up agility
+    goblinBaseStats.setDexterity(6);
+    goblinBaseStats.setSpeed(8);
+
+    return goblinBaseStats;
+}
+CharacterStats makeZombieBaseStats() {
+    CharacterStats zombiBaseStats;
+    // main stats
+    zombiBaseStats.setMaxHealth(10);
+    zombiBaseStats.setCurrHealth(10);
+    zombiBaseStats.setVigor(4);
+    zombiBaseStats.setPhysicalDef(4);
+    zombiBaseStats.setMagicalPower(2);
+    zombiBaseStats.setMagicalDef(3);
+    zombiBaseStats.setImmunity(2);
+    zombiBaseStats.setAgility(7);
+    // makes up vigor
+    zombiBaseStats.setStrength(2);
+    zombiBaseStats.setStamina(6);
+    // makes up physDef
+    zombiBaseStats.setPierceResistance(4);
+    zombiBaseStats.setBluntResistance(5);
+    zombiBaseStats.setSlashResistance(3);
+    // makes up magPow
+    zombiBaseStats.setFireAffinity(0);
+    zombiBaseStats.setEarthAffinity(4);
+    zombiBaseStats.setWaterAffinity(2);
+    zombiBaseStats.setWindAffinity(4);
+    zombiBaseStats.setLightningAffinity(0);
+    // makes up magDef
+    zombiBaseStats.setFireResistance(2);
+    zombiBaseStats.setEarthResistance(5);
+    zombiBaseStats.setWaterResistance(3);
+    zombiBaseStats.setWindResistance(3);
+    zombiBaseStats.setLightningResistance(2);
+    // makes up immunity
+    zombiBaseStats.setPoisonResistance(4);
+    zombiBaseStats.setParalysisResistance(4);
+    zombiBaseStats.setSleepResistance(0);
+    zombiBaseStats.setStatResistance(0);
+    // makes up agility
+    zombiBaseStats.setDexterity(6);
+    zombiBaseStats.setSpeed(1);
+
+    return zombiBaseStats;
+}
+CharacterStats makePlayerBaseStats() {
+    CharacterStats playerBaseStats;
+    // main stats
+    playerBaseStats.setMaxHealth(3);
+    playerBaseStats.setCurrHealth(3);
+    playerBaseStats.setVigor(4);
+    playerBaseStats.setPhysicalDef(4);
+    playerBaseStats.setMagicalPower(2);
+    playerBaseStats.setMagicalDef(3);
+    playerBaseStats.setImmunity(2);
+    playerBaseStats.setAgility(7);
+    // makes up vigor
+    playerBaseStats.setStrength(2);
+    playerBaseStats.setStamina(6);
+    // makes up physDef
+    playerBaseStats.setPierceResistance(4);
+    playerBaseStats.setBluntResistance(5);
+    playerBaseStats.setSlashResistance(3);
+    // makes up magPow
+    playerBaseStats.setFireAffinity(0);
+    playerBaseStats.setEarthAffinity(4);
+    playerBaseStats.setWaterAffinity(2);
+    playerBaseStats.setWindAffinity(4);
+    playerBaseStats.setLightningAffinity(0);
+    // makes up magDef
+    playerBaseStats.setFireResistance(2);
+    playerBaseStats.setEarthResistance(5);
+    playerBaseStats.setWaterResistance(3);
+    playerBaseStats.setWindResistance(3);
+    playerBaseStats.setLightningResistance(2);
+    // makes up immunity
+    playerBaseStats.setPoisonResistance(4);
+    playerBaseStats.setParalysisResistance(4);
+    playerBaseStats.setSleepResistance(0);
+    playerBaseStats.setStatResistance(0);
+    // makes up agility
+    playerBaseStats.setDexterity(6);
+    playerBaseStats.setSpeed(7);
+
+    return playerBaseStats;
+}

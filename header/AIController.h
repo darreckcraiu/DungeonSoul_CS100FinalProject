@@ -6,11 +6,13 @@
 
 class AIController {
     public:
-        AIController(Enemy*);
-        int chooseTarget(vector<Enemy*>, Player*);
-        void attackTarget(vector<Enemy*>, Player*);
+        AIController(Enemy*, Player*, vector<Enemy*>);
+        int chooseTarget();
+        void attackTarget();
     private:
         Enemy* controlledEnemy;
+        Player* playerCharacter;
+        vector<Enemy*> enemyList;
 };
 
 #endif

@@ -7,13 +7,14 @@ class CombatSystem {
     public:
         CombatSystem(vector<Enemy*>, Player*);
         vector<int> determineTurnOrder();
+        bool combatValid();
         void startCombat();
     private:
         vector<Enemy*> enemyList;
         Player* playerCharacter;
         vector<int> turnOrder;
-        void resolveEnemyAction();
-        void resolvePlayerAction();
+        void resolveEnemyAction(Enemy*);
+        void resolvePlayerAction(string);
 };
 
 struct SpeedEntry {

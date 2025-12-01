@@ -94,6 +94,22 @@ ADD_EXECUTABLE(tileTester
     src/CharacterStats.cpp
     src/Weapon.cpp
 )
+
+ADD_EXECUTABLE(combatTester
+    tests/combatTest.cpp
+    src/Enemy.cpp
+    src/player.cpp
+    src/Character.cpp
+    src/Inventory.cpp
+    src/Item.cpp
+    src/Actor.cpp
+    src/CharacterStats.cpp
+    src/Weapon.cpp
+    src/AIController.cpp
+    src/CombatSystem.cpp
+    src/Potion.cpp
+)
+
 TARGET_LINK_LIBRARIES(tileTester gtest gtest_main)
 
 TARGET_LINK_LIBRARIES(gtesting gtest)
