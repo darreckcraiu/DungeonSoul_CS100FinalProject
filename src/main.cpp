@@ -2,20 +2,168 @@
 #include "../header/dungeon.h"
 #include "../header/Inventory.hpp"
 #include "../header/CharacterStats.h"
-
+#include <ctime>
+#include <cstdlib>
 // bring std names (cout, endl) into the global namespace
 using namespace std;
 
 
+void trapScreen(CharacterStats& playerSSIn){
+    int rC = (rand() % 100) + 1; // 1 - 100
+    rC += playerSSIn.getAgility();
 
+    if(rC <= 50){
+        cout << "------------------------------------------------------" << endl; 
+        cout << "Trap Tile: Bad Output" << endl;
+        cout << "------------------------------------------------------" << endl;
+       
+    }
+    else if(rC <= 75){
+        cout << "------------------------------------------------------" << endl;
+        cout << "Trap Tile: okay Output" << endl;
+        cout << "------------------------------------------------------" << endl;
+    }
+    else if(rC <= 100){
+        cout << "------------------------------------------------------" << endl;
+        cout << "Trap Tile: Good output" << endl;
+        cout << "------------------------------------------------------" << endl;
+    }else{
+        cout << "------------------------------------------------------" << endl;
+        cout << "Trap Tile: AMAZING output" << endl;
+        cout << "------------------------------------------------------" << endl;
+    }
+    cout << " 0) Continue" << endl;
+    cout << "------------------------------------------------------" << endl;
+    cout << " Input: ";
+    char wait;
+    cin >> wait;
 
+}
 
+void battleEncScr(CharacterStats& playerSSIn){
+    char wait;
+    cout << "------------------------------------------------------" << endl;
+    cout << " Encounter!" << endl;
+    cout << " An Enemy ambushes you! (Humanoid family)" << endl;
+    //cout << " Traits: High Agility; average defenses." << endl;
+    cout << "" << endl;
+    cout << " What will you do?" << endl;
+    cout << "------------------------------------------------------" << endl;
+    cout << " 1) Fight" << endl;
+    cout << " 2) Attempt to Flee (Agility check)" << endl;
+    cout << " 3) Use Item" << endl;
+    cout << "------------------------------------------------------" << endl;
+    cout << " Input: ";
+    cin >> wait;
+    
+    if(wait == '2'){
+        int rC = (rand() % 100) + 1; // 1 - 100
+        rC += playerSSIn.getAgility();
+        if(rC >= 50){
+            cout << "------------------------------------------------------" << endl;
+            cout << "You were able to flee Let's go" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << " 0) Continue" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << " Input: ";
+            cin >> wait;
+            return;
+        }
+        
+
+    }else if(wait == '3'){
+        cout << "------------------------------------------------------" << endl;
+        cout << " 3) Use Item Screen In progress" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        //ask about how items work
+        cin >> wait;
+
+    }
+    cout << "------------------------------------------------------" << endl;
+    cout << "so we fighting" << endl;
+    cout << "------------------------------------------------------" << endl;
+    cout << " 0) Continue" << endl;
+    cout << "------------------------------------------------------" << endl;
+    cout << " Input: ";
+    cin >> wait;
+
+}
+
+void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerStatIn, Player& playerIn){
+    FloorTile* tile = dungeonIn.getCurrentFloor().getTileAt(rowIn, colIn);
+    char currSymbol = tile->getSymbol();
+    char wait;
+    if(currSymbol == 'T'){
+        //cout << "Trap Tile" << endl;
+        trapScreen(playerStatIn);
+    }
+    else if(currSymbol == 'X'){
+        //cout << "Enemy Tile" << endl;
+        battleEncScr(playerStatIn);
+        //nOW IMPLEMENT A battle scene here 
+
+        
+    }
+    else if(currSymbol == 'M'){
+        cout << "TreasureTile" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cin >> wait;
+        // Now implement a trasure tile here
+    }
+    else if(currSymbol == 'N'){
+        cout << "NPCTile" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        //need an npc to be implemented first
+        cin >> wait;
+    }
+    else if(currSymbol == 'B'){
+        cout << "PortalTile" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cin >> wait;
+    }
+    else if(currSymbol == 'O'){
+        //emptyTile
+        cout << "------------------------------------------------------" << endl;
+        cout << "You Just found a whole lot of nothing." << endl;
+        cout << "Hint: get better at the game" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cin >> wait;
+    }
+    else{
+         cout << "------------------------------------------------------" << endl;
+        cout << "You Just found a whole lot of nothing." << endl;
+        cout << "Hint: get better at the game" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cin >> wait;
+    }
+    
+
+}
 
 
 
 int main() {
 
 //Welcome Screen Text
+    srand(time(0));
     int begin = 1;
     int classSchoolDone = 1;
     int userInput;
@@ -25,7 +173,7 @@ int main() {
     //Player player;
     player.setClass("Null");
     player.setClassSchool("Null");
-   
+    
     do{
     cout << "------------------------------------------------------" << endl;
     cout << "Welcome to Dungeon Soul." << endl << endl;
@@ -506,6 +654,7 @@ int main() {
     Inventory playerInventory = (3,3);
     //implement a battle prompt screen / entry if a screen
     char userInChar;
+    
     do{
         //dungeon.printFloor(player);
         cout << "------------------------------------------------------" << endl;
@@ -525,7 +674,7 @@ int main() {
                 cout << endl << "│ y=" << i << "    ";
             }
             for(int j = 0; j < dungeon.getCurrentFloor().getWidth(); j++){
-                if(player.getX() == i && player.getY() == j){
+                if(player.getX() == j && player.getY() == i){
                     cout << "@ ";
                 }else{
                     cout << dungeon.getCurrentFloor().getTileAt(i,j)->getSymbol() << " ";
@@ -607,6 +756,57 @@ int main() {
             cout << " Input: ";
             cin >> userInChar;
 
+        }else if(userInChar == 'W'){
+            if(dungeon.getCurrentFloor().isValidTile(player.getX(),player.getY() - 1)){
+                if(dungeon.getCurrentFloor().getTileAt(player.getX(),player.getY() - 1)->isWalkable()){
+                    player.setPosition(player.getX(),player.getY() - 1);
+
+
+                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
+                }else{
+                    cout << "Can't go there" << endl;
+                }
+            }else{
+                cout << "Invalid Tile" << endl;
+            }
+        }else if(userInChar == 'A'){
+            if(dungeon.getCurrentFloor().isValidTile(player.getX() - 1,player.getY())){
+                if(dungeon.getCurrentFloor().getTileAt(player.getX() - 1,player.getY())->isWalkable()){
+                    player.setPosition(player.getX() - 1,player.getY());
+
+                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
+                }else{
+                    cout << "Can't go there" << endl;
+                }
+            }else{
+                cout << "Invalid Tile" << endl;
+            }
+        }else if(userInChar == 'S'){
+            if(dungeon.getCurrentFloor().isValidTile(player.getX(),player.getY() + 1)){
+                if(dungeon.getCurrentFloor().getTileAt(player.getX(),player.getY() + 1)->isWalkable()){
+                    player.setPosition(player.getX(),player.getY() + 1);
+
+
+                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
+                }else{
+                    cout << "Can't go there" << endl;
+                }
+            }else{
+                cout << "Invalid Tile" << endl;
+            }
+        }else if(userInChar == 'D'){
+            if(dungeon.getCurrentFloor().isValidTile(player.getX() + 1,player.getY())){
+                if(dungeon.getCurrentFloor().getTileAt(player.getX() + 1,player.getY())->isWalkable()){
+                    player.setPosition(player.getX() + 1,player.getY());
+
+
+                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
+                }else{
+                    cout << "Can't go there" << endl;
+                }
+            }else{
+                cout << "Invalid Tile" << endl;
+            }
         }else{
             dungeonWon = 1;
         }
@@ -614,21 +814,7 @@ int main() {
     
 //Need to figure out how to check to see if the userInput would result in which square
 
-/*
-Encounter Screen
-cout << "------------------------------------------------------" << endl;
-cout << " Encounter!" << endl;
-cout << " A Goblin ambushes you! (Humanoid family)" << endl;
-cout << " Traits: High Agility; average defenses." << endl;
-cout << "" << endl;
-cout << " What will you do?" << endl;
-cout << "------------------------------------------------------" << endl;
-cout << " 1) Fight" << endl;
-cout << " 2) Attempt to Flee (Agility check)" << endl;
-cout << " 3) Use Item" << endl;
-cout << "------------------------------------------------------" << endl;
-cout << "Input › ";
-*/
+
 
     /*
     //NOW WE WILL DO THE BEGIN GAME PART

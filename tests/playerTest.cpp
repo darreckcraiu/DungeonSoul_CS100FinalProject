@@ -1,67 +1,120 @@
-#include <iostream>
+#include "gtest/gtest.h"
 #include "../header/player.h"
-
+#include "../header/CharacterStats.h"
+#include <vector>
 using namespace std;
 
-CharacterStats makePlayerBaseStats();
+class PlayerTestingUsingCharacterStats : public ::testing::Test {
+protected:
 
-int main() {
-    CharacterStats playerStats = makePlayerBaseStats();
-    vector<int> playerGrowthRate(29, 1);
-    Inventory playerInventory(0);
-    Player tester;
-    Player tester2(0, 0, 1, 0, "Swordsman", "Swift Sword", playerGrowthRate, "Adam", 0, playerInventory, 0, playerStats);
-    string input = "";
-    while(input != "0") {
-        cout << "Input command (0 to quit, 1 to open inventory, 2 to print stats, 3 to print equipment): " << endl;
-        cin >> input;
-        if(input != "0") {
-            cout << "tester 1: " << endl;
-            tester.processInput(input);
-            cout << "tester 2:" << endl;
-            tester2.processInput(input);
-        }
+    vector<int> growth;
+    CharacterStats stats;   
+    /* ^Shared for all tests in this suite^ */ 
+
+    void SetUp() override {
+        for (int i = 0; i < 29; i++) {
+            growth.push_back(1);
+        }        
+        
+        stats.maxHealth = 1;
+        stats.currHealth = 2;
+        stats.vigor = 3;
+        stats.physicalDef = 4;
+        stats.magicalPower = 5;
+        stats.magicalDef = 6;
+        stats.immunity = 7;
+        stats.agility = 8;
+        stats.strength = 9;
+        stats.stamina = 9;
+        stats.pierceResistance = 10;
+        stats.bluntResistance = 11;
+        stats.slashResistance = 12;
+        stats.fireAffinity = 13;
+        stats.earthAffinity = 14;
+        stats.waterAffinity = 15;
+        stats.windAffinity = 16;
+        stats.lightningAffinity = 17;
+        stats.fireResistance = 18;
+        stats.earthResistance = 19;
+        stats.waterResistance = 20;
+        stats.windResistance = 21;
+        stats.lightningResistance = 22;
+        stats.poisonResistance = 23;
+        stats.sleepResistance = 24;
+        stats.paralysisResistance = 25;
+        stats.statResistance = 26;
+        stats.dexterity = 27;
+        stats.speed = 28;
     }
+};
+
+using PlayerEXPTests = PlayerTestingUsingCharacterStats;
+using PlayerStatsTests = PlayerTestingUsingCharacterStats;
+using PlayerPrintTests = PlayerTestingUsingCharacterStats;
+
+TEST(PlayerConstructorTests, DefaultConstructorInventoryMaxSlotsIsZero) {
+    Player player;
+
+    EXPECT_EQ(player.getMaxInventorySlots(), 0);
 }
 
-CharacterStats makePlayerBaseStats() {
-    CharacterStats playerBaseStats;
-    // main stats
-    playerBaseStats.setMaxHealth(3);
-    playerBaseStats.setCurrHealth(3);
-    playerBaseStats.setVigor(4);
-    playerBaseStats.setPhysicalDef(4);
-    playerBaseStats.setMagicalPower(2);
-    playerBaseStats.setMagicalDef(3);
-    playerBaseStats.setImmunity(2);
-    playerBaseStats.setAgility(7);
-    // makes up vigor
-    playerBaseStats.setStrength(2);
-    playerBaseStats.setStamina(6);
-    // makes up physDef
-    playerBaseStats.setPierceResistance(4);
-    playerBaseStats.setBluntResistance(5);
-    playerBaseStats.setSlashResistance(3);
-    // makes up magPow
-    playerBaseStats.setFireAffinity(0);
-    playerBaseStats.setEarthAffinity(4);
-    playerBaseStats.setWaterAffinity(2);
-    playerBaseStats.setWindAffinity(4);
-    playerBaseStats.setLightningAffinity(0);
-    // makes up magDef
-    playerBaseStats.setFireResistance(2);
-    playerBaseStats.setEarthResistance(5);
-    playerBaseStats.setWaterResistance(3);
-    playerBaseStats.setWindResistance(3);
-    playerBaseStats.setLightningResistance(2);
-    // makes up immunity
-    playerBaseStats.setPoisonResistance(4);
-    playerBaseStats.setParalysisResistance(4);
-    playerBaseStats.setSleepResistance(0);
-    playerBaseStats.setStatResistance(0);
-    // makes up agility
-    playerBaseStats.setDexterity(6);
-    playerBaseStats.setSpeed(8);
+TEST(PlayerConstructorTests, DefaultConstructorPositionIsZero) {
+    Player player;
 
-    return playerBaseStats;
+    EXPECT_TRUE(player.getX() == 0 && player.getY() == 0);
+}
+
+TEST_F(PlayerEXPTests, GainEXP) {
+    Player player(0, 0, 1, 0, "Swordsman", "Sword School", growth, "Adam", 0, {}, 0, stats);
+    player.gainEXP(150);    
+
+    EXPECT_EQ(player.getEXP(), 150);
+}
+
+TEST_F(PlayerEXPTests, LevelUp) {
+    Player player(0, 0, 1, 0, "Swordsman", "Sword School", growth, "Adam", 0, {}, 0, stats);
+    player.levelUp(150);    
+
+    EXPECT_EQ(player.getLevel(), 151);
+}
+
+TEST_F(PlayerPrintTests, PrintStats) {
+    cout << "\n--- Print player 'printStats' function below ---\n";
+
+    Player player(0, 0, 1, 0, "Swordsman", "Sword School", growth, "Adam", 0, {}, 0, stats);
+    player.printStats();   
+
+    cout << "------------------------------------\n";
+}
+
+TEST_F(PlayerPrintTests, PrintInventoryNonEmpty) {
+    Player player;
+    Inventory inv(10, 29);
+    Item a("Hammer", "Blunt damage dealer. Destroys all in sight.", 1);
+    Item b("Apple", "Crunchy fruit", 23);
+    Armor helm(Armor::ArmorType::HELM, {{"poisonResistance", 99}}, "Ivy Hat", "Infused with Medusa's power", 1);
+    Accessory accessory({}, "Impossible Triangle", "Don't think about it too hard.", 1);
+
+    inv.addItem(&a);
+    inv.addItem(&b);
+    inv.addAccessory(&accessory);
+    inv.setHelm(&helm);
+
+    player.setInventory(inv);
+
+    cout << "\n--- Print non-empty player 'openInventory' function below ---\n";
+
+    player.openInventory();
+
+    cout << "------------------------------------\n";
+}
+
+TEST_F(PlayerPrintTests, PrintInventoryEmpty) {
+    Player player;
+
+    cout << "\n--- Print empty player 'openInventory' function below ---\n";
+
+    player.openInventory();
+
+    cout << "------------------------------------\n";
 }

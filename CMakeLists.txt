@@ -1,116 +1,49 @@
-CMAKE_MINIMUM_REQUIRED(VERSION 3.0)
+cmake_minimum_required(VERSION 3.0)
 project(dungeon_soul)
 
-ADD_SUBDIRECTORY(external/googletest)
+add_subdirectory(external/googletest)
 
-ADD_EXECUTABLE(game_exec
-    src/main.cpp
-    src/Actor.cpp
-    src/Character.cpp
-    src/Enemy.cpp
-    src/floorTIle.cpp
-    src/floor.cpp
-    src/dungeon.cpp
-    src/player.cpp
-    src/Item.cpp
-    src/Inventory.cpp
-    src/Potion.cpp
-    src/CharacterStats.cpp
+add_library(game_lib
     src/Accessory.cpp
+    src/Actor.cpp
     src/Armor.cpp
+    src/Character.cpp
+    src/CharacterStats.cpp
+    src/dungeon.cpp
+    src/Enemy.cpp
+    src/floor.cpp
+    src/floorTIle.cpp
+    src/Inventory.cpp
+    src/Item.cpp
+    src/player.cpp
+    src/Potion.cpp
     src/Weapon.cpp
 )
 
-add_library(enemyTest STATIC tests/enemyTest.cpp)
+target_include_directories(game_lib PUBLIC include)
 
-ADD_EXECUTABLE(enemyTester
-    tests/enemyTest.cpp
-    src/Actor.cpp
-    src/Character.cpp
-    src/Enemy.cpp
-)
+add_executable(game_exec src/main.cpp)
+target_link_libraries(game_exec PRIVATE game_lib)
 
-add_library(enemyTileTest STATIC tests/enemyTileTest.cpp)
-
-ADD_EXECUTABLE(enemyTileTester
-    tests/enemyTileTest.cpp
-    src/Actor.cpp
-    src/Character.cpp
-    src/Enemy.cpp
-    src/floorTIle.cpp
-)
-
-ADD_EXECUTABLE(gtesting
-    tests/inventoryTests.cpp
-    tests/potionTests.cpp
+add_executable(testing
     tests/accessoryTest.cpp
     tests/armorTest.cpp
     tests/weaponTest.cpp
-    src/Actor.cpp
-    src/Character.cpp
-    src/Enemy.cpp
-    src/floorTIle.cpp
-    src/floor.cpp
-    src/dungeon.cpp
-    src/player.cpp
-    src/Item.cpp
-    src/Inventory.cpp
-    src/Potion.cpp
-    src/CharacterStats.cpp
-    src/Accessory.cpp
-    src/Armor.cpp
-    src/Weapon.cpp
-)
-
-ADD_EXECUTABLE(playerTester
+    tests/inventoryTest.cpp
+    tests/potionTest.cpp
+    tests/actorTest.cpp
+    tests/characterTest.cpp
+    tests/enemyTest.cpp
     tests/playerTest.cpp
-    src/Actor.cpp
-    src/Character.cpp
-    src/Enemy.cpp
-    src/floorTIle.cpp
-    src/floor.cpp
-    src/dungeon.cpp
-    src/player.cpp
-    src/Item.cpp
-    src/Inventory.cpp
-    src/Potion.cpp
-    src/CharacterStats.cpp
-    src/Accessory.cpp
-    src/Armor.cpp
-    src/Weapon.cpp
-)
-
-ADD_EXECUTABLE(tileTester
     tests/tileTest.cpp
-    src/dungeon.cpp
-    src/floor.cpp
-    src/floorTIle.cpp
-    src/Enemy.cpp
-    src/player.cpp
-    src/Character.cpp
-    src/Inventory.cpp
-    src/Item.cpp
-    src/Actor.cpp
-    src/CharacterStats.cpp
-    src/Weapon.cpp
+    tests/enemyTileTest.cpp
 )
 
-ADD_EXECUTABLE(combatTester
-    tests/combatTest.cpp
-    src/Enemy.cpp
-    src/player.cpp
-    src/Character.cpp
-    src/Inventory.cpp
-    src/Item.cpp
-    src/Actor.cpp
-    src/CharacterStats.cpp
-    src/Weapon.cpp
-    src/AIController.cpp
-    src/CombatSystem.cpp
-    src/Potion.cpp
+target_link_libraries(testing
+    PRIVATE
+        game_lib
+        gtest
+        gtest_main
 )
 
-TARGET_LINK_LIBRARIES(tileTester gtest gtest_main)
-
-TARGET_LINK_LIBRARIES(gtesting gtest)
-TARGET_COMPILE_DEFINITIONS(gtesting PRIVATE gtest_disable_pthreads=ON)
+target_compile_definitions(testing PRIVATE gtest_disable_pthreads=ON)

@@ -9,8 +9,5 @@ libenemyTest.a
 enemyTileTester
 libenemyTileTest.a
 lib/
-gtesting
-tileTester
-playerTester
-combatTester
-CombatTester
+testing
+libgame_lib.a
