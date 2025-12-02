@@ -74,7 +74,15 @@ void CombatSystem::resolvePlayerAction(string input) {
         cout << "----Attacking " << enemyList.at(target)->getEnemyType() << "----" << endl;
         playerCharacter->attackEnemy(enemyList.at(target));
     } else if (input == "2") {  // 2 is use item
-        cout << "TO BE IMPLEMENTED" << endl;
+        string itemName;
+        cout << "Select Item: " << endl;
+        cin >> itemName;
+        while (!playerCharacter->getInventory().hasItem(itemName)) {
+            cout << "You don't have this item" << endl;
+            cout << "Select Item: " << endl;
+            cin >> itemName;
+        }
+        playerCharacter->useItem(playerCharacter->getInventory().getItem(itemName));
     } else {  // invalid input
         throw runtime_error("Invalid input");
     }
