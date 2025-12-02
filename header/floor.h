@@ -12,13 +12,13 @@ private:
     int height;
     vector<vector<FloorTile*>> grid;
 public:
-    Floor(int, int, Player&);
+    Floor(int, int, Player&,int);
     ~Floor();
     void generateLevel();
     FloorTile* getTileAt(int, int);
     void randomizeTileContent(int, int);
     void placePlayerStart(Player&);
-    void placePortal();
+    void placePortal(int);
     bool isValidTile(int, int);
     void printGrid(Player);
     int getWidth();

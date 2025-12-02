@@ -132,6 +132,13 @@ void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerS
         cout << "------------------------------------------------------" << endl;
         cout << " Input: ";
         cin >> wait;
+        if(!dungeonIn.isLastFloor()){
+            cout << "go to next floor" << endl;
+            dungeonIn.goToNextFloor();
+        }else{
+            // go to win screen
+            cout << "Last Floor" << endl;
+        }
     }
     else if(currSymbol == 'O'){
         //emptyTile
@@ -649,8 +656,8 @@ int main() {
     
     bool dungeonWon = 0;
     
-    Dungeon dungeon = Dungeon(1); // 1 floor for now
-    dungeon.generateDungeon(3,3,player); // 3x3 for now
+    Dungeon dungeon = Dungeon(5);
+    dungeon.generateDungeon(9,9,player);
     Inventory playerInventory = (3,3);
     //implement a battle prompt screen / entry if a screen
     char userInChar;
@@ -689,7 +696,7 @@ int main() {
         cout << " Movement:" << endl;
         cout << "  w) Up   s) Down   a) Left   d) Right" << endl;
         cout << "" << endl;
-        cout << "  E) Open Inventory         Q) View Character         P) Pause/Save" << endl;
+        cout << "  E) Open Inventory         Q) View Character            P) Pause/Save             L) Leave Game" << endl;
         cout << "------------------------------------------------------" << endl;
         cout << " Input: ";
 
@@ -756,6 +763,8 @@ int main() {
             cout << " Input: ";
             cin >> userInChar;
 
+        }else if(userInChar == 'L'){
+            dungeonWon = 1;
         }else if(userInChar == 'W'){
             if(dungeon.getCurrentFloor().isValidTile(player.getX(),player.getY() - 1)){
                 if(dungeon.getCurrentFloor().getTileAt(player.getX(),player.getY() - 1)->isWalkable()){
@@ -808,7 +817,7 @@ int main() {
                 cout << "Invalid Tile" << endl;
             }
         }else{
-            dungeonWon = 1;
+            cout << "Invalid Input" << endl;
         }
     }while(dungeonWon == 0);
     

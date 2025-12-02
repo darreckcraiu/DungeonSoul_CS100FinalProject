@@ -8,6 +8,8 @@ class CombatSystem {
         CombatSystem(vector<Enemy*>, Player*);
         vector<int> determineTurnOrder();
         bool combatValid();
+        bool allEnemiesDefeated();
+        void printEncounter();
         void startCombat();
     private:
         vector<Enemy*> enemyList;
