@@ -51,10 +51,15 @@ bool CombatSystem::allEnemiesDefeated() {
     return true;
 }
 void CombatSystem::printEncounter() {
-    cout << "Enemies:" << endl;
+    cout << "\nEnemies:" << endl;
     for(int i = 0; i < enemyList.size(); i++) {
-        
+        int currHP = enemyList.at(i)->getEnemyStats().currHealth;
+        if(currHP < 0) currHP = 0;
+        cout << i << ") " << enemyList.at(i)->getEnemyType() << ", HP: " << currHP << "/" << enemyList.at(i)->getEnemyStats().maxHealth;
+        if(currHP == 0) cout << " DEAD";
+        cout << endl;
     }
+    cout << endl;
 }
 void CombatSystem::resolvePlayerAction(string input) {
     if(input == "1") {  // 1 is attack
@@ -82,9 +87,11 @@ void CombatSystem::resolveEnemyAction(Enemy* actingEnemy) {
 void CombatSystem::startCombat() {
     vector<int> turnOrder = determineTurnOrder();
     while(combatValid()) {
+        printEncounter();
         for(int i = 0; i < turnOrder.size(); i++) {
             if (turnOrder.at(i) == -1) {  // it is the player's turn
-                cout << "\n--- PLAYER TURN ---" << endl;
+                printEncounter();
+                cout << "--- PLAYER TURN ---" << endl;
                 cout << "1) Attack\n2) Use Item" << endl;
                 string input;
                 cin >> input;
