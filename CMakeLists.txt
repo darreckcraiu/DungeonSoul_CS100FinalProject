@@ -46,6 +46,11 @@ add_executable(combatTest
 )
 target_link_libraries(combatTest PRIVATE game_lib)
 
+add_executable(enemyDropTester
+    tests/enemyDropsTest.cpp
+)
+target_link_libraries(enemyDropTester PRIVATE game_lib)
+
 target_link_libraries(testing
     PRIVATE
         game_lib
