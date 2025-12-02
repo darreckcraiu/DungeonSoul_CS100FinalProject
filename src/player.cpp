@@ -227,6 +227,16 @@ void Player::attackEnemy(Enemy* enemy) {
     else {
         weapon->applyAttack(enemy);
     }
+    if(enemy->getEnemyStats().currHealth <= 0) {  // you killed the enemy, you get the loot
+        cout << "The enemy " << enemy->getEnemyType() << " has dropped an Item" << endl;
+        Item* newItem = enemy->getMaterialDrop();
+        if(!this->getInventory().itemsAreFull()) {  // inventory is not full
+            cout << "Adding " << newItem->getName() << " x " << newItem->getCount() << " to Inventory" << endl;
+            this->getInventory().addItem(newItem);
+        } else {
+            cout << "Not able to hold any more loot" << endl;
+        }
+    }
 }
 
 void Player::pickupItem(Item* item) {
