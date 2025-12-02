@@ -36,18 +36,37 @@ bool CombatSystem::combatValid() {
         return false;
     }
     for(int i = 0; i < enemyList.size(); i++) {
-        if(enemyList.at(i)->getEnemyStats().currHealth <= 0) {
+        if(allEnemiesDefeated()) {
             return false;
         }
     }
     return true;
+}
+bool CombatSystem::allEnemiesDefeated() {
+    for(int i = 0; i < enemyList.size(); i++) {
+        if(enemyList.at(i)->getEnemyStats().currHealth > 0) {
+            return false;
+        }
+    }
+    return true;
+}
+void CombatSystem::printEncounter() {
+    cout << "\nEnemies:" << endl;
+    for(int i = 0; i < enemyList.size(); i++) {
+        int currHP = enemyList.at(i)->getEnemyStats().currHealth;
+        if(currHP < 0) currHP = 0;
+        cout << i << ") " << enemyList.at(i)->getEnemyType() << ", HP: " << currHP << "/" << enemyList.at(i)->getEnemyStats().maxHealth;
+        if(currHP == 0) cout << " DEAD";
+        cout << endl;
+    }
+    cout << endl;
 }
 void CombatSystem::resolvePlayerAction(string input) {
     if(input == "1") {  // 1 is attack
         int target;
         cout << "Select Target: " << endl;
         cin >> target;
-        while (target < 0 || target >= enemyList.size()) {
+        while (target < 0 || target >= enemyList.size() || enemyList.at(target)->getEnemyStats().currHealth <= 0) {
             cout << "Invalid choice" << endl;
             cout << "Select Target: " << endl;
             cin >> target;
@@ -68,9 +87,11 @@ void CombatSystem::resolveEnemyAction(Enemy* actingEnemy) {
 void CombatSystem::startCombat() {
     vector<int> turnOrder = determineTurnOrder();
     while(combatValid()) {
+        printEncounter();
         for(int i = 0; i < turnOrder.size(); i++) {
             if (turnOrder.at(i) == -1) {  // it is the player's turn
-                cout << "\n--- PLAYER TURN ---" << endl;
+                printEncounter();
+                cout << "--- PLAYER TURN ---" << endl;
                 cout << "1) Attack\n2) Use Item" << endl;
                 string input;
                 cin >> input;
