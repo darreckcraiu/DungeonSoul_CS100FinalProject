@@ -64,6 +64,52 @@ TEST(PlayerConstructorTests, DefaultConstructorPositionIsZero) {
     EXPECT_TRUE(player.getX() == 0 && player.getY() == 0);
 }
 
+TEST(PlayerArmorTests, UnequipArmorMovesToInventory) {
+    Player player;
+    Inventory inv(10);
+
+    Armor helm(Armor::ArmorType::HELM, {{"poisonResistance", 5}}, "Ivy Hat", "Infused with Medusa's power", 1);
+    inv.addItem(&helm);
+    player.setInventory(inv);
+    player.equipArmor(&helm);
+    player.unequipArmor(Armor::HELM);
+
+    EXPECT_TRUE(player.getInventory().hasItem("Ivy Hat") && player.getInventory().getHelm() == nullptr);
+}
+
+TEST(PlayerArmorTests, UnequipArmorFailsMoveToInventoryWhenFull) {
+    Player player;
+    Inventory inv(1);
+
+    Armor helm(Armor::ArmorType::HELM, {{"poisonResistance", 5}}, "Ivy Hat", "Infused with Medusa's power", 1);
+    inv.addItem(&helm);
+    player.setInventory(inv);
+    player.equipArmor(&helm);
+
+    Item item("item", "desc", 1);
+    player.pickupItem(&item); //fill inventory
+    
+    player.unequipArmor(Armor::HELM);
+
+    EXPECT_FALSE(player.getInventory().hasItem("Ivy Hat") && player.getInventory().getHelm() == nullptr);
+}
+
+TEST(PlayerArmorTests, EquipArmorSwapsWhenSlotFilled) {
+    Player player;
+    Inventory inv(1);
+    player.setInventory(inv);
+
+    Armor helm(Armor::ArmorType::HELM, {{"poisonResistance", 5}}, "Ivy Hat", "Infused with Medusa's power", 1);
+    player.pickupItem(&helm);
+    player.equipArmor(&helm);
+
+    Armor newHelm(Armor::ArmorType::HELM, {{"fireResistance", 10}}, "Flame Crown", "Burns with eternal fire", 1);
+    player.pickupItem(&newHelm);    
+    player.equipArmor(&newHelm); //should swap
+
+    EXPECT_TRUE(player.getInventory().hasItem("Ivy Hat") && player.getInventory().getHelm() == &newHelm);
+}
+
 TEST_F(PlayerEXPTests, GainEXP) {
     Player player(0, 0, 1, 0, "Swordsman", "Sword School", growth, "Adam", 0, {}, 0, stats);
     player.gainEXP(150);    

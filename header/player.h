@@ -34,7 +34,12 @@ private:
     void equipChest(Armor* chest);
     void equipLegs(Armor* legs);
     void equipShoes(Armor* shoes);
+    void unequipHelm();
+    void unequipChest();
+    void unequipLegs();
+    void unequipShoes();    
 
+    void swapArmor(Armor* newArmor);
     // implement CharacterStats, Accessory, and Armor
     //equippedWeapon: Armor
     //headArmor: Armor
@@ -67,7 +72,8 @@ public:
 
     void useItem(Item* item);
     void equipAccessory(Accessory* accessory);
-    void equipArmor(Armor* armor); // generic equip armor function
+    void equipArmor(Armor* armor);
+    void unequipArmor(Armor::ArmorType armorType);
     void equipWeapon(Weapon* weapon);
 
     void pickupItem(Item* item);
