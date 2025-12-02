@@ -18,6 +18,8 @@ add_library(game_lib
     src/player.cpp
     src/Potion.cpp
     src/Weapon.cpp
+    src/CombatSystem.cpp
+    src/AIController.cpp
 )
 
 target_include_directories(game_lib PUBLIC include)
@@ -38,6 +40,16 @@ add_executable(testing
     tests/tileTest.cpp
     tests/enemyTileTest.cpp
 )
+
+add_executable(combatTest
+    tests/combatTest.cpp
+)
+target_link_libraries(combatTest PRIVATE game_lib)
+
+add_executable(enemyDropTester
+    tests/enemyDropsTest.cpp
+)
+target_link_libraries(enemyDropTester PRIVATE game_lib)
 
 target_link_libraries(testing
     PRIVATE
