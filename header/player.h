@@ -34,10 +34,10 @@ private:
     void equipChest(Armor* chest);
     void equipLegs(Armor* legs);
     void equipShoes(Armor* shoes);
-    void unequipHelm();
-    void unequipChest();
-    void unequipLegs();
-    void unequipShoes();    
+    bool unequipHelm();
+    bool unequipChest();
+    bool unequipLegs();
+    bool unequipShoes();    
 
     void swapArmor(Armor* newArmor);
     // implement CharacterStats, Accessory, and Armor
