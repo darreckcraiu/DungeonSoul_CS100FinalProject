@@ -36,18 +36,32 @@ bool CombatSystem::combatValid() {
         return false;
     }
     for(int i = 0; i < enemyList.size(); i++) {
-        if(enemyList.at(i)->getEnemyStats().currHealth <= 0) {
+        if(allEnemiesDefeated()) {
             return false;
         }
     }
     return true;
+}
+bool CombatSystem::allEnemiesDefeated() {
+    for(int i = 0; i < enemyList.size(); i++) {
+        if(enemyList.at(i)->getEnemyStats().currHealth > 0) {
+            return false;
+        }
+    }
+    return true;
+}
+void CombatSystem::printEncounter() {
+    cout << "Enemies:" << endl;
+    for(int i = 0; i < enemyList.size(); i++) {
+        
+    }
 }
 void CombatSystem::resolvePlayerAction(string input) {
     if(input == "1") {  // 1 is attack
         int target;
         cout << "Select Target: " << endl;
         cin >> target;
-        while (target < 0 || target >= enemyList.size()) {
+        while (target < 0 || target >= enemyList.size() || enemyList.at(target)->getEnemyStats().currHealth <= 0) {
             cout << "Invalid choice" << endl;
             cout << "Select Target: " << endl;
             cin >> target;
