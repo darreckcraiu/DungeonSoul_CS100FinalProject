@@ -64,6 +64,7 @@ void Player::setInventory(Inventory playerInventory) {
 }
 void Player::setMaxInventorySlots(int MaxInvSlots) {
     maxInventorySlots = MaxInvSlots;
+    playerInventory.setItemsSize(MaxInvSlots);
 }
 void Player::setStats(CharacterStats stats) {
     this->stats = stats;
@@ -106,6 +107,33 @@ void Player::equipAccessory(Accessory* accessory) {
     }
     this->applyStatsFromVector(accessory->statValuePairs);
 }
+
+void Player::unequipAccessory(int slotNumber) {
+    vector<Accessory*>& accessories = playerInventory.getAccessories();
+
+    if (accessories.size() <= 0) {
+        cout << "No accessories are equipped.\n";
+        return;
+    }
+    else if (playerInventory.itemsAreFull()) {
+        cout << "Cannot unequip accessory because inventory is full.\n";
+        return;
+    }
+    
+    int vectorPosition = slotNumber - 1;
+    Accessory* accessory = accessories[vectorPosition];
+    playerInventory.removeAccessory(accessory);
+    playerInventory.addItem(accessory);
+    cout << accessory->getName() << " was unequipped and added to inventory.\n";
+
+    //reverse the stat modifications
+    vector<pair<string, int>> reversedStats;
+    for (const auto& statPair : accessory->statValuePairs) {
+        reversedStats.push_back({statPair.first, -statPair.second});
+    }
+    this->applyStatsFromVector(reversedStats);
+}
+
 void Player::equipWeapon(Weapon* weapon) {
     if (playerInventory.hasItem(weapon->getName()) == false) {
         cout << "Weapon not found in inventory.\n";

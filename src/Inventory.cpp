@@ -132,7 +132,7 @@ void Inventory::printInventory() const {
     cout << " Accessories:\n";
     if (accessories.size() >= 1) {
         for (int i = 0; i < accessories.size(); i++) {
-            cout << "|  " << i + 1 << ") " << accessories[i]->getName() << '\n';
+            cout << "  " << i + 1 << ") " << accessories[i]->getName() << '\n';
         }     
         cout << "\n";   
     }

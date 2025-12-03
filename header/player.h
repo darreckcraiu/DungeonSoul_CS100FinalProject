@@ -73,6 +73,7 @@ public:
 
     void useItem(Item* item);
     void equipAccessory(Accessory* accessory);
+    void unequipAccessory(int slotNumber);
     void equipArmor(Armor* armor);
     void unequipArmor(Armor::ArmorType armorType);
     void equipWeapon(Weapon* weapon);
