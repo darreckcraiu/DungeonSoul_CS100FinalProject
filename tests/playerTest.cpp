@@ -65,7 +65,7 @@ TEST(PlayerConstructorTests, DefaultConstructorPositionIsZero) {
     EXPECT_TRUE(player.getX() == 0 && player.getY() == 0);
 }
 
-TEST(PlayerArmorEquipTests, UnequipArmorMovesToInventory) {
+TEST(PlayerArmorUnequipTests, UnequipArmorMovesToInventory) {
     Player player;
     Inventory inv(10);
 
@@ -78,7 +78,7 @@ TEST(PlayerArmorEquipTests, UnequipArmorMovesToInventory) {
     EXPECT_TRUE(player.getInventory().hasItem("Ivy Hat") && player.getInventory().getHelm() == nullptr);
 }
 
-TEST(PlayerArmorEquipTests, UnequipArmorFailsMoveToInventoryWhenFull) {
+TEST(PlayerArmorUnequipTests, UnequipArmorFailsMoveToInventoryWhenFull) {
     Player player;
     Inventory inv(1);
 
@@ -95,7 +95,7 @@ TEST(PlayerArmorEquipTests, UnequipArmorFailsMoveToInventoryWhenFull) {
     EXPECT_FALSE(player.getInventory().hasItem("Ivy Hat") && player.getInventory().getHelm() == nullptr);
 }
 
-TEST(PlayerArmorEquipTests, EquipArmorSwapsWhenSlotFilled) {
+TEST(PlayerArmorUnequipTests, EquipArmorSwapsWhenSlotFilled) {
     Player player;
     Inventory inv(1);
     player.setInventory(inv);
@@ -111,7 +111,7 @@ TEST(PlayerArmorEquipTests, EquipArmorSwapsWhenSlotFilled) {
     EXPECT_TRUE(player.getInventory().hasItem("Ivy Hat") && player.getInventory().getHelm() == &newHelm);
 }
 
-TEST(PlayerWeaponEquipTests, UnequipWeaponMovesToInventory) {
+TEST(PlayerWeaponUnequipTests, UnequipWeaponMovesToInventory) {
     Player player;
     Inventory inv(10);
 
@@ -124,7 +124,7 @@ TEST(PlayerWeaponEquipTests, UnequipWeaponMovesToInventory) {
     EXPECT_TRUE(player.getInventory().hasItem("Basic Sword"));
 }
 
-TEST(PlayerWeaponEquipTests, UnequipWeaponFailsMoveToInventoryWhenFull) {
+TEST(PlayerWeaponUnequipTests, UnequipWeaponFailsMoveToInventoryWhenFull) {
     Player player;
     Inventory inv(1);
 
@@ -139,7 +139,7 @@ TEST(PlayerWeaponEquipTests, UnequipWeaponFailsMoveToInventoryWhenFull) {
     EXPECT_FALSE(player.getInventory().hasItem("Basic Sword") && !player.getInventory().getWeapon());
 }
 
-TEST(PlayerWeaponEquipTests, EquipWeaponSwapsWhenSlotFilled) {
+TEST(PlayerWeaponUnequipTests, EquipWeaponSwapsWhenSlotFilled) {
     Player player;
     Inventory inv(1);
     player.setInventory(inv);
@@ -153,6 +153,49 @@ TEST(PlayerWeaponEquipTests, EquipWeaponSwapsWhenSlotFilled) {
     player.equipWeapon(&newSword); //should swap
     
     EXPECT_TRUE(player.getInventory().hasItem("Basic Sword") && player.getInventory().getWeapon() == &newSword);
+}
+
+TEST(PlayerAccessoryUnequipTests, UnequipAccessoryMovesToInventory) {
+    Player player;
+    Inventory inv(3,3);
+
+    Accessory acc({{"maxHealth", 20}}, "Health Stone", "Increases max health by 20.", 1);
+    inv.addItem(&acc);
+    player.setInventory(inv);
+    player.equipAccessory(&acc);
+    player.unequipAccessory(1);
+
+    EXPECT_TRUE(player.getInventory().hasItem("Health Stone") && player.getInventory().getAccessories().size() == 0);
+}
+
+TEST(PlayerAccessoryUnequipTests, UnequipAccessorySecondSlot) {
+    Player player;
+    Inventory inv(3,3);
+
+    Accessory acc1({{"maxHealth", 20}}, "Health Stone", "Increases max health by 20.", 1);
+    Accessory acc2({{"dexterity", 15}}, "Speedy Flag", "Increases dexterity by 15.", 1);
+    inv.addItem(&acc1);
+    inv.addItem(&acc2);
+    player.setInventory(inv);
+    player.equipAccessory(&acc1);
+    player.equipAccessory(&acc2);
+    player.unequipAccessory(2);
+
+    EXPECT_TRUE(player.getInventory().hasItem("Speedy Flag") && player.getInventory().getAccessories().size() == 1);
+}
+
+TEST(PlayerAccessoryUnequipTests, UnequipAccessoryFailsMoveToInventoryWhenFull) {
+    Player player;
+    Inventory inv(3,3);
+
+    Accessory acc({{"maxHealth", 20}}, "Health Stone", "Increases max health by 20.", 1);
+    inv.addItem(&acc);
+    player.setInventory(inv);
+    player.equipAccessory(&acc);
+    player.setMaxInventorySlots(0);
+    player.unequipAccessory(1);
+
+    EXPECT_FALSE(player.getInventory().hasItem("Health Stone") && player.getInventory().getAccessories().size() == 0);
 }
 
 TEST_F(PlayerEXPTests, GainEXP) {
