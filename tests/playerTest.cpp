@@ -1,6 +1,7 @@
 #include "gtest/gtest.h"
 #include "../header/player.h"
 #include "../header/CharacterStats.h"
+#include "../header/Weapon.h"
 #include <vector>
 using namespace std;
 
@@ -64,7 +65,7 @@ TEST(PlayerConstructorTests, DefaultConstructorPositionIsZero) {
     EXPECT_TRUE(player.getX() == 0 && player.getY() == 0);
 }
 
-TEST(PlayerArmorTests, UnequipArmorMovesToInventory) {
+TEST(PlayerArmorEquipTests, UnequipArmorMovesToInventory) {
     Player player;
     Inventory inv(10);
 
@@ -77,7 +78,7 @@ TEST(PlayerArmorTests, UnequipArmorMovesToInventory) {
     EXPECT_TRUE(player.getInventory().hasItem("Ivy Hat") && player.getInventory().getHelm() == nullptr);
 }
 
-TEST(PlayerArmorTests, UnequipArmorFailsMoveToInventoryWhenFull) {
+TEST(PlayerArmorEquipTests, UnequipArmorFailsMoveToInventoryWhenFull) {
     Player player;
     Inventory inv(1);
 
@@ -94,7 +95,7 @@ TEST(PlayerArmorTests, UnequipArmorFailsMoveToInventoryWhenFull) {
     EXPECT_FALSE(player.getInventory().hasItem("Ivy Hat") && player.getInventory().getHelm() == nullptr);
 }
 
-TEST(PlayerArmorTests, EquipArmorSwapsWhenSlotFilled) {
+TEST(PlayerArmorEquipTests, EquipArmorSwapsWhenSlotFilled) {
     Player player;
     Inventory inv(1);
     player.setInventory(inv);
@@ -108,6 +109,50 @@ TEST(PlayerArmorTests, EquipArmorSwapsWhenSlotFilled) {
     player.equipArmor(&newHelm); //should swap
 
     EXPECT_TRUE(player.getInventory().hasItem("Ivy Hat") && player.getInventory().getHelm() == &newHelm);
+}
+
+TEST(PlayerWeaponEquipTests, UnequipWeaponMovesToInventory) {
+    Player player;
+    Inventory inv(10);
+
+    Weapon sword({{"currHealth", -20}}, "Basic Sword", "Regular damage: 20", 1);
+    inv.addItem(&sword);
+    player.setInventory(inv);
+    player.equipWeapon(&sword);
+    player.unequipWeapon();
+
+    EXPECT_TRUE(player.getInventory().hasItem("Basic Sword"));
+}
+
+TEST(PlayerWeaponEquipTests, UnequipWeaponFailsMoveToInventoryWhenFull) {
+    Player player;
+    Inventory inv(1);
+
+    Weapon sword({{"currHealth", -20}}, "Basic Sword", "Regular damage: 20", 1);
+    inv.addItem(&sword);
+    player.setInventory(inv);
+    player.equipWeapon(&sword);
+
+    player.getInventory().setItemsSize(0);
+    player.unequipWeapon();
+
+    EXPECT_FALSE(player.getInventory().hasItem("Basic Sword") && !player.getInventory().getWeapon());
+}
+
+TEST(PlayerWeaponEquipTests, EquipWeaponSwapsWhenSlotFilled) {
+    Player player;
+    Inventory inv(1);
+    player.setInventory(inv);
+
+    Weapon sword({{"currHealth", -20}}, "Basic Sword", "Regular damage: 20", 1);
+    player.pickupItem(&sword);
+    player.equipWeapon(&sword);
+
+    Weapon newSword({{"currHealth", -57}}, "Better Sword", "Regular damage: 57", 1);
+    player.pickupItem(&newSword);    
+    player.equipWeapon(&newSword); //should swap
+    
+    EXPECT_TRUE(player.getInventory().hasItem("Basic Sword") && player.getInventory().getWeapon() == &newSword);
 }
 
 TEST_F(PlayerEXPTests, GainEXP) {

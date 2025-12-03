@@ -111,10 +111,56 @@ void Player::equipWeapon(Weapon* weapon) {
         cout << "Weapon not found in inventory.\n";
         return;
     }
-    playerInventory.setWeapon(weapon);
-    cout << "Equipping weapon: " << weapon->getName() << "\n";
-    playerInventory.removeItem(weapon);
+
+    if (playerInventory.getWeapon()) {
+        swapWeapon(weapon);
+        return;
+    }
+    else {
+        playerInventory.setWeapon(weapon);
+        cout << "Equipping weapon: " << weapon->getName() << "\n";
+        playerInventory.removeItem(weapon);
+    }
 }
+
+void Player::unequipWeapon() {
+    Weapon* weapon = playerInventory.getWeapon();
+    
+    if (weapon) {
+        if (playerInventory.itemsAreFull()) {
+            cout << "Cannot unequip weapon because inventory is full.\n";
+        }
+        else {
+            playerInventory.addItem(weapon);
+            playerInventory.setWeapon(nullptr);
+            cout << "Weapon was unequipped and added to inventory.\n";
+        }
+    }
+    else {
+        cout << "No weapon is equipped.\n";
+    }
+}
+
+void Player::swapWeapon(Weapon* newWeapon) {
+    if (newWeapon) {
+        Weapon* currentWeapon = playerInventory.getWeapon();
+
+        if (currentWeapon) {
+            //temporarily increase inventory size by 1 to allow swap
+            int originalSize = playerInventory.getItemsSize();
+            playerInventory.setItemsSize(originalSize + 1);
+            
+            unequipWeapon();
+            equipWeapon(newWeapon);
+
+            //restore original inventory size
+            playerInventory.setItemsSize(originalSize);
+            
+            cout << "- Swapped out " << currentWeapon->getName() << " for " << newWeapon->getName() << ".\n";
+        }
+    }
+}
+
 void Player::equipArmor(Armor* armor) {
     if (armor == nullptr) {
         cout << "Invalid armor provided.\n";
