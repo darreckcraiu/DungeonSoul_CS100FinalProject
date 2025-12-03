@@ -122,25 +122,132 @@ void Player::equipArmor(Armor* armor) {
     }
 
     cout << "Equipping armor: " << armor->getName() << "\n";
-    
+    bool successful = true;
     switch (armor->type) {
         case Armor::HELM:
-            equipHelm(armor);
+            if (playerInventory.getHelm() == nullptr) 
+                equipHelm(armor);
+            else {
+                swapArmor(armor);
+                return;
+            }
             break;
         case Armor::CHEST:
-            equipChest(armor);
+            if (playerInventory.getChest() == nullptr) 
+                equipChest(armor);
+            else {
+                swapArmor(armor);
+                return;
+            }
             break;
         case Armor::LEGS:
-            equipLegs(armor);
+            if (playerInventory.getLegs() == nullptr) 
+                equipLegs(armor);
+            else {
+                swapArmor(armor);
+                return;
+            }
             break;
         case Armor::SHOES:
-            equipShoes(armor);
+            if (playerInventory.getShoes() == nullptr) 
+                equipShoes(armor);
+            else {
+                swapArmor(armor);
+                return;
+            }
             break;
         default:
             cout << "Unknown armor type.\n";
+            successful = false;
             break;
     }
+    if (successful) {
+        if (armor->statValuePairs.empty()) {
+            cout << armor->getName() << " has no stat modifications.\n";
+            return; //need to figure out why when swapping the stats are applied twice
+        }
+            this->applyStatsFromVector(armor->statValuePairs);
+    }
 }
+
+void Player::unequipArmor(Armor::ArmorType armorType) {    
+    bool successful = true;
+    Armor* armor = nullptr;
+    switch (armorType) {
+        case Armor::HELM:
+            armor = playerInventory.getHelm();
+            successful = unequipHelm();
+            break;
+        case Armor::CHEST:
+            armor = playerInventory.getChest();
+            successful = unequipChest();
+            break;
+        case Armor::LEGS:
+            armor = playerInventory.getLegs();
+            successful = unequipLegs();
+            break;
+        case Armor::SHOES:
+            armor = playerInventory.getShoes();
+            successful = unequipShoes();
+            break;
+        default:
+            cout << "Unknown armor type.\n";
+            successful = false;
+            break;
+    }
+    if (successful && armor) {
+        if (armor->statValuePairs.empty()) {
+            cout << "Armor piece had no stat modifications.\n";
+            return;
+        }
+        else {
+            //reverse the stat modifications
+            vector<pair<string, int>> reversedStats;
+            for (const auto& statPair : armor->statValuePairs) {
+                reversedStats.push_back({statPair.first, -statPair.second});
+            }
+            this->applyStatsFromVector(reversedStats);
+        }            
+    }
+}
+
+void Player::swapArmor(Armor* newArmor) {
+    if (newArmor) {
+        Armor* currentArmor = nullptr;
+        switch (newArmor->type) {
+            case Armor::HELM:
+                currentArmor = playerInventory.getHelm();
+                break;
+            case Armor::CHEST:
+                currentArmor = playerInventory.getChest();
+                break;
+            case Armor::LEGS:
+                currentArmor = playerInventory.getLegs();
+                break;
+            case Armor::SHOES:
+                currentArmor = playerInventory.getShoes();
+                break;
+            default:
+                cout << "Unknown armor type for swapping.\n";
+                return;
+        }
+
+        if (currentArmor) {
+            //temporarily increase inventory size by 1 to allow swap
+            int originalSize = playerInventory.getItemsSize();
+            playerInventory.setItemsSize(originalSize + 1);
+            
+            unequipArmor(currentArmor->type);
+            equipArmor(newArmor);
+
+            //restore original inventory size
+            playerInventory.setItemsSize(originalSize);
+            
+            cout << "- Swapped out " << currentArmor->getName() << " for " << newArmor->getName() << ".\n";
+        }
+    }
+}
+
 void Player::equipHelm(Armor* helm) {
 if (playerInventory.hasItem(helm->getName()) == false) {
         cout << "Helm not found in inventory.\n";
@@ -148,12 +255,25 @@ if (playerInventory.hasItem(helm->getName()) == false) {
     }
     playerInventory.setHelm(helm);
     playerInventory.removeItem(helm);
-    
-    if (helm->statValuePairs.empty()) {
-        cout << "Helm has no stat modifications.\n";
-        return;
+}
+bool Player::unequipHelm() {
+    Armor* armor = playerInventory.getHelm();
+    if (armor) {
+        if (playerInventory.itemsAreFull()) {
+            cout << "Cannot unequip helm because inventory is full.\n";
+            return false;
+        }
+        else {
+            playerInventory.addItem(armor);
+            playerInventory.setHelm(nullptr);
+            cout << "Helm was unequipped and added to inventory.\n";
+            return true;
+        }
     }
-    this->applyStatsFromVector(helm->statValuePairs);
+    else {
+        cout << "No helm is equipped.\n";
+        return false;
+    }
 }
 void Player::equipChest(Armor* chest) {
     if (playerInventory.hasItem(chest->getName()) == false) {
@@ -162,12 +282,25 @@ void Player::equipChest(Armor* chest) {
     }
     playerInventory.setChest(chest);
     playerInventory.removeItem(chest);
-    
-    if (chest->statValuePairs.empty()) {
-        cout << "Chest armor has no stat modifications.\n";
-        return;
+}
+bool Player::unequipChest() {
+    Armor* armor = playerInventory.getChest();
+    if (armor) {
+        if (playerInventory.itemsAreFull()) {
+            cout << "Cannot unequip chest because inventory is full.\n";
+            return false;
+        }
+        else {
+            playerInventory.addItem(armor);
+            playerInventory.setChest(nullptr);
+            cout << "Chest was unequipped and added to inventory.\n";
+            return true;
+        }
     }
-    this->applyStatsFromVector(chest->statValuePairs);
+    else {
+        cout << "No chest is equipped.\n";
+        return false;
+    }
 }
 void Player::equipLegs(Armor* legs) {
     if (playerInventory.hasItem(legs->getName()) == false) {
@@ -176,12 +309,25 @@ void Player::equipLegs(Armor* legs) {
     }
     playerInventory.setLegs(legs);
     playerInventory.removeItem(legs);
-    
-    if (legs->statValuePairs.empty()) {
-        cout << "Leg armor has no stat modifications.\n";
-        return;
+}
+bool Player::unequipLegs() {
+    Armor* armor = playerInventory.getLegs();
+    if (armor) {
+        if (playerInventory.itemsAreFull()) {
+            cout << "Cannot unequip legs because inventory is full.\n";
+            return false;
+        }
+        else {
+            playerInventory.addItem(armor);
+            playerInventory.setLegs(nullptr);
+            cout << "Legs were unequipped and added to inventory.\n";
+            return true;
+        }
     }
-    this->applyStatsFromVector(legs->statValuePairs);
+    else {
+        cout << "No legs are equipped.\n";
+        return false;
+    }
 }
 void Player::equipShoes(Armor* shoes) {
     if (playerInventory.hasItem(shoes->getName()) == false) {
@@ -190,12 +336,25 @@ void Player::equipShoes(Armor* shoes) {
     }
     playerInventory.setShoes(shoes);
     playerInventory.removeItem(shoes);
-    
-    if (shoes->statValuePairs.empty()) {
-        cout << "Shoes has no stat modifications.\n";
-        return;
+}
+bool Player::unequipShoes() {
+    Armor* armor = playerInventory.getShoes();
+    if (armor) {
+        if (playerInventory.itemsAreFull()) {
+            cout << "Cannot unequip shoes because inventory is full.\n";
+            return false;
+        }
+        else {
+            playerInventory.addItem(armor);
+            playerInventory.setShoes(nullptr);
+            cout << "Shoes were unequipped and added to inventory.\n";
+            return true;
+        }
     }
-    this->applyStatsFromVector(shoes->statValuePairs);
+    else {
+        cout << "No shoes are equipped.\n";
+        return false;
+    }
 }
 void Player::applyStatsFromVector(const vector<pair<string, int>>& statValuePairs) {
     for (const auto& statValuePair : statValuePairs) {
