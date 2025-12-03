@@ -94,6 +94,11 @@ Accessory* Inventory::getAccessory(const std::string& name) {
     return nullptr;
 }
 
+vector<Accessory*>& Inventory::getAccessories() {
+    return this->accessories;
+}
+
+
 bool Inventory::hasItem(const std::string& name) const {
     auto it = items.begin(); //iterator for the items vector
     for (; it != items.end(); it++) {

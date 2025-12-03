@@ -41,6 +41,8 @@
 
         int getItemsSize() const;
         int getAccessoriesSize() const;
+        vector<Accessory*>& getAccessories();
+
         Armor* getHelm() const;
         Armor* getChest() const;
         Armor* getLegs() const;
