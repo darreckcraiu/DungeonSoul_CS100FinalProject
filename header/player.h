@@ -40,6 +40,7 @@ private:
     bool unequipShoes();    
 
     void swapArmor(Armor* newArmor);
+    void swapWeapon(Weapon* newWeapon);
     // implement CharacterStats, Accessory, and Armor
     //equippedWeapon: Armor
     //headArmor: Armor
@@ -75,6 +76,7 @@ public:
     void equipArmor(Armor* armor);
     void unequipArmor(Armor::ArmorType armorType);
     void equipWeapon(Weapon* weapon);
+    void unequipWeapon();
 
     void pickupItem(Item* item);
 
