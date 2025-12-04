@@ -772,6 +772,9 @@ int main() {
 
 
                     screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
+                    if(dungeon.getCurrentFloor().getTileAt(player.getY(), player.getX())->getSymbol() != 'B'){
+                    dungeon.getCurrentFloor().setTileEmpty(player.getX(),player.getY());
+                    }
                 }else{
                     cout << "Can't go there" << endl;
                 }
@@ -784,6 +787,9 @@ int main() {
                     player.setPosition(player.getX() - 1,player.getY());
 
                     screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
+                    if(dungeon.getCurrentFloor().getTileAt(player.getY(), player.getX())->getSymbol() != 'B'){
+                    dungeon.getCurrentFloor().setTileEmpty(player.getX(),player.getY());
+                    }
                 }else{
                     cout << "Can't go there" << endl;
                 }
@@ -797,6 +803,9 @@ int main() {
 
 
                     screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
+                    if(dungeon.getCurrentFloor().getTileAt(player.getY(), player.getX())->getSymbol() != 'B'){
+                    dungeon.getCurrentFloor().setTileEmpty(player.getX(),player.getY());
+                    }
                 }else{
                     cout << "Can't go there" << endl;
                 }
@@ -810,6 +819,11 @@ int main() {
 
 
                     screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
+
+                    if(dungeon.getCurrentFloor().getTileAt(player.getY(), player.getX())->getSymbol() != 'B'){
+                    dungeon.getCurrentFloor().setTileEmpty(player.getX(),player.getY());
+                    }
+                    
                 }else{
                     cout << "Can't go there" << endl;
                 }

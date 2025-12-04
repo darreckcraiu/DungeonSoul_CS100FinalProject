@@ -42,6 +42,12 @@ FloorTile* Floor::getTileAt(int row, int column){
     return grid.at(row).at(column);
 }
 
+void Floor::setTileEmpty(int column, int  row){
+    EmptyTile* tile = new EmptyTile;
+    grid.at(row).at(column) = tile;
+}
+
+
 void Floor::randomizeTileContent(int row, int column){
     int random_number = rand() % 5 + 1;
     int trapDamage = rand() % 3 + 1;
