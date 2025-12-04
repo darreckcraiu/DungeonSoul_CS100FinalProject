@@ -4,6 +4,11 @@
 #include <string>
 #include <vector>
 #include "Enemy.h"
+#include "Item.hpp"
+#include "Armor.h"
+#include "Weapon.h"
+#include "Potion.h"
+#include "Accessory.h"
 using namespace std;
 
 class FloorTile{
@@ -27,11 +32,6 @@ class EnemyTile: public FloorTile{
 private:
     vector<Enemy*> enemies;
 public:
-    ~EnemyTile() override{
-        for(Enemy* e:enemies){
-            delete e;
-        }
-    }
     bool isWalkable() override;
     char getSymbol() override;
     void setTileEnemies(const vector<Enemy*>&);
@@ -50,12 +50,12 @@ public:
 
 class TreasureTile: public FloorTile{
 private:
-    //vector<Item> treasure;
+    vector<Item*> treasure;
 public:
     bool isWalkable() override;
     char getSymbol() override;
-    //setTreasure(vector<Items>)
-    //getTreasure(): vector<Item>
+    void setTreasure(const vector<Item*>&);
+    vector<Item*>getTreasure();
 };
 
 class NPCTile: public FloorTile{

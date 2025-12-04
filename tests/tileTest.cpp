@@ -19,11 +19,26 @@ TEST(TileTests,createTrapTile){
     EXPECT_EQ(trapTest.getSymbol(),'T');
     EXPECT_EQ(trapTest.getTrapDamage(), 10);
 }
-TEST(TileTests,createTreasureTile){ // add more later
+TEST(TileTests,createTreasureTile){ 
     TreasureTile treasureTest;
     EXPECT_TRUE(treasureTest.isWalkable());
     EXPECT_EQ(treasureTest.getSymbol(),'M');
 }
+
+TEST(TileTests,giveTreasure){
+    TreasureTile treasureTest;
+    vector<Item*> treasure;
+    Armor* helm = new Armor(
+        Armor::ArmorType::HELM, 
+        {{"maxHealth", 20}}, 
+        "Health Helmet", 
+        "Increases max health by 20.", 1
+    );
+    treasure.push_back(helm);
+    treasureTest.setTreasure(treasure);
+    EXPECT_EQ(treasureTest.getTreasure(), treasure);
+}
+
 TEST(TileTests,createNPCTile){ // add more later
     NPCTile NPCTest;
     EXPECT_TRUE(NPCTest.isWalkable());
