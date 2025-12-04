@@ -39,12 +39,8 @@ add_executable(testing
     tests/playerTest.cpp
     tests/tileTest.cpp
     tests/enemyTileTest.cpp
-)
-
-add_executable(combatTest
     tests/combatTest.cpp
 )
-target_link_libraries(combatTest PRIVATE game_lib)
 
 add_executable(enemyDropTester
     tests/enemyDropsTest.cpp
