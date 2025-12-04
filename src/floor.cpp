@@ -43,6 +43,7 @@ FloorTile* Floor::getTileAt(int row, int column){
 }
 
 void Floor::setTileEmpty(int column, int  row){
+    delete grid.at(row).at(column);
     EmptyTile* tile = new EmptyTile;
     grid.at(row).at(column) = tile;
 }
@@ -112,6 +113,7 @@ void Floor::randomizeTileContent(int row, int column){
                 "Regular damage: 20",
                 1
             );
+            treasure.push_back(sword);
         }
         if(rand() % 8 == 5){
             Weapon* staff = new Weapon(
@@ -120,6 +122,7 @@ void Floor::randomizeTileContent(int row, int column){
                 "Regular damage: 20",
                 1
             );
+            treasure.push_back(staff);
         }
         if(rand() % 8 == 6){
             Weapon* hammer = new Weapon(
@@ -128,6 +131,7 @@ void Floor::randomizeTileContent(int row, int column){
                 "Regular damage: 20",
                 1
             );
+            treasure.push_back(hammer);
         }
         if(rand() % 8 == 7){
             Weapon* dagger = new Weapon(
@@ -136,6 +140,7 @@ void Floor::randomizeTileContent(int row, int column){
                 "Regular damage: 20",
                 1
             );
+            treasure.push_back(dagger);
         }
         tile->setTreasure(treasure);
         grid.at(row).at(column) = tile;
