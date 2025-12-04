@@ -42,6 +42,13 @@ FloorTile* Floor::getTileAt(int row, int column){
     return grid.at(row).at(column);
 }
 
+void Floor::setTileEmpty(int column, int  row){
+    delete grid.at(row).at(column);
+    EmptyTile* tile = new EmptyTile;
+    grid.at(row).at(column) = tile;
+}
+
+
 void Floor::randomizeTileContent(int row, int column){
     int random_number = rand() % 5 + 1;
     int trapDamage = rand() % 3 + 1;
@@ -54,6 +61,88 @@ void Floor::randomizeTileContent(int row, int column){
         grid[row][column] = tile;
     }else if(random_number == 3){
         TreasureTile* tile = new TreasureTile;
+        vector<Item*> treasure;
+        if(rand() % 2 == 0){
+            Potion* potion = new Potion(rand() % 50 + 25, rand() % 3 + 1);
+            treasure.push_back(potion);
+        }
+        if(rand() % 8 == 0){
+            Armor* chest = new Armor(
+                Armor::ArmorType::CHEST, 
+                {{"maxHealth", rand() % 50 + 10}}, 
+                "Health Helmet", 
+                "Increases max health by "  + to_string(rand() % 50 + 10 ) + ".",
+                1
+            );
+            treasure.push_back(chest);
+        }
+        if(rand() % 8 == 1){
+            Armor* legs = new Armor(
+                Armor::ArmorType::LEGS, 
+                {{"maxHealth", rand() % 30 + 5}}, 
+                "Health Helmet", 
+                "Increases max health by " + to_string(rand() % 30 + 5 ) + ".",
+                1
+            );
+            treasure.push_back(legs);
+        }
+        if(rand() % 8 == 2){
+            Armor* shoes = new Armor(
+                Armor::ArmorType::SHOES, 
+                {{"maxHealth", rand() % 10 + 1}}, 
+                "Health Helmet", 
+                "Increases max health by " + to_string(rand() % 10 + 1 ) + ".",
+                1
+            );
+            treasure.push_back(shoes);
+        }
+        if(rand() % 8 == 3){
+            Armor* helm = new Armor(
+                Armor::ArmorType::HELM, 
+                {{"maxHealth", rand() % 25 + 5}}, 
+                "Health Helmet", 
+                "Increases max health by " + to_string(rand() % 25 + 5 ) + ".",
+                1
+            );
+            treasure.push_back(helm);
+        }
+        if(rand() % 8 == 4){
+            Weapon* sword = new Weapon(
+                {{"currHealth", -20}}, 
+                "Basic Sword", 
+                "Regular damage: 20",
+                1
+            );
+            treasure.push_back(sword);
+        }
+        if(rand() % 8 == 5){
+            Weapon* staff = new Weapon(
+                {{"currHealth", -20}}, 
+                "Basic Sword", 
+                "Regular damage: 20",
+                1
+            );
+            treasure.push_back(staff);
+        }
+        if(rand() % 8 == 6){
+            Weapon* hammer = new Weapon(
+                {{"currHealth", -20}}, 
+                "Basic Sword", 
+                "Regular damage: 20",
+                1
+            );
+            treasure.push_back(hammer);
+        }
+        if(rand() % 8 == 7){
+            Weapon* dagger = new Weapon(
+                {{"currHealth", -20}}, 
+                "Basic Sword", 
+                "Regular damage: 20",
+                1
+            );
+            treasure.push_back(dagger);
+        }
+        tile->setTreasure(treasure);
         grid.at(row).at(column) = tile;
     }else if(random_number == 4){
         EmptyTile* tile = new EmptyTile;

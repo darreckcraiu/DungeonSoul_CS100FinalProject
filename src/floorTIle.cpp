@@ -61,6 +61,14 @@ char TreasureTile::getSymbol(){
     return 'M';
 }
 
+void TreasureTile::setTreasure(const vector<Item*>& treasure){
+    this->treasure = treasure;
+}
+
+vector<Item*> TreasureTile::getTreasure(){
+    return treasure;
+}
+
 bool NPCTile::isWalkable(){
     return Walkable;
 }
