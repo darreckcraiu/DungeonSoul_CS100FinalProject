@@ -19,7 +19,6 @@ public:
     int getCurrentFloorIndex();
     void goToNextFloor();
     bool isLastFloor();
-    void printFloor(Player);
 };
 
 #endif
