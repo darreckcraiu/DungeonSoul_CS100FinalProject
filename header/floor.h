@@ -23,6 +23,7 @@ public:
     void printGrid(Player);
     int getWidth();
     int getHeight();
+    void setTileEmpty(int row, int column);
 
 };
 
