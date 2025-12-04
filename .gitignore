@@ -11,5 +11,4 @@ libenemyTileTest.a
 lib/
 testing
 libgame_lib.a
-combatTest
 enemyDropTester
