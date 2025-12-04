@@ -52,6 +52,11 @@ class TreasureTile: public FloorTile{
 private:
     vector<Item*> treasure;
 public:
+    ~TreasureTile() {
+        for (auto item : treasure) {
+            delete item;
+        }
+    }
     bool isWalkable() override;
     char getSymbol() override;
     void setTreasure(const vector<Item*>&);
