@@ -56,9 +56,15 @@ public:
     void levelUp(int);
     void gainEXP(int);
     void adjustStatsForLevel();
+    
     void printStats();
     void openInventory();
     void printEquipment();  // TO BE DEVELOPED
+
+
+    void levelUp(int, CharacterStats&);
+    void gainEXP(int, CharacterStats&);
+    void adjustStatsForLevel(CharacterStats&);
 
     int getX();
     int getY();

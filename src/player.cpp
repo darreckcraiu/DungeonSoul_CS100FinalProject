@@ -533,6 +533,7 @@ void Player::processInput (const string& input) {
         cout << "Equiped Items: NOTE: printEquipment() is to be developed" << endl;
     }
 }
+
 void Player::levelUp(int levels) {
     level += levels;
     adjustStatsForLevel();
@@ -591,6 +592,8 @@ void Player::adjustStatsForLevel() {
 
     previousLevel = level;
 }
+
+
 void Player::printStats() {
     cout << "Name: " << name << endl;
     cout << "Level: " << level << endl;
@@ -609,3 +612,82 @@ void Player::printStats() {
 void Player::openInventory() {
     playerInventory.printInventory();
 }
+
+
+
+
+
+
+
+
+
+
+void Player::levelUp(int levels, CharacterStats& cSS) {
+    level += levels;
+    adjustStatsForLevel(cSS);
+}
+void Player::gainEXP(int XP, CharacterStats& cS) {
+    EXP += XP;
+    if(XP < EXPToNextLevel) {
+        EXPToNextLevel -= XP;
+    } else if(XP == EXPToNextLevel) {
+        levelUp(1, cS);
+        EXPToNextLevel = level*100;  // this EXPToNextLevel is just temporary and up to change
+    } else {
+        while(XP > EXPToNextLevel) {
+            levelUp(1, cS);
+            XP -= EXPToNextLevel;
+            EXPToNextLevel = level*100;
+        }
+    }
+}
+void Player::adjustStatsForLevel(CharacterStats& stats) {
+    int diff = level - previousLevel;
+    if (diff == 0) return;  // if there is no level difference then there is no need to adjust stats;
+    
+
+    stats.setMaxHealth(stats.getMaxHealth() + diff);
+    stats.setCurrHealth(stats.getCurrHealth() + diff);
+    stats.setVigor(stats.getVigor() + diff);
+    stats.setPhysicalDef(stats.getPhysicalDef() + diff);
+    stats.setMagicalPower(stats.getMagicalPower() + diff);
+    stats.setMagicalDef(stats.getMagicalDef() + diff);
+    stats.setImmunity(stats.getImmunity() + diff);
+    stats.setAgility(stats.getAgility() + diff);
+    stats.setStrength(stats.getStrength() + diff);
+    stats.setStamina(stats.getStamina() + diff);
+    stats.setPierceResistance(stats.getPierceResistance() + diff);
+    stats.setBluntResistance(stats.getBluntResistance() + diff);
+    stats.setSlashResistance(stats.getSlashResistance() + diff);
+    stats.setFireAffinity(stats.getFireAffinity() + diff);
+    stats.setEarthAffinity(stats.getEarthAffinity() + diff);
+    stats.setWaterAffinity(stats.getWaterAffinity() + diff);
+    stats.setWindAffinity(stats.getWindAffinity() + diff);
+    stats.setLightningAffinity(stats.getLightningAffinity() + diff);
+    stats.setFireResistance(stats.getFireResistance() + diff);
+    stats.setEarthResistance(stats.getEarthResistance() + diff);
+    stats.setWaterResistance(stats.getWaterResistance() + diff);
+    stats.setWindResistance(stats.getWindResistance() + diff);
+    stats.setLightningResistance(stats.getLightningResistance() + diff);
+    stats.setPoisonResistance(stats.getPoisonResistance() + diff);
+    stats.setSleepResistance(stats.getSleepResistance() + diff);
+    stats.setParalysisResistance(stats.getParalysisResistance() + diff);
+    stats.setStatResistance(stats.getStatResistance() + diff);
+    stats.setDexterity(stats.getDexterity() + diff);
+    stats.setSpeed(stats.getSpeed() + diff);
+
+
+    stats.setVigor(stats.getStrength() + stats.getStamina());
+    stats.setPhysicalDef(stats.getPierceResistance() + stats.getBluntResistance() + stats.getSlashResistance());
+    int tempSum = stats.getFireResistance() + stats.getEarthResistance() + stats.getWaterResistance() + stats.getWindResistance() + stats.getLightningResistance();
+    stats.setMagicalDef(tempSum / 5);
+    tempSum = stats.getPoisonResistance() + stats.getSleepResistance() + stats.getParalysisResistance() + stats.getStatResistance();
+    stats.setImmunity(tempSum / 4);
+    stats.setAgility((stats.getDexterity() + stats.getSpeed() ) / 2);
+    tempSum = stats.getFireAffinity() + stats.getEarthAffinity() + stats.getWaterAffinity() + stats.getWindAffinity() + stats.getLightningAffinity();
+    stats.setMagicalPower(tempSum / 2);
+    
+
+    previousLevel = level;
+}
+

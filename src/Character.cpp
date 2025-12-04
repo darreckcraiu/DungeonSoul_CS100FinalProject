@@ -1,5 +1,6 @@
 #include "../header/Character.h"
 
+
 using namespace std;
 
 Character::Character(): level(1), previousLevel(1) {}

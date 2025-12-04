@@ -2,12 +2,22 @@
 #include "../header/dungeon.h"
 #include "../header/Inventory.hpp"
 #include "../header/CharacterStats.h"
+#include "../header/Enemy.h"
+#include "../header/AIController.h"
 #include <ctime>
 #include <cstdlib>
 // bring std names (cout, endl) into the global namespace
 using namespace std;
 
+void gameOverLoss(){
+    cout << "------------------------------------------------------" << endl;
+    cout << "Game Over" << endl;
+    cout << "You fall in the depths of the Dungeon." << endl;
+    cout << "------------------------------------------------------" << endl;
+    cout << "Restart Game to Start again" << endl;
+    cout << "------------------------------------------------------" << endl;
 
+}
 void trapScreen(CharacterStats& playerSSIn){
     int rC = (rand() % 100) + 1; // 1 - 100
     rC += playerSSIn.getAgility();
@@ -31,6 +41,7 @@ void trapScreen(CharacterStats& playerSSIn){
         cout << "------------------------------------------------------" << endl;
         cout << "Trap Tile: AMAZING output" << endl;
         cout << "------------------------------------------------------" << endl;
+        
     }
     cout << " 0) Continue" << endl;
     cout << "------------------------------------------------------" << endl;
@@ -40,8 +51,12 @@ void trapScreen(CharacterStats& playerSSIn){
 
 }
 
-void battleEncScr(CharacterStats& playerSSIn){
+void battleEncScr(CharacterStats& playerSSIn, Enemy& enemyIn, Player& playerIn, CharacterStats& enemySSIn){
     char wait;
+    bool battleOver = false;
+    std::vector<Enemy*> enemyList; 
+    AIController goblinAI(&enemyIn, &playerIn, enemyList);
+
     cout << "------------------------------------------------------" << endl;
     cout << " Encounter!" << endl;
     cout << " An Enemy ambushes you! (Humanoid family)" << endl;
@@ -90,9 +105,135 @@ void battleEncScr(CharacterStats& playerSSIn){
     cout << " Input: ";
     cin >> wait;
 
+    while(!battleOver){
+
+        int basePlayerDmg = playerSSIn.getStrength();
+        int enemyDefPart  = enemySSIn.getPhysicalDef() / 3;
+        int playerDamage  = basePlayerDmg - enemyDefPart;
+
+        if (playerDamage < 1) {
+            playerDamage = 1;
+        }
+
+        int baseEnemyDmg = enemySSIn.getStrength();
+        int enemyDamage  = baseEnemyDmg - playerSSIn.getPhysicalDef();
+        bool playerFirst = (playerSSIn.getSpeed()  >= enemySSIn.getSpeed());
+        
+        if (enemyDamage < 1) {
+            enemyDamage = 1;
+        }
+//-----------------------------------------------------------------------------------
+            //enemyStats.setCurrHealth(enemyStats.getCurrHealth() - playerDamage);
+        
+        
+         auto playerTurn = [&]() {
+            cout << "------------------------------------------------------" << endl;
+            cout << "Battle" << endl;
+            cout << "Enemy: " << enemyIn.getEnemyType() << " HP: " << enemySSIn.getCurrHealth() << " Family: " << enemyIn.getFamily() << endl;
+            cout << "You: " << playerIn.getClass() << "/" << playerIn.getClassSchool()  << " (LV "<< playerIn.getLevel() << ") " << " HP: " << playerSSIn.getCurrHealth() <<  "/" << playerSSIn.getMaxHealth() << endl;
+            cout << "Actions:" << endl;
+            cout << "1) Attack (Slash)     2) Skill (Need to implement)     3) Defend (+PhysDef)" << endl << "4) Special (Crit Focus)" << endl << endl;
+            
+            cout << "Notes: Crit chance from Dex; damage = base + mods − resistances." << endl;
+            cout << "NOT BEING CARFUL MEANS FAILURE" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << "Input: ";
+            cin >> wait;
+
+            if(wait == '1'){
+            enemySSIn.setCurrHealth(enemySSIn.getCurrHealth() - playerDamage);
+            cout << "------------------------------------------------------" << endl;
+            cout << "You attack the " << enemyIn.getEnemyType()
+                 << " for " << playerDamage << " damage!" << endl;
+            }else if(wait == '2'){
+
+            }
+            else if(wait == '3'){
+                int increasePhys = rand() % 5 + 1;
+                playerSSIn.setPhysicalDef(playerSSIn.getPhysicalDef() + increasePhys); 
+                 cout << "------------------------------------------------------" << endl;
+                cout << "You increase phys defences by  " << increasePhys << endl;
+            }
+            else if(wait == '4'){
+
+            }
+
+            if (enemySSIn.getCurrHealth() <= 0) {
+                enemySSIn.setCurrHealth(0);
+                cout << "The " << enemyIn.getEnemyType() << " was defeated!" << endl;
+                cout << "You gained " << enemyIn.getEXPDrop() * 15 << " EXP." << endl;
+                //cout << "You Leveled UP" << endl;
+                playerIn.gainEXP(enemyIn.getEXPDrop() * 15, playerSSIn);
+
+                //Need to give the player xp
+                cout << "------------------------------------------------------" << endl;
+                cout << " 0) Continue" << endl;
+                cout << "------------------------------------------------------" << endl;
+                cout << " Input: ";
+                cin >> wait;
+                battleOver = true;     // enemy died
+                return;
+                }
+        };
+        auto enemyTurn = [&]() {
+            if (enemySSIn.getCurrHealth() <= 0) return;  // already dead
+
+            playerSSIn.setCurrHealth(playerSSIn.getCurrHealth() - enemyDamage);
+              cout << "------------------------------------------------------" << endl;
+            cout << "Enemy attacks you for " << enemyDamage << " damage!" << endl;
+            if (playerSSIn.getCurrHealth() <= 0) {
+                playerSSIn.setCurrHealth(0);
+                gameOverLoss();
+                exit(0);
+            }
+        };
+
+        if (playerFirst) {
+            do{
+            playerTurn();
+            if (battleOver) {
+                continue; // player died
+            }
+            enemyTurn();
+            if (battleOver) {
+                continue; // player died
+            }
+            }while(playerSSIn.getCurrHealth() > 0 && enemySSIn.getCurrHealth() > 0);
+        } else {
+            cout << "(The enemy is faster and moves first!)" << endl;
+            do{
+            enemyTurn();
+            if (battleOver) {
+                continue; // player died
+            }
+            
+            playerTurn();
+            if (battleOver) {
+                continue; // player died
+            }
+             }while(playerSSIn.getCurrHealth() > 0 && enemySSIn.getCurrHealth() > 0);
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+
 }
 
-void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerStatIn, Player& playerIn){
+void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerStatIn, Player& playerIn, Enemy& enemyIn, CharacterStats& enemyStatIn){
     FloorTile* tile = dungeonIn.getCurrentFloor().getTileAt(rowIn, colIn);
     char currSymbol = tile->getSymbol();
     char wait;
@@ -102,7 +243,7 @@ void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerS
     }
     else if(currSymbol == 'X'){
         //cout << "Enemy Tile" << endl;
-        battleEncScr(playerStatIn);
+        battleEncScr(playerStatIn, enemyIn, playerIn, enemyStatIn);
         //nOW IMPLEMENT A battle scene here 
 
         
@@ -659,9 +800,30 @@ int main() {
     Dungeon dungeon = Dungeon(5);
     dungeon.generateDungeon(9,9,player);
     Inventory playerInventory = (3,3);
-    //implement a battle prompt screen / entry if a screen
+    
     char userInChar;
     
+    //Goblin enemy stats
+    CharacterStats goblinStats;
+    goblinStats.setMaxHealth(8);
+    goblinStats.setCurrHealth(8);
+    goblinStats.setPhysicalDef(4);
+    goblinStats.setVigor(4);
+    goblinStats.setMagicalDef(3);
+    goblinStats.setMagicalPower(2);
+    goblinStats.setImmunity(2);
+    goblinStats.setAgility(7);
+    goblinStats.setStrength(5);
+    goblinStats.setStamina(2);
+    goblinStats.setSpeed(30);
+
+    std::vector<int> goblinGrowth(29,0);
+    Enemy goblin("Humanoid", 10, "Goblin", false, false, 1, goblinGrowth, goblinStats);
+
+    
+
+
+
     do{
         //dungeon.printFloor(player);
         cout << "------------------------------------------------------" << endl;
@@ -771,6 +933,7 @@ int main() {
                     player.setPosition(player.getX(),player.getY() - 1);
 
 
+                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player, goblin, goblinStats);
                     screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
                     if(dungeon.getCurrentFloor().getTileAt(player.getY(), player.getX())->getSymbol() != 'B'){
                     dungeon.getCurrentFloor().setTileEmpty(player.getX(),player.getY());
@@ -786,6 +949,7 @@ int main() {
                 if(dungeon.getCurrentFloor().getTileAt(player.getX() - 1,player.getY())->isWalkable()){
                     player.setPosition(player.getX() - 1,player.getY());
 
+                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player, goblin, goblinStats);
                     screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
                     if(dungeon.getCurrentFloor().getTileAt(player.getY(), player.getX())->getSymbol() != 'B'){
                     dungeon.getCurrentFloor().setTileEmpty(player.getX(),player.getY());
@@ -802,6 +966,7 @@ int main() {
                     player.setPosition(player.getX(),player.getY() + 1);
 
 
+                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player, goblin, goblinStats);
                     screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
                     if(dungeon.getCurrentFloor().getTileAt(player.getY(), player.getX())->getSymbol() != 'B'){
                     dungeon.getCurrentFloor().setTileEmpty(player.getX(),player.getY());
@@ -818,6 +983,7 @@ int main() {
                     player.setPosition(player.getX() + 1,player.getY());
 
 
+                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player, goblin, goblinStats);
                     screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
 
                     if(dungeon.getCurrentFloor().getTileAt(player.getY(), player.getX())->getSymbol() != 'B'){
