@@ -5,7 +5,7 @@ controlledEnemy(controlledEnemy), playerCharacter(playerCharacter), enemyList(en
 
 int AIController::chooseTarget() {
     int r = rand() % 100;
-
+    /*
     if(r < 80) {
         return -1;
     } else {
@@ -15,6 +15,7 @@ int AIController::chooseTarget() {
             }
         }
     }
+        */
     return -1;
 }
 
