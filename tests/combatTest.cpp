@@ -202,36 +202,3 @@ TEST_F(CombatSystemTest, CombatValidIsCorrectWithEnemies) {
     e3->getEnemyStats().currHealth = 0;
     EXPECT_FALSE(simulation->combatValid()) << "If all enemies die combat is no longer valid";
 }
-
-/*
-int main() {
-    // make encounter enemies
-    CharacterStats goblinStats = makeGoblinBaseStats();
-    CharacterStats zombieStats = makeZombieBaseStats();
-    vector<int> goblinGrowthRate(29, 1);
-    vector<int> zombieGrowthRate(29, 1);
-    Enemy* e1 = new Enemy("Humanoid", 1, "Goblin", false, false, 3, goblinGrowthRate, goblinStats);
-    Enemy* e2 = new Enemy("Humanoid", 10, "Goblin", false, false, 3, goblinGrowthRate, goblinStats);
-    Enemy* e3 = new Enemy("Undead", 10, "Zombie", false, false, 2, zombieGrowthRate, zombieStats);
-    vector<Enemy*> encounter;
-    encounter.push_back(e1);
-    encounter.push_back(e2);
-    encounter.push_back(e3);
-    // make player
-    CharacterStats playerStats = makePlayerBaseStats();
-    vector<int> playerGrowthRate(29, 1);
-    Inventory playerInventory(1);
-    Item* healthPotion = new Potion(10, 2);
-    playerInventory.addItem(healthPotion);
-    Player tester(0, 0, 1, 0, "Swordsman", "Swift Sword", playerGrowthRate, "Adam", 0, playerInventory, 0, playerStats);
-    //fight
-    CombatSystem simulation(encounter, &tester);
-    cout << "goblin speed " << e1->getEnemyStats().speed << endl;
-    cout << "goblin2 speed " << e2->getEnemyStats().speed << endl;
-    cout << "zombie speed " << e3->getEnemyStats().speed << endl;
-    cout << "player speed " << tester.getPlayerStats().speed << endl;
-    simulation.startCombat();
-
-    return 0;
-}
-*/
