@@ -17,12 +17,12 @@ CharacterStats makeHumaniodBaseStats() {
             // main stats
             HumaniodBaseStats.setMaxHealth(3);
             HumaniodBaseStats.setCurrHealth(3);
-            HumaniodBaseStats.setVigor(4);
-            HumaniodBaseStats.setPhysicalDef(4);
-            HumaniodBaseStats.setMagicalPower(2);
-            HumaniodBaseStats.setMagicalDef(3);
-            HumaniodBaseStats.setImmunity(2);
-            HumaniodBaseStats.setAgility(7);
+            HumaniodBaseStats.setVigor(8);
+            HumaniodBaseStats.setPhysicalDef(12);
+            HumaniodBaseStats.setMagicalPower(10);
+            HumaniodBaseStats.setMagicalDef(15);
+            HumaniodBaseStats.setImmunity(8);
+            HumaniodBaseStats.setAgility(14);
             // makes up vigor
             HumaniodBaseStats.setStrength(2);
             HumaniodBaseStats.setStamina(6);
@@ -150,22 +150,56 @@ void trapScreen(CharacterStats& playerSSIn){
 
     if(rC <= 50){
         cout << "------------------------------------------------------" << endl; 
-        cout << "Trap Tile: Bad Output" << endl;
+        cout << "Trap Tile: Random Bad Output" << endl;
         cout << "------------------------------------------------------" << endl;
+        rC = (rand() % 4) + 1;
+        if(rC == 1){
+            playerSSIn.setSpeed(playerSSIn.getSpeed() - 2);
+        }else if(rC == 2){
+            playerSSIn.setDexterity(playerSSIn.getDexterity() - 2);
+        }else if(rC == 3){
+            playerSSIn.setStrength(playerSSIn.getStrength() - 2);
+        }else if(rC == 4){
+            playerSSIn.setMaxHealth(playerSSIn.getMaxHealth() - 2);
+        }
        
     }
     else if(rC <= 75){
         cout << "------------------------------------------------------" << endl;
-        cout << "Trap Tile: okay Output" << endl;
+        cout << "Trap Tile: Random Okay Output" << endl;
         cout << "------------------------------------------------------" << endl;
+        rC = (rand() % 4) + 1;
+        if(rC == 1){
+            playerSSIn.setSpeed(playerSSIn.getSpeed() + 1);
+        }else if(rC == 2){
+            playerSSIn.setDexterity(playerSSIn.getDexterity() + 1);
+        }else if(rC == 3){
+            playerSSIn.setStrength(playerSSIn.getStrength() + 1);
+        }else if(rC == 4){
+            playerSSIn.setCurrHealth(playerSSIn.getCurrHealth() + 1);
+        }
     }
     else if(rC <= 100){
         cout << "------------------------------------------------------" << endl;
-        cout << "Trap Tile: Good output" << endl;
+        cout << "Trap Tile: Random Good Output" << endl;
         cout << "------------------------------------------------------" << endl;
+        rC = (rand() % 4) + 1;
+        if(rC == 1){
+            playerSSIn.setSpeed(playerSSIn.getSpeed() + 2);
+        }else if(rC == 2){
+            playerSSIn.setDexterity(playerSSIn.getDexterity() + 2);
+        }else if(rC == 3){
+            playerSSIn.setStrength(playerSSIn.getStrength() + 2);
+        }else if(rC == 4){
+            playerSSIn.setCurrHealth(playerSSIn.getCurrHealth() + 2);
+        }
     }else{
         cout << "------------------------------------------------------" << endl;
-        cout << "Trap Tile: AMAZING output" << endl;
+        cout << "Trap Tile: Random AMAZING output" << endl;
+        playerSSIn.setMaxHealth(playerSSIn.getMaxHealth() + 10);
+        playerSSIn.setCurrHealth(playerSSIn.getMaxHealth());
+        playerSSIn.setStrength(playerSSIn.getStrength() + 5);
+        playerSSIn.setSpeed(playerSSIn.getSpeed() + 5);
         cout << "------------------------------------------------------" << endl;
         
     }
