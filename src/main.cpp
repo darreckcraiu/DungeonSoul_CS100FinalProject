@@ -33,11 +33,7 @@ void brock(){
         // Exit condition
         if (userIn == "bye" || userIn == "Bye" || userIn == "exit") {
             cout << "Random Villager: Aight, see you later!" << endl;
-            cout << "------------------------------------------------------" << endl;
-            cout << " 0) Continue" << endl;
-            cout << "------------------------------------------------------" << endl;
-            cout << " Input: ";
-
+           
             break;
         }
 
@@ -186,7 +182,7 @@ CharacterStats makePlayerBaseStats() {
     cout << "------------------------------------------------------" << endl;
 
 }
-    
+
 void trapScreen(CharacterStats& playerSSIn){
     int rC = (rand() % 100) + 1; // 1 - 100
     rC += playerSSIn.getAgility();
@@ -469,131 +465,6 @@ void battleEncScr(CharacterStats& playerSSIn, Player& playerIn){
 }
 
 
-
-/*
-        int basePlayerDmg = playerSSIn.getStrength();
-        int enemyDefPart  = enemySSIn.getPhysicalDef() / 3;
-        int playerDamage  = basePlayerDmg - enemyDefPart;
-
-        if (playerDamage < 1) {
-            playerDamage = 1;
-        }
-
-        int baseEnemyDmg = enemySSIn.getStrength();
-        int enemyDamage  = baseEnemyDmg - playerSSIn.getPhysicalDef();
-        bool playerFirst = (playerSSIn.getSpeed()  >= enemySSIn.getSpeed());
-        
-        if (enemyDamage < 1) {
-            enemyDamage = 1;
-        }
-//-----------------------------------------------------------------------------------
-            //enemyStats.setCurrHealth(enemyStats.getCurrHealth() - playerDamage);
-        
-        
-         auto playerTurn = [&]() {
-            cout << "------------------------------------------------------" << endl;
-            cout << "Battle" << endl;
-            cout << "Enemy: " << enemyIn.getEnemyType() << " HP: " << enemySSIn.getCurrHealth() << " Family: " << enemyIn.getFamily() << endl;
-            cout << "You: " << playerIn.getClass() << "/" << playerIn.getClassSchool()  << " (LV "<< playerIn.getLevel() << ") " << " HP: " << playerSSIn.getCurrHealth() <<  "/" << playerSSIn.getMaxHealth() << endl;
-            cout << "Actions:" << endl;
-            cout << "1) Attack (Slash)     2) Skill (Need to implement)     3) Defend (+PhysDef)" << endl << "4) Special (Crit Focus)" << endl << endl;
-            
-            cout << "Notes: Crit chance from Dex; damage = base + mods − resistances." << endl;
-            cout << "NOT BEING CARFUL MEANS FAILURE" << endl;
-            cout << "------------------------------------------------------" << endl;
-            cout << "Input: ";
-            cin >> wait;
-
-            if(wait == '1'){
-            enemySSIn.setCurrHealth(enemySSIn.getCurrHealth() - playerDamage);
-            cout << "------------------------------------------------------" << endl;
-            cout << "You attack the " << enemyIn.getEnemyType()
-                 << " for " << playerDamage << " damage!" << endl;
-            }else if(wait == '2'){
-
-            }
-            else if(wait == '3'){
-                int increasePhys = rand() % 5 + 1;
-                playerSSIn.setPhysicalDef(playerSSIn.getPhysicalDef() + increasePhys); 
-                 cout << "------------------------------------------------------" << endl;
-                cout << "You increase phys defences by  " << increasePhys << endl;
-            }
-            else if(wait == '4'){
-
-            }
-
-            if (enemySSIn.getCurrHealth() <= 0) {
-                enemySSIn.setCurrHealth(0);
-                cout << "The " << enemyIn.getEnemyType() << " was defeated!" << endl;
-                cout << "You gained " << enemyIn.getEXPDrop() * 15 << " EXP." << endl;
-                //cout << "You Leveled UP" << endl;
-                playerIn.gainEXP(enemyIn.getEXPDrop() * 15, playerSSIn);
-
-                //Need to give the player xp
-                cout << "------------------------------------------------------" << endl;
-                cout << " 0) Continue" << endl;
-                cout << "------------------------------------------------------" << endl;
-                cout << " Input: ";
-                cin >> wait;
-                battleOver = true;     // enemy died
-                return;
-                }
-        };
-        auto enemyTurn = [&]() {
-            if (enemySSIn.getCurrHealth() <= 0) return;  // already dead
-
-            playerSSIn.setCurrHealth(playerSSIn.getCurrHealth() - enemyDamage);
-              cout << "------------------------------------------------------" << endl;
-            cout << "Enemy attacks you for " << enemyDamage << " damage!" << endl;
-            if (playerSSIn.getCurrHealth() <= 0) {
-                playerSSIn.setCurrHealth(0);
-                gameOverLoss();
-                exit(0);
-            }
-        };
-
-        if (playerFirst) {
-            do{
-            playerTurn();
-            if (battleOver) {
-                continue; // player died
-            }
-            enemyTurn();
-            if (battleOver) {
-                continue; // player died
-            }
-            }while(playerSSIn.getCurrHealth() > 0 && enemySSIn.getCurrHealth() > 0);
-        } else {
-            cout << "(The enemy is faster and moves first!)" << endl;
-            do{
-            enemyTurn();
-            if (battleOver) {
-                continue; // player died
-            }
-            
-            playerTurn();
-            if (battleOver) {
-                continue; // player died
-            }
-             }while(playerSSIn.getCurrHealth() > 0 && enemySSIn.getCurrHealth() > 0);
-
-        }
-
-
-
-*/
-
-
-
-
-
-
-
-
-
-
- 
-
 void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerStatIn, Player& playerIn){
     FloorTile* tile = dungeonIn.getCurrentFloor().getTileAt(rowIn, colIn);
     char currSymbol = tile->getSymbol();
@@ -610,18 +481,46 @@ void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerS
         
     }
     else if(currSymbol == 'M'){
-        cout << "TreasureTile" << endl;
-        cout << "------------------------------------------------------" << endl;
-        cout << " 0) Continue" << endl;
-        cout << "------------------------------------------------------" << endl;
-        cout << " Input: ";
-        cin >> wait;
-        // Now implement a trasure tile here
+        char wait;
+
+    Accessory* stone = nullptr;
+    int rC = (rand() % 3) + 1;
+
+    if (rC == 1) {
+        stone = new Accessory(
+            {{"maxHealth", 20}},
+            "Health Stone",
+            "Increases max health by 20.",
+            1
+        );
+    } else if (rC == 2) {
+        stone = new Accessory(
+            {{"speed", 20}},
+            "Speed Stone",
+            "Increases speed by 20.",
+            1
+        );
+    } else { // rC == 3
+        stone = new Accessory(
+            {{"strength", 20}},
+            "Strength Stone",
+            "Increases strength by 20.",
+            1
+        );
     }
+
+    // Now this pointer stays valid after screenImp returns
+    playerIn.getInventory().addItem(stone);
+    playerIn.equipAccessory(stone);
+
+    cout << "------------------------------------------------------" << endl;
+    cout << " 0) Continue" << endl;
+    cout << "------------------------------------------------------" << endl;
+    cout << " Input: ";
+    cin >> wait;
+}
     else if(currSymbol == 'N'){
         brock();
-        //need an npc to be implemented first
-        cin >> wait;
     }
     else if(currSymbol == 'B'){
         cout << "PortalTile" << endl;
