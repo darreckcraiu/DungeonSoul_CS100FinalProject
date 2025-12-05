@@ -12,5 +12,5 @@ lib/
 testing
 libgame_lib.a
 enemyDropTester
-enemyTileTester
+tileTester
 gtesting
