@@ -4,12 +4,137 @@
 #include "../header/CharacterStats.h"
 #include "../header/Enemy.h"
 #include "../header/AIController.h"
+#include "../header/CombatSystem.h"
+#include "../header/Item.hpp"
+#include <vector>
+
 #include <ctime>
 #include <cstdlib>
 // bring std names (cout, endl) into the global namespace
 using namespace std;
+CharacterStats makeHumaniodBaseStats() {
+            CharacterStats HumaniodBaseStats;
+            // main stats
+            HumaniodBaseStats.setMaxHealth(3);
+            HumaniodBaseStats.setCurrHealth(3);
+            HumaniodBaseStats.setVigor(4);
+            HumaniodBaseStats.setPhysicalDef(4);
+            HumaniodBaseStats.setMagicalPower(2);
+            HumaniodBaseStats.setMagicalDef(3);
+            HumaniodBaseStats.setImmunity(2);
+            HumaniodBaseStats.setAgility(7);
+            // makes up vigor
+            HumaniodBaseStats.setStrength(2);
+            HumaniodBaseStats.setStamina(6);
+            // makes up physDef
+            HumaniodBaseStats.setPierceResistance(4);
+            HumaniodBaseStats.setBluntResistance(5);
+            HumaniodBaseStats.setSlashResistance(3);
+            // makes up magPow
+            HumaniodBaseStats.setFireAffinity(0);
+            HumaniodBaseStats.setEarthAffinity(4);
+            HumaniodBaseStats.setWaterAffinity(2);
+            HumaniodBaseStats.setWindAffinity(4);
+            HumaniodBaseStats.setLightningAffinity(0);
+            // makes up magDef
+            HumaniodBaseStats.setFireResistance(2);
+            HumaniodBaseStats.setEarthResistance(5);
+            HumaniodBaseStats.setWaterResistance(3);
+            HumaniodBaseStats.setWindResistance(3);
+            HumaniodBaseStats.setLightningResistance(2);
+            // makes up immunity
+            HumaniodBaseStats.setPoisonResistance(4);
+            HumaniodBaseStats.setParalysisResistance(4);
+            HumaniodBaseStats.setSleepResistance(0);
+            HumaniodBaseStats.setStatResistance(0);
+            // makes up agility
+            HumaniodBaseStats.setDexterity(6);
+            HumaniodBaseStats.setSpeed(8);
 
-void gameOverLoss(){
+            return HumaniodBaseStats;
+}
+CharacterStats makeZombieBaseStats() {
+    CharacterStats zombiBaseStats;
+    // main stats
+    zombiBaseStats.setMaxHealth(10);
+    zombiBaseStats.setCurrHealth(10);
+    zombiBaseStats.setVigor(4);
+    zombiBaseStats.setPhysicalDef(4);
+    zombiBaseStats.setMagicalPower(2);
+    zombiBaseStats.setMagicalDef(3);
+    zombiBaseStats.setImmunity(2);
+    zombiBaseStats.setAgility(7);
+    // makes up vigor
+            zombiBaseStats.setStrength(2);
+            zombiBaseStats.setStamina(6);
+            // makes up physDef
+            zombiBaseStats.setPierceResistance(4);
+            zombiBaseStats.setBluntResistance(5);
+            zombiBaseStats.setSlashResistance(3);
+            // makes up magPow
+            zombiBaseStats.setFireAffinity(0);
+            zombiBaseStats.setEarthAffinity(4);
+            zombiBaseStats.setWaterAffinity(2);
+            zombiBaseStats.setWindAffinity(4);
+            zombiBaseStats.setLightningAffinity(0);
+            // makes up magDef
+            zombiBaseStats.setFireResistance(2);
+            zombiBaseStats.setEarthResistance(5);
+            zombiBaseStats.setWaterResistance(3);
+            zombiBaseStats.setWindResistance(3);
+            zombiBaseStats.setLightningResistance(2);
+            // makes up immunity
+            zombiBaseStats.setPoisonResistance(4);
+            zombiBaseStats.setParalysisResistance(4);
+            zombiBaseStats.setSleepResistance(0);
+            zombiBaseStats.setStatResistance(0);
+            // makes up agility
+            zombiBaseStats.setDexterity(6);
+            zombiBaseStats.setSpeed(1);
+
+    return zombiBaseStats;
+}
+CharacterStats makePlayerBaseStats() {
+    CharacterStats playerBaseStats;
+        playerBaseStats.setMaxHealth(5);
+        playerBaseStats.setCurrHealth(5);
+
+        playerBaseStats.setStrength(4);
+        playerBaseStats.setStamina(5);
+
+        playerBaseStats.setPierceResistance(3);
+        playerBaseStats.setBluntResistance(3);
+        playerBaseStats.setSlashResistance(3);
+
+        playerBaseStats.setFireResistance(3);
+        playerBaseStats.setEarthResistance(5);
+        playerBaseStats.setWaterResistance(3);
+        playerBaseStats.setWindResistance(3);
+        playerBaseStats.setLightningResistance(2);
+
+        playerBaseStats.setFireAffinity(0);
+        playerBaseStats.setEarthAffinity(0);
+        playerBaseStats.setWaterAffinity(0);
+        playerBaseStats.setWindAffinity(0);
+        playerBaseStats.setLightningAffinity(0);
+
+        playerBaseStats.setPoisonResistance(3);
+        playerBaseStats.setSleepResistance(3);
+        playerBaseStats.setParalysisResistance(3);
+        playerBaseStats.setStatResistance(3);
+
+        playerBaseStats.setMagicalPower(3);
+        playerBaseStats.setMagicalDef(3);
+        playerBaseStats.setImmunity(3);
+        playerBaseStats.setAgility(3);
+        playerBaseStats.setDexterity(3);
+        playerBaseStats.setSpeed(3);
+
+            return playerBaseStats;
+        }
+
+
+        void gameOverLoss(){
     cout << "------------------------------------------------------" << endl;
     cout << "Game Over" << endl;
     cout << "You fall in the depths of the Dungeon." << endl;
@@ -18,6 +143,7 @@ void gameOverLoss(){
     cout << "------------------------------------------------------" << endl;
 
 }
+    
 void trapScreen(CharacterStats& playerSSIn){
     int rC = (rand() % 100) + 1; // 1 - 100
     rC += playerSSIn.getAgility();
@@ -51,11 +177,14 @@ void trapScreen(CharacterStats& playerSSIn){
 
 }
 
-void battleEncScr(CharacterStats& playerSSIn, Enemy& enemyIn, Player& playerIn, CharacterStats& enemySSIn){
+void battleEncScr(CharacterStats& playerSSIn, Player& playerIn){
     char wait;
     bool battleOver = false;
-    std::vector<Enemy*> enemyList; 
-    AIController goblinAI(&enemyIn, &playerIn, enemyList);
+    
+
+
+    //std::vector<Enemy*> enemyList; 
+    //AIController goblinAI(&enemyIn, &playerIn, enemyList);
 
     cout << "------------------------------------------------------" << endl;
     cout << " Encounter!" << endl;
@@ -97,16 +226,174 @@ void battleEncScr(CharacterStats& playerSSIn, Enemy& enemyIn, Player& playerIn, 
         cin >> wait;
 
     }
-    cout << "------------------------------------------------------" << endl;
-    cout << "so we fighting" << endl;
-    cout << "------------------------------------------------------" << endl;
-    cout << " 0) Continue" << endl;
-    cout << "------------------------------------------------------" << endl;
-    cout << " Input: ";
-    cin >> wait;
+    //CharacterStats zombieStats = makeZombieBaseStats();
+    vector<int> humaniodGrowthRate(29, 1);
+    //vector<int> zombieGrowthRate(29, 1);
+    CharacterStats humaniodOneStats = makeHumaniodBaseStats();
+    CharacterStats humaniodTwoStats = makeHumaniodBaseStats();
+    CharacterStats humaniodThreeStats = makeHumaniodBaseStats();
 
-    while(!battleOver){
+    
+    // makes up vigor
+    humaniodOneStats.setStrength(2 + (rand() % 4));
+    humaniodOneStats.setStamina(6 + (rand() % 4));
+    // makes up physDef
+    humaniodOneStats.setPierceResistance(4 + (rand() % 4));
+    humaniodOneStats.setBluntResistance(5 + (rand() % 4));
+    humaniodOneStats.setSlashResistance(3 + (rand() % 4));
+    // makes up magPow
+    humaniodOneStats.setFireAffinity(0 + (rand() % 4));
+    humaniodOneStats.setEarthAffinity(4 + (rand() % 4));
+    humaniodOneStats.setWaterAffinity(2 + (rand() % 4));
+    humaniodOneStats.setWindAffinity(4 + (rand() % 4));
+    humaniodOneStats.setLightningAffinity(0 + (rand() % 4));
+    // makes up magDef
+    humaniodOneStats.setFireResistance(2 + (rand() % 4));
+    humaniodOneStats.setEarthResistance(5 + (rand() % 4));
+    humaniodOneStats.setWaterResistance(3 + (rand() % 4));
+    humaniodOneStats.setWindResistance(3 + (rand() % 4));
+    humaniodOneStats.setLightningResistance(2 + (rand() % 4));
+    // makes up immunity
+    humaniodOneStats.setPoisonResistance(4 + (rand() % 4));
+    humaniodOneStats.setParalysisResistance(4 + (rand() % 4));
+    humaniodOneStats.setSleepResistance(0 + (rand() % 4));
+    humaniodOneStats.setStatResistance(0 + (rand() % 4));
+    // makes up agility
+    humaniodOneStats.setDexterity(6 + (rand() % 4));
+    humaniodOneStats.setSpeed(1 + (rand() % 4));
 
+    humaniodOneStats.setMaxHealth(3 + (rand() % 4));
+    humaniodOneStats.setCurrHealth(humaniodOneStats.getMaxHealth());
+    humaniodOneStats.setVigor(humaniodOneStats.getStrength() + humaniodOneStats.getStamina());
+    humaniodOneStats.setPhysicalDef(humaniodOneStats.getPierceResistance() + humaniodOneStats.getBluntResistance() + humaniodOneStats.getSlashResistance());
+    humaniodOneStats.setMagicalPower(humaniodOneStats.getFireAffinity() + humaniodOneStats.getEarthAffinity()  + humaniodOneStats.getWaterAffinity()  + humaniodOneStats.getWindAffinity() + humaniodOneStats.getLightningAffinity() );
+    humaniodOneStats.setMagicalDef(humaniodOneStats.getFireResistance() + humaniodOneStats.getEarthResistance()  + humaniodOneStats.getWaterResistance()  + humaniodOneStats.getWindResistance() + humaniodOneStats.getLightningResistance());
+    humaniodOneStats.setImmunity(humaniodOneStats.getPoisonResistance() + humaniodOneStats.getParalysisResistance()  + humaniodOneStats.getSleepResistance()  + humaniodOneStats.getStatResistance());
+    humaniodOneStats.setAgility(humaniodOneStats.getDexterity() + humaniodOneStats.getSpeed() );
+    
+
+    //Human2
+
+    // makes up vigor
+    humaniodTwoStats.setStrength(2 + (rand() % 4));
+    humaniodTwoStats.setStamina(6 + (rand() % 4));
+    // makes up physDef
+    humaniodTwoStats.setPierceResistance(4 + (rand() % 4));
+    humaniodTwoStats.setBluntResistance(5 + (rand() % 4));
+    humaniodTwoStats.setSlashResistance(3 + (rand() % 4));
+    // makes up magPow
+    humaniodTwoStats.setFireAffinity(0 + (rand() % 4));
+    humaniodTwoStats.setEarthAffinity(4 + (rand() % 4));
+    humaniodTwoStats.setWaterAffinity(2 + (rand() % 4));
+    humaniodTwoStats.setWindAffinity(4 + (rand() % 4));
+    humaniodTwoStats.setLightningAffinity(0 + (rand() % 4));
+    // makes up magDef
+    humaniodTwoStats.setFireResistance(2 + (rand() % 4));
+    humaniodTwoStats.setEarthResistance(5 + (rand() % 4));
+    humaniodTwoStats.setWaterResistance(3 + (rand() % 4));
+    humaniodTwoStats.setWindResistance(3 + (rand() % 4));
+    humaniodTwoStats.setLightningResistance(2 + (rand() % 4));
+    // makes up immunity
+    humaniodTwoStats.setPoisonResistance(4 + (rand() % 4));
+    humaniodTwoStats.setParalysisResistance(4 + (rand() % 4));
+    humaniodTwoStats.setSleepResistance(0 + (rand() % 4));
+    humaniodTwoStats.setStatResistance(0 + (rand() % 4));
+    // makes up agility
+    humaniodTwoStats.setDexterity(6 + (rand() % 4));
+    humaniodTwoStats.setSpeed(1 + (rand() % 4));
+
+    humaniodTwoStats.setMaxHealth(3 + (rand() % 4));
+    humaniodTwoStats.setCurrHealth(humaniodTwoStats.getMaxHealth());
+    humaniodTwoStats.setVigor(humaniodTwoStats.getStrength() + humaniodTwoStats.getStamina());
+    humaniodTwoStats.setPhysicalDef(humaniodTwoStats.getPierceResistance() + humaniodTwoStats.getBluntResistance() + humaniodTwoStats.getSlashResistance());
+    humaniodTwoStats.setMagicalPower(humaniodTwoStats.getFireAffinity() + humaniodTwoStats.getEarthAffinity()  + humaniodTwoStats.getWaterAffinity()  + humaniodTwoStats.getWindAffinity() + humaniodTwoStats.getLightningAffinity() );
+    humaniodTwoStats.setMagicalDef(humaniodTwoStats.getFireResistance() + humaniodTwoStats.getEarthResistance()  + humaniodTwoStats.getWaterResistance()  + humaniodTwoStats.getWindResistance() + humaniodTwoStats.getLightningResistance());
+    humaniodTwoStats.setImmunity(humaniodTwoStats.getPoisonResistance() + humaniodTwoStats.getParalysisResistance()  + humaniodTwoStats.getSleepResistance()  + humaniodTwoStats.getStatResistance());
+    humaniodTwoStats.setAgility(humaniodTwoStats.getDexterity() + humaniodTwoStats.getSpeed() );
+
+    //Human3
+
+    // makes up vigor
+    humaniodThreeStats.setStrength(2 + (rand() % 4));
+    humaniodThreeStats.setStamina(6 + (rand() % 4));
+    // makes up physDef
+    humaniodThreeStats.setPierceResistance(4 + (rand() % 4));
+    humaniodThreeStats.setBluntResistance(5 + (rand() % 4));
+    humaniodThreeStats.setSlashResistance(3 + (rand() % 4));
+    // makes up magPow
+    humaniodThreeStats.setFireAffinity(0 + (rand() % 4));
+    humaniodThreeStats.setEarthAffinity(4 + (rand() % 4));
+    humaniodThreeStats.setWaterAffinity(2 + (rand() % 4));
+    humaniodThreeStats.setWindAffinity(4 + (rand() % 4));
+    humaniodThreeStats.setLightningAffinity(0 + (rand() % 4));
+    // makes up magDef
+    humaniodThreeStats.setFireResistance(2 + (rand() % 4));
+    humaniodThreeStats.setEarthResistance(5 + (rand() % 4));
+    humaniodThreeStats.setWaterResistance(3 + (rand() % 4));
+    humaniodThreeStats.setWindResistance(3 + (rand() % 4));
+    humaniodThreeStats.setLightningResistance(2 + (rand() % 4));
+    // makes up immunity
+    humaniodThreeStats.setPoisonResistance(4 + (rand() % 4));
+    humaniodThreeStats.setParalysisResistance(4 + (rand() % 4));
+    humaniodThreeStats.setSleepResistance(0 + (rand() % 4));
+    humaniodThreeStats.setStatResistance(0 + (rand() % 4));
+    // makes up agility
+    humaniodThreeStats.setDexterity(6 + (rand() % 4));
+    humaniodThreeStats.setSpeed(1 + (rand() % 4));
+
+    humaniodThreeStats.setMaxHealth(3 + (rand() % 4));
+    humaniodThreeStats.setCurrHealth(humaniodThreeStats.getMaxHealth());
+    humaniodThreeStats.setVigor(humaniodThreeStats.getStrength() + humaniodThreeStats.getStamina());
+    humaniodThreeStats.setPhysicalDef(humaniodThreeStats.getPierceResistance() + humaniodThreeStats.getBluntResistance() + humaniodThreeStats.getSlashResistance());
+    humaniodThreeStats.setMagicalPower(humaniodThreeStats.getFireAffinity() + humaniodThreeStats.getEarthAffinity()  + humaniodThreeStats.getWaterAffinity()  + humaniodThreeStats.getWindAffinity() + humaniodThreeStats.getLightningAffinity() );
+    humaniodThreeStats.setMagicalDef(humaniodThreeStats.getFireResistance() + humaniodThreeStats.getEarthResistance()  + humaniodThreeStats.getWaterResistance()  + humaniodThreeStats.getWindResistance() + humaniodThreeStats.getLightningResistance());
+    humaniodThreeStats.setImmunity(humaniodThreeStats.getPoisonResistance() + humaniodThreeStats.getParalysisResistance()  + humaniodThreeStats.getSleepResistance()  + humaniodThreeStats.getStatResistance());
+    humaniodThreeStats.setAgility(humaniodThreeStats.getDexterity() + humaniodThreeStats.getSpeed() );
+
+    //Create an if statement to channge enemy type to 
+    
+    Enemy e1 = Enemy("Humanoid", 100, "Goblin", false, false, 3, humaniodGrowthRate, humaniodOneStats);
+    Enemy e2 = Enemy("Humanoid", 100, "Goblin", false, false, 3, humaniodGrowthRate, humaniodTwoStats);
+    Enemy e3 = Enemy("Humanoid", 100, "Goblin", false, false, 3, humaniodGrowthRate, humaniodThreeStats);
+
+    int numEnemies = rand() % 3 + 1;
+    vector<Enemy*> encounter;
+    if(numEnemies == 1){
+        encounter.push_back(&e1);
+    }else if(numEnemies == 2) {
+        encounter.push_back(&e1);
+        encounter.push_back(&e2);
+    //encounter.push_back(&e3);
+    }else if(numEnemies == 3){
+        encounter.push_back(&e1);
+        encounter.push_back(&e2);
+        encounter.push_back(&e3);
+    }
+    CombatSystem simulation = CombatSystem(encounter, &playerIn);
+
+    if(numEnemies == 1){
+        cout << "enemy One speed " << e1.getEnemyStats().speed << endl;
+    }else if(numEnemies == 2) {
+        cout << "enemy One speed " << e1.getEnemyStats().speed << endl;
+        cout << "enemy Two speed " << e2.getEnemyStats().speed << endl;
+    //encounter.push_back(&e3);
+    }else if(numEnemies == 3){
+        cout << "enemy One speed " << e1.getEnemyStats().speed << endl;
+        cout << "enemy Two speed " << e2.getEnemyStats().speed << endl;
+        cout << "enemy Three speed " << e3.getEnemyStats().speed << endl;
+    }
+    cout << "player speed " << playerIn.getPlayerStats().speed << endl;
+
+    simulation.startCombat();
+    if(playerIn.getPlayerStats().currHealth <= 0){
+        cout << "Game Over" << endl;
+        exit(0);
+    }
+}
+
+
+
+/*
         int basePlayerDmg = playerSSIn.getStrength();
         int enemyDefPart  = enemySSIn.getPhysicalDef() / 3;
         int playerDamage  = basePlayerDmg - enemyDefPart;
@@ -217,6 +504,7 @@ void battleEncScr(CharacterStats& playerSSIn, Enemy& enemyIn, Player& playerIn, 
 
 
 
+*/
 
 
 
@@ -227,13 +515,9 @@ void battleEncScr(CharacterStats& playerSSIn, Enemy& enemyIn, Player& playerIn, 
 
 
 
+ 
 
-
-    }
-
-}
-
-void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerStatIn, Player& playerIn, Enemy& enemyIn, CharacterStats& enemyStatIn){
+void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerStatIn, Player& playerIn){
     FloorTile* tile = dungeonIn.getCurrentFloor().getTileAt(rowIn, colIn);
     char currSymbol = tile->getSymbol();
     char wait;
@@ -243,7 +527,7 @@ void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerS
     }
     else if(currSymbol == 'X'){
         //cout << "Enemy Tile" << endl;
-        battleEncScr(playerStatIn, enemyIn, playerIn, enemyStatIn);
+        battleEncScr(playerStatIn, playerIn);
         //nOW IMPLEMENT A battle scene here 
 
         
@@ -317,11 +601,23 @@ int main() {
     int userInput;
     int classChoice;
     int schoolChoice;
-    Player player = Player();
+    //Player player = Player();
+   
+    CharacterStats playerStatStruct = makePlayerBaseStats();
+    Inventory playerInventory(6);
+    Item* startingHealthPotion = new Potion(10, 3);
+    playerInventory.addItem(startingHealthPotion);
+    
+    vector<int> playerGrowthRate(29, 1);
+    Player player = Player(0, 0, 1, 0, "Swordsman", "Swift Sword", playerGrowthRate, "The Player", 0, playerInventory, 0, playerStatStruct);
     //Player player;
     player.setClass("Null");
     player.setClassSchool("Null");
-    
+
+    player.setLevel(1);
+    player.setEXP(0);
+    player.setEXPToNextLevel(100); // adjust later if needed
+        
     do{
     cout << "------------------------------------------------------" << endl;
     cout << "Welcome to Dungeon Soul." << endl << endl;
@@ -572,10 +868,7 @@ int main() {
     //Here we are going to do a bunch of if else's to set the stats of the user
     
     //Player Base stats without school input and class input
-        player.setLevel(1);
-        player.setEXP(0);
-        player.setEXPToNextLevel(100); // adjust later if needed
-        CharacterStats& playerStatStruct = player.getPlayerStats();
+        /*
         playerStatStruct.setMaxHealth(5);
         playerStatStruct.setCurrHealth(5);
 
@@ -609,6 +902,7 @@ int main() {
         playerStatStruct.setAgility(3);
         playerStatStruct.setDexterity(3);
         playerStatStruct.setSpeed(3);
+*/
 
     if(player.getClass() == "Swordsman"){
         if(player.getClassSchool() == "Strength"){
@@ -793,17 +1087,25 @@ int main() {
         playerStatStruct.setMagicalPower(tempSum / 2);
     
 
-    //Next screen View the Dungeon screen (in which the user can select where they want to go then do a do while loop to make sure we check to see if we had beaten the dungeon)
+
+
     
+    
+
+    //Next screen View the Dungeon screen (in which the user can select where they want to go then do a do while loop to make sure we check to see if we had beaten the dungeon)
+    Item* midHealthPotion = new Potion(10, 3);
+    playerInventory.addItem(midHealthPotion);
+
     bool dungeonWon = 0;
     
     Dungeon dungeon = Dungeon(5);
     dungeon.generateDungeon(9,9,player);
-    Inventory playerInventory = (3,3);
+    //Inventory playerInventory = (3,3);
     
     char userInChar;
     
     //Goblin enemy stats
+    /*
     CharacterStats goblinStats;
     goblinStats.setMaxHealth(8);
     goblinStats.setCurrHealth(8);
@@ -819,7 +1121,7 @@ int main() {
 
     std::vector<int> goblinGrowth(29,0);
     Enemy goblin("Humanoid", 10, "Goblin", false, false, 1, goblinGrowth, goblinStats);
-
+*/
     
 
 
@@ -866,7 +1168,7 @@ int main() {
         userInChar = toupper(userInChar);
         if(userInChar == 'E'){
             //E) Open Inventory
-            playerInventory.printInventory();
+            player.getInventory().printInventory();
             cin >> userInChar;
             if(userInChar == 'a'){
                 //implement Use Item Screen
@@ -933,8 +1235,8 @@ int main() {
                     player.setPosition(player.getX(),player.getY() - 1);
 
 
-                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player, goblin, goblinStats);
                     screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
+                    //screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
                     if(dungeon.getCurrentFloor().getTileAt(player.getY(), player.getX())->getSymbol() != 'B'){
                     dungeon.getCurrentFloor().setTileEmpty(player.getX(),player.getY());
                     }
@@ -949,8 +1251,8 @@ int main() {
                 if(dungeon.getCurrentFloor().getTileAt(player.getX() - 1,player.getY())->isWalkable()){
                     player.setPosition(player.getX() - 1,player.getY());
 
-                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player, goblin, goblinStats);
                     screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
+                    //screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
                     if(dungeon.getCurrentFloor().getTileAt(player.getY(), player.getX())->getSymbol() != 'B'){
                     dungeon.getCurrentFloor().setTileEmpty(player.getX(),player.getY());
                     }
@@ -966,8 +1268,8 @@ int main() {
                     player.setPosition(player.getX(),player.getY() + 1);
 
 
-                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player, goblin, goblinStats);
                     screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
+                    //screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
                     if(dungeon.getCurrentFloor().getTileAt(player.getY(), player.getX())->getSymbol() != 'B'){
                     dungeon.getCurrentFloor().setTileEmpty(player.getX(),player.getY());
                     }
@@ -983,8 +1285,8 @@ int main() {
                     player.setPosition(player.getX() + 1,player.getY());
 
 
-                    screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player, goblin, goblinStats);
                     screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
+                    //screenImp(dungeon, player.getX(), player.getY(), playerStatStruct, player);
 
                     if(dungeon.getCurrentFloor().getTileAt(player.getY(), player.getX())->getSymbol() != 'B'){
                     dungeon.getCurrentFloor().setTileEmpty(player.getX(),player.getY());
