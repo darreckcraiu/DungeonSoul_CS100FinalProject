@@ -356,28 +356,28 @@ void battleEncScr(CharacterStats& playerSSIn, Player& playerIn){
     Enemy e2 = Enemy("Humanoid", 100, "Goblin", false, false, 3, humaniodGrowthRate, humaniodTwoStats);
     Enemy e3 = Enemy("Humanoid", 100, "Goblin", false, false, 3, humaniodGrowthRate, humaniodThreeStats);
 
-    int numEnemies = rand() % 3 + 1;
+    int numEnemies = rand() % 5 + 1;
     vector<Enemy*> encounter;
-    if(numEnemies == 1){
+    if(numEnemies == 1 || numEnemies == 2 || numEnemies == 3){
         encounter.push_back(&e1);
-    }else if(numEnemies == 2) {
+    }else if(numEnemies == 4) {
         encounter.push_back(&e1);
         encounter.push_back(&e2);
     //encounter.push_back(&e3);
-    }else if(numEnemies == 3){
+    }else if(numEnemies == 5){
         encounter.push_back(&e1);
         encounter.push_back(&e2);
         encounter.push_back(&e3);
     }
     CombatSystem simulation = CombatSystem(encounter, &playerIn);
 
-    if(numEnemies == 1){
+    if(numEnemies == 1 || numEnemies == 2 || numEnemies == 3){
         cout << "enemy One speed " << e1.getEnemyStats().speed << endl;
-    }else if(numEnemies == 2) {
+    }else if(numEnemies == 4) {
         cout << "enemy One speed " << e1.getEnemyStats().speed << endl;
         cout << "enemy Two speed " << e2.getEnemyStats().speed << endl;
     //encounter.push_back(&e3);
-    }else if(numEnemies == 3){
+    }else if(numEnemies == 5){
         cout << "enemy One speed " << e1.getEnemyStats().speed << endl;
         cout << "enemy Two speed " << e2.getEnemyStats().speed << endl;
         cout << "enemy Three speed " << e3.getEnemyStats().speed << endl;
@@ -1217,6 +1217,7 @@ int main() {
             }else if(userInChar == 'b'){
                  //implement Use Equip/Unequip Armor Screen
                  cout << "Not avaliable Work in progress " << endl;
+            }
 
         }else if(userInChar == 'Q'){
             //Q) View Character
