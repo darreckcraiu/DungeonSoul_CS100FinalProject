@@ -86,6 +86,7 @@ public:
     void unequipWeapon();
 
     void pickupItem(Item* item);
+    void promptForItemPickup(Item* item);
 
     void attackEnemy(Enemy* enemy);
 
