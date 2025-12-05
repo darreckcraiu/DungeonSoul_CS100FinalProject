@@ -604,12 +604,17 @@ int main() {
     //Player player = Player();
    
     CharacterStats playerStatStruct = makePlayerBaseStats();
-    Inventory playerInventory(6);
+    
+    Inventory playerInventory(10);
     Item* startingHealthPotion = new Potion(10, 3);
     playerInventory.addItem(startingHealthPotion);
-    
     vector<int> playerGrowthRate(29, 1);
     Player player = Player(0, 0, 1, 0, "Swordsman", "Swift Sword", playerGrowthRate, "The Player", 0, playerInventory, 0, playerStatStruct);
+    player.getInventory().setAccessoriesSize(10);
+    player.getInventory().setItemsSize(10);
+    
+    
+    
     //Player player;
     player.setClass("Null");
     player.setClassSchool("Null");
@@ -1086,9 +1091,33 @@ int main() {
         tempSum = playerStatStruct.getFireAffinity() + playerStatStruct.getEarthAffinity() + playerStatStruct.getWaterAffinity() + playerStatStruct.getWindAffinity() + playerStatStruct.getLightningAffinity();
         playerStatStruct.setMagicalPower(tempSum / 2);
     
+        Armor helmStarter(Armor::ArmorType::HELM, {{"maxHealth", 1}}, "Starter Helmet", "Increases max health by 1.", 1);
+        player.getInventory().addItem(&helmStarter);    
+        player.equipArmor(&helmStarter);
+        Armor chestStarter(Armor::ArmorType::CHEST, {{"maxHealth", 1}}, "Starter Chest", "Increases max health by 1.", 1);
+        player.getInventory().addItem(&chestStarter);    
+        player.equipArmor(&chestStarter);
+        Armor legsStarter(Armor::ArmorType::LEGS, {{"maxHealth", 1}}, "Starter Leggins", "Increases max health by 1.", 1);
+        player.getInventory().addItem(&legsStarter);    
+        player.equipArmor(&legsStarter);
+        Armor shoesStarter(Armor::ArmorType::SHOES, {{"maxHealth", 1}}, "Starter Boots", "Increases max health by 1.", 1);
+        player.getInventory().addItem(&shoesStarter);    
+        player.equipArmor(&shoesStarter);
 
+        Armor helmSecret(Armor::ArmorType::HELM, {{"maxHealth", 15}, {"speed", 15}}, "Secret Super Helmet", "Increases max health by 15 and Speed by 15.", 1);
+        player.getInventory().addItem(&helmSecret);    
+        
+       
 
+    if(player.getClass() == "Swordsman"){
 
+    }else if(player.getClass() == "Mage"){
+
+    }else if(player.getClass() == "Assassin"){
+
+    }else if(player.getClass() == "Tank"){
+
+    }
     
     
 
@@ -1169,22 +1198,25 @@ int main() {
         if(userInChar == 'E'){
             //E) Open Inventory
             player.getInventory().printInventory();
+
+           
+            
             cin >> userInChar;
             if(userInChar == 'a'){
                 //implement Use Item Screen
-                cout << "Not Implemented yet Use Item Screen place holder" << endl;
+                string itemName;
+                cout << "Select Item: " << endl;
+                cin >> itemName;
+                while (!player.getInventory().hasItem(itemName)) {
+                cout << "You don't have this item" << endl;
+                cout << "Select Item: " << endl;
+                cin >> itemName;
+            }
+            player.useItem(player.getInventory().getItem(itemName));
+
             }else if(userInChar == 'b'){
                  //implement Use Equip/Unequip Armor Screen
-                 cout << "Not Implemented yet Use Equip/Unequip Armor Screen place holder" << endl;
-
-            }else{
-
-            }
-
-            
-
-
-            
+                 cout << "Not avaliable Work in progress " << endl;
 
         }else if(userInChar == 'Q'){
             //Q) View Character
