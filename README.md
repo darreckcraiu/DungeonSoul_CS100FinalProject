@@ -485,7 +485,7 @@ For Weapon and healthPotion which both derive from Item, they both now also impl
  ## Screenshots
  > Screenshots of the input/output after running your application
  ## Installation/Usage
- > Instructions on installing and running your application
+To play the game you just need to open up the terminal
  ## Testing
- > How was your project tested/validated? If you used CI, you should have a "build passing" badge in this README.
+Testing was done with google test
  
