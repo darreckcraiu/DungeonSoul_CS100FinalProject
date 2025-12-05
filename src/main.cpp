@@ -12,6 +12,49 @@
 #include <cstdlib>
 // bring std names (cout, endl) into the global namespace
 using namespace std;
+//Chat gpt made chatbot
+void brock(){
+    string userIn;
+    cout << "------------------------------------------------------" << endl;
+    cout << "Yo random Civilian I haven't met before, my name is Random Villager." << endl;
+    cout << "Type something to talk to me! (type 'bye' to leave)" << endl;
+    cout << "------------------------------------------------------" << endl;
+
+    while (true) {
+        cout << "You: ";
+        getline(cin, userIn);
+
+        // If user typed nothing, just keep asking
+        if (userIn.empty()) {
+            cout << "Random Villager: Say something, don't be shy." << endl;
+            continue;
+        }
+
+        // Exit condition
+        if (userIn == "bye" || userIn == "Bye" || userIn == "exit") {
+            cout << "Random Villager: Aight, see you later!" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << " 0) Continue" << endl;
+            cout << "------------------------------------------------------" << endl;
+            cout << " Input: ";
+
+            break;
+        }
+
+        // Very basic responses
+        if (userIn.find("hello") != string::npos || userIn.find("hi") != string::npos) {
+            cout << "Random Villager: Yo, what's good?" << endl;
+        } else if (userIn.find("how are you") != string::npos) {
+            cout << "Random Villager: I'm just vibing in this dungeon, you?" << endl;
+        } else if (userIn.find("name") != string::npos) {
+            cout << "Random Villager: I told you, it's Random Villager. Kinda fire, right?" << endl;
+        } else {
+            // Default echo-ish reply
+            cout << "Random Villager: That's crazy, you said: \"" << userIn << "\"." << endl;
+        }
+    }
+    return;
+}
 CharacterStats makeHumaniodBaseStats() {
             CharacterStats HumaniodBaseStats;
             // main stats
@@ -576,11 +619,7 @@ void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerS
         // Now implement a trasure tile here
     }
     else if(currSymbol == 'N'){
-        cout << "NPCTile" << endl;
-        cout << "------------------------------------------------------" << endl;
-        cout << " 0) Continue" << endl;
-        cout << "------------------------------------------------------" << endl;
-        cout << " Input: ";
+        brock();
         //need an npc to be implemented first
         cin >> wait;
     }
