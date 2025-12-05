@@ -113,6 +113,9 @@ void CombatSystem::startCombat() {
                     cout << "You Lose" << endl;
                 } else {
                     cout << "You Win This Battle" << endl;
+                    for(unsigned int i = 0; i < enemyList.size(); i++){
+                        playerCharacter->gainEXP(enemyList.at(i)->getEXPDrop());
+                    }
                 }
                 return;
             }
