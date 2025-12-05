@@ -460,16 +460,11 @@ void Player::attackEnemy(Enemy* enemy) {
     else {
         weapon->applyAttack(enemy);
     }
-    if(enemy->getEnemyStats().currHealth <= 0) {  // you killed the enemy, you get the loot
+    if(enemy->getEnemyStats().currHealth <= 0) {  // you killed the enemy, you can get the loot
         if(enemy->getMaterialDrop() != nullptr) {
             cout << "The enemy " << enemy->getEnemyType() << " has dropped an Item" << endl;
             Item* newItem = enemy->getMaterialDrop();
-            if(!this->getInventory().itemsAreFull()) {  // inventory is not full
-                cout << "Adding " << newItem->getName() << " x " << newItem->getCount() << " to Inventory" << endl;
-                this->getInventory().addItem(newItem);
-            } else {
-                cout << "Not able to hold any more loot" << endl;
-            }
+            promptForItemPickup(newItem);
         } else {
             cout << "Enemy had no drops" << endl;
         }
@@ -487,6 +482,28 @@ void Player::pickupItem(Item* item) {
         cout << "Inventory full. Cannot pick up item: " << item->getName() << "\n";
     }
 }
+
+void Player::promptForItemPickup(Item* item) {
+    int input;
+    cout << "Would you like to pick up this item?\n";
+    cout << "Name and count: " << item->getName() << " x" << item->getCount() << '\n';
+    cout << "Description: " << item->getDescription() << '\n';
+    cout << "1) Yes\n2) No\n\n Input: ";
+    cin >> input;
+
+    switch (input) {
+        case 1:
+            pickupItem(item);
+            break;
+        case 2:
+            cout << "Moving on...\n";
+            break;
+        default:
+            throw runtime_error("Invalid input");
+            break;
+    }
+}
+
 
 int Player::getLevel() {
     return level;
