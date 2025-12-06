@@ -548,6 +548,87 @@ Confirm Entry to the Dungeon:
 <img width="553" height="283" alt="Confirm Entry to the Dungeon" src="https://github.com/user-attachments/assets/87bd1998-8dae-4279-a4b4-b5d2eca164a5" />
 
 
+if the User inputs 0 they will go to the floor navigation screen if it is 1 they go back to the beginning
+
+Floor Navigation Screen
+
+<img width="897" height="508" alt="Floor Navigation" src="https://github.com/user-attachments/assets/0dce81ab-e0c8-454d-8a3d-9feaa087d434" />
+
+If the user inputs w,s,l,d they move to the corresponding location tile if avaliable (Battle Encounter Screen, Trap Screen, NPC screen, Treasure Screen, Boss Encounter Screen, Empty/Complete Tile Screen)
+
+If the user inputs E it leads to the How to Play Screen
+If the user inputs Q it leads to the Lore Screen
+If the user inputs P it Quits the Game
+If the user inputs L it Quits the Game
+
+
+Open Inventory screen:
+
+<img width="907" height="375" alt="Open Inventory" src="https://github.com/user-attachments/assets/7253ce47-ddc5-4827-a9e9-d2bb910c1b5b" />
+
+If the User inputs a it would Use item 
+If the User inputs b it would Equip/Unequip armor 
+If the User inputs c it would go Back
+
+View Character screen: 
+
+
+<img width="796" height="432" alt="view Charachter" src="https://github.com/user-attachments/assets/eecd8a14-baaa-4855-9c5f-e7c1f7b3ae59" />
+
+If the User inputs 0 it would go Back
+
+Pause/Save screen:
+
+
+<img width="508" height="107" alt="Pause screen" src="https://github.com/user-attachments/assets/cf038a53-7819-4359-9992-d1dac472f82c" />
+
+If the User inputs any char it would go Back
+
+
+Trap Screen:
+
+<img width="537" height="136" alt="Trap Screen" src="https://github.com/user-attachments/assets/b9331990-afd8-47a5-b3aa-a3ec08376674" />
+
+if the user enters 0 it will go back to floor navigation screen
+
+NPC Screen:
+
+
+<img width="618" height="116" alt="NPC" src="https://github.com/user-attachments/assets/31c53ced-e2c1-4afa-8219-5e1c8bf2dbc9" />
+
+if the user enters bye it will go back to floor navigation screen
+if the user enters any set of strings it will talk to the bot
+
+
+Treasure Screen:
+
+<img width="578" height="135" alt="Treasure Tile" src="https://github.com/user-attachments/assets/83d9674c-3cfa-4605-b6e2-a4409634f5c1" />
+
+if the user enters 0 it will go back to floor navigation screen
+
+
+Empty/Complete Tile Screen:
+
+
+<img width="601" height="151" alt="Empty or Completed Tile" src="https://github.com/user-attachments/assets/29f59963-ea94-4cc8-9781-773752b9e8e4" />
+
+if the user enters 0 it will go back to floor navigation screen
+
+
+Boss Encounter Screen(not completed):
+
+<img width="577" height="157" alt="Boss Encounter (not completed)" src="https://github.com/user-attachments/assets/72ea281c-15be-4bcd-8ddc-6306b2a34d31" />
+
+
+if the user enters 0 it will go back to floor navigation screen
+
+
+
+Battle Encounter Screen:
+
+<img width="572" height="243" alt="Battle Encounter Screen" src="https://github.com/user-attachments/assets/e30220f3-dfd5-4912-a9f1-749a689fece1" />
+
+
 
 
  ## Installation/Usage
