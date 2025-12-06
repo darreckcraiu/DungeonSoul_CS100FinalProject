@@ -650,7 +650,7 @@ lose screen:
 
 
  ## Installation/Usage
-To play the game you just need to open up the terminal
+To play the game you just need to open up the terminal and go to the file exectuable location. And then run the file.
  ## Testing
 Testing was mostly done with google test, but there is a singluar unit test that is just done via the terminal due to requiring user input.
  
