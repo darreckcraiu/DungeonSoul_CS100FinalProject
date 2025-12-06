@@ -491,6 +491,55 @@ Valgrind memcheck:
 
  <img width="503" height="320" alt="image" src="https://github.com/user-attachments/assets/ec16e873-ab18-4fab-a8e0-f563f8a59ea9" />
 
+Game Screen Shots
+
+Welcome Screen:
+
+
+<img width="632" height="407" alt="Welcome screen" src="https://github.com/user-attachments/assets/7eee8f53-8d7f-4537-b3b7-d58adec395a8" />
+
+
+If the user inputs 0 it leads to the How to Choose Your Class Screen
+If the user inputs 1 it leads to the How to Play Screen
+If the user inputs 2 it leads to the Lore Screen
+If the user inputs 3 it Quits the Game
+
+How to Play Screen:
+
+
+<img width="630" height="407" alt="How to Play screen" src="https://github.com/user-attachments/assets/211882fe-641c-49ea-9b2f-90d23e8a05dc" />
+
+Lore Screen:
+
+
+<img width="636" height="237" alt="Lore screen" src="https://github.com/user-attachments/assets/df98679c-90e1-4b2c-8bf8-97ae5bea4947" />
+
+Choose Your Class Screen:
+
+
+<img width="533" height="300" alt="Choose Your Class" src="https://github.com/user-attachments/assets/a9bea041-9df2-446b-b103-4c7778102a32" />
+
+If the user inputs 1 it leads to the Swordsman Screen
+If the user inputs 2 it leads to the Mage Screen
+If the user inputs 3 it leads to the Assasin Screen
+If the user inputs 4 it leads to the Tank Screen
+
+Swordsman school choice Screen:
+
+
+<img width="618" height="170" alt="Choose Your School(swordsman example)" src="https://github.com/user-attachments/assets/c1b8c6e3-38ae-48b0-afc2-042430f75368" />
+
+If the user inputs 1 or 2 or 3 it will lead to the confirm Entry to the Dungeon Screen
+
+
+Confirm Entry to the Dungeon:
+
+
+<img width="553" height="283" alt="Confirm Entry to the Dungeon" src="https://github.com/user-attachments/assets/87bd1998-8dae-4279-a4b4-b5d2eca164a5" />
+
+
+
+
  ## Installation/Usage
 To play the game you just need to open up the terminal
  ## Testing
