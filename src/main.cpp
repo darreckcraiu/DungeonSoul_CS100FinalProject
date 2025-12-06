@@ -482,42 +482,11 @@ void screenImp(Dungeon& dungeonIn, int colIn, int rowIn, CharacterStats& playerS
     }
     else if(currSymbol == 'M'){
         char wait;
-
-    Accessory* stone = nullptr;
-    int rC = (rand() % 3) + 1;
-
-    if (rC == 1) {
-        stone = new Accessory(
-            {{"maxHealth", 20}},
-            "Health Stone",
-            "Increases max health by 20.",
-            1
-        );
-    } else if (rC == 2) {
-        stone = new Accessory(
-            {{"speed", 20}},
-            "Speed Stone",
-            "Increases speed by 20.",
-            1
-        );
-    } else { // rC == 3
-        stone = new Accessory(
-            {{"strength", 20}},
-            "Strength Stone",
-            "Increases strength by 20.",
-            1
-        );
-    }
-
-    // Now this pointer stays valid after screenImp returns
-    playerIn.getInventory().addItem(stone);
-    playerIn.equipAccessory(stone);
-
-    cout << "------------------------------------------------------" << endl;
-    cout << " 0) Continue" << endl;
-    cout << "------------------------------------------------------" << endl;
-    cout << " Input: ";
-    cin >> wait;
+        cout << "------------------------------------------------------" << endl;
+        cout << " 0) Continue" << endl;
+        cout << "------------------------------------------------------" << endl;
+        cout << " Input: ";
+        cin >> wait;
 }
     else if(currSymbol == 'N'){
         brock();
@@ -578,8 +547,6 @@ int main() {
     CharacterStats playerStatStruct = makePlayerBaseStats();
     
     Inventory playerInventory(10);
-    Item* startingHealthPotion = new Potion(10, 3);
-    playerInventory.addItem(startingHealthPotion);
     vector<int> playerGrowthRate(29, 1);
     Player player = Player(0, 0, 1, 0, "Swordsman", "Swift Sword", playerGrowthRate, "The Player", 0, playerInventory, 0, playerStatStruct);
     player.getInventory().setAccessoriesSize(10);
@@ -1094,8 +1061,6 @@ int main() {
     
 
     //Next screen View the Dungeon screen (in which the user can select where they want to go then do a do while loop to make sure we check to see if we had beaten the dungeon)
-    Item* midHealthPotion = new Potion(10, 3);
-    playerInventory.addItem(midHealthPotion);
 
     bool dungeonWon = 0;
     

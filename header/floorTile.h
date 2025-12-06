@@ -32,6 +32,11 @@ class EnemyTile: public FloorTile{
 private:
     vector<Enemy*> enemies;
 public:
+    ~EnemyTile() {
+        for (auto e : enemies) {
+                delete e;
+            }
+    }
     bool isWalkable() override;
     char getSymbol() override;
     void setTileEnemies(const vector<Enemy*>&);
