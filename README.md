@@ -650,7 +650,7 @@ lose screen:
 
 
  ## Installation/Usage
-To play the game you just need to open up the terminal and go to the file exectuable location. And then run the file.
+To play the game you just need to open up the terminal and go to the root directory for the project. Then run Cmake CmakeLists.txt . Then run make. then run ./game_exec in the terminal finally to begin the game.
  ## Testing
 Testing was mostly done with google test, but there is a singluar unit test that is just done via the terminal due to requiring user input.
  
