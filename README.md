@@ -486,7 +486,7 @@ For Weapon and healthPotion which both derive from Item, they both now also impl
 
  ## Screenshots
  > Screenshots of the input/output after running your application
-> <img width="503" height="320" alt="image" src="https://github.com/user-attachments/assets/ec16e873-ab18-4fab-a8e0-f563f8a59ea9" />
+ <img width="503" height="320" alt="image" src="https://github.com/user-attachments/assets/ec16e873-ab18-4fab-a8e0-f563f8a59ea9" />
 
  ## Installation/Usage
 To play the game you just need to open up the terminal
