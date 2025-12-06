@@ -486,6 +486,7 @@ For Weapon and healthPotion which both derive from Item, they both now also impl
 
  ## Screenshots
  > Screenshots of the input/output after running your application
+>Valgrind memcheck
  <img width="503" height="320" alt="image" src="https://github.com/user-attachments/assets/ec16e873-ab18-4fab-a8e0-f563f8a59ea9" />
 
  ## Installation/Usage
