@@ -481,11 +481,15 @@ For Weapon and healthPotion which both derive from Item, they both now also impl
  > * Plan one more sprint (that you will not necessarily complete before the end of the quarter). Your In-progress and In-testing columns should be empty (you are not doing more work currently) but your TODO column should have a full sprint plan in it as you have done before. This should include any known bugs (there should be some) or new features you would like to add. These should appear as issues/cards on your Project board.
  > * Make sure your README file and Project board are up-to-date reflecting the current status of your project (e.g. any changes that you have made during the project such as changes to your class diagram). Previous versions should still be visible through your commit history.
 >  * Each team member should also submit the Peer Evaluation Form on Canvas for this final phase. In this form, you need to fill in the names of all team members, the percentage of work contributed by each member for the final phase, and a description of their contributions. Remember that each team member should submit the form individually.
- 
+ ## UML Diagram (Final)
+ > <img width="2436" height="1756" alt="CS100 Project Class UML Diagram drawio (1)" src="https://github.com/user-attachments/assets/d5722ea5-a7ef-4c3e-8cba-2e7bb2074126" />
+
  ## Screenshots
  > Screenshots of the input/output after running your application
+ <img width="503" height="320" alt="image" src="https://github.com/user-attachments/assets/ec16e873-ab18-4fab-a8e0-f563f8a59ea9" />
+
  ## Installation/Usage
 To play the game you just need to open up the terminal
  ## Testing
-Testing was done with google test
+Testing was mostly done with google test, but there is a singluar unit test that is just done via the terminal due to requiring user input.
  
