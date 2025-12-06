@@ -15,7 +15,7 @@
 
   *  Input from the user will be taken in via entry of strings into the terminal by keyboard. The game will respond in the terminal to the user's inputs. The user will respond to prompts (i.e. "Go left (1)", "Go right (2)", "Enter name: ") by inputting the required character or string. Anything and everything that the user will draw information from and give information to will take place via text on the terminal.
  
-Game features:
+Game features (Original Plan):
   - Game is a rougelike, meaning player death is permanent and losing requires starting from the beginning
   - Play the game through text prompts (explore, fight enemies, interact with objects etc.)
   - Randomness in encounters, enemies, stats, rooms, damage, events etc.
@@ -38,6 +38,16 @@ Game features:
   - 10+ different items
   - The player starts with a small inventory but it can be upgraded to hold more items. The player is always able to wear four pieces of armor (a helmet, chestplate, leggings, and boot) weild one or two weapons (depending on if they are one or two handed weapons) and one accessory that gives a special boost. With upgrades a player can hold up to 3 accessories. Without upgrades the player can hold up to 5 non-equipped unique items, which can be upgraded to 7, 10, and eventually 15 non-equipped unique items. These items can be backup weapons/armor/accessories, materials to make/upgrade weapons/armor/accessories, or consumables like health potions or status ailment cures. The inventory is shown as a list with item name followed by quantity. EX: Health Potion x4
   - 4+ different player classes (different abilities and stats)
+
+Game features (Current/Updated):
+  - Game is a rougelike, meaning player death is permanent and losing requires starting from the beginning
+  - Play the game through text prompts (explore, fight enemies, interact with objects etc.)
+  - Randomness in encounters, enemies, stats, rooms, damage, events etc.
+  - AI system for the enemies the player fights to make the game have some challenge
+  - Player inventory system, keeps track of number of items and number of individual items
+  - Game world will consist of the "World" which will consist of 5 "floor" which will each have many "rooms". These will all be hand made and the player will move throughout it by responding to prompts
+  - The game elements witin each room will be random while the layout itself is static
+  - 4 different player classes with 3 schools each (total of 12 different player options)
  ## Phase II
 
 ## User Interface Specification
