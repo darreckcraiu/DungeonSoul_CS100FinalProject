@@ -628,6 +628,24 @@ Battle Encounter Screen:
 
 <img width="572" height="243" alt="Battle Encounter Screen" src="https://github.com/user-attachments/assets/e30220f3-dfd5-4912-a9f1-749a689fece1" />
 
+if the user enters 1 it will go to battle screen
+if the user enters 2 it will either to floor navigation screen or battle screen
+if the user enters 3 it will use an item
+
+
+battle screen:
+
+
+<img width="580" height="440" alt="Battle Screen" src="https://github.com/user-attachments/assets/9484c1d3-77f4-48cf-96da-6a436a18418b" />
+
+
+if the user enters 1 it will attack
+if the user enters 2 it will use an item
+
+lose screen:
+
+
+<img width="142" height="47" alt="Game Over Screen" src="https://github.com/user-attachments/assets/922514bc-2503-44cc-b047-7c6c3040040d" />
 
 
 
